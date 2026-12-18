@@ -28,9 +28,9 @@
 <meta property="og:site_name" content="满东">
 <meta property="og:description" content="俗话说：有需求才有产出。由于经常需要整理激发态的相关跃迁信息，但每次都是人工进行Ctrl C和Ctrl V，还是感觉有点辛苦和无聊，且可能出错。秉着能被重复执行的行为，必然就会有更简单方法代替的原则。再加上大语言模型的普及，遂产生能不能用deepseek产生一个python代码的想法，帮我快速整理目标信息到表格，这样数据就可以直接被使用。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://mancekou.github.io/posts/383282c1/383282c1-01.png">
-<meta property="og:image" content="https://mancekou.github.io/posts/383282c1/383282c1-02.png">
-<meta property="og:image" content="https://mancekou.github.io/posts/383282c1/383282c1-03.png">
+<meta property="og:image" content="https://mancekou.github.io/posts/383282c1/383282c1/383282c1-01.png">
+<meta property="og:image" content="https://mancekou.github.io/posts/383282c1/383282c1/383282c1-02.png">
+<meta property="og:image" content="https://mancekou.github.io/posts/383282c1/383282c1/383282c1-03.png">
 <meta property="article:published_time" content="2025-09-21T12:42:33.000Z">
 <meta property="article:modified_time" content="2025-09-22T11:44:08.959Z">
 <meta property="article:author" content="Komanch">
@@ -39,7 +39,7 @@
 <meta property="article:tag" content="Excite states">
 <meta property="article:tag" content="Python">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://mancekou.github.io/posts/383282c1/383282c1-01.png">
+<meta name="twitter:image" content="https://mancekou.github.io/posts/383282c1/383282c1/383282c1-01.png">
 
 <link rel="canonical" href="https://mancekou.github.io/posts/383282c1/">
 
@@ -255,13 +255,14 @@
       
         <p>俗话说：有需求才有产出。由于经常需要整理激发态的相关跃迁信息，但每次都是人工进行Ctrl C和Ctrl V，还是感觉有点辛苦和无聊，且可能出错。秉着能被重复执行的行为，必然就会有更简单方法代替的原则。再加上大语言模型的普及，遂产生能不能用deepseek产生一个python代码的想法，帮我快速整理目标信息到表格，这样数据就可以直接被使用。</p>
 <span id="more"></span>
-<h1 id="需求的产生"><a href="#需求的产生" class="headerlink" title="需求的产生"></a>需求的产生</h1><p>虽然卢天老师开发的Multiwfn软件已经非常人性化，只需将激发态计算的out/log文件，拖入Multiwfn，简单的敲击几下键盘就可以得到一个txt文件，里面包含了我们需要使用到的信息（如下图所示）。</p>
+
+<h1 id="需求的产生"><a href="#需求的产生" class="headerlink" title="需求的产生"></a>需求的产生</h1><p>虽然卢天老师开发的Multiwfn软件已经非常人性化，只需将激发态计算的out&#x2F;log文件，拖入Multiwfn，简单的敲击几下键盘就可以得到一个txt文件，里面包含了我们需要使用到的信息（如下图所示）。</p>
 <blockquote>
 <p>上然的“虽然”只是为引出下文，卢老师开发的软件很好，如果没有他无私的贡献，也不会有这部分内容的产生。</p>
 </blockquote>
-<p><img src="/posts/383282c1/383282c1-01.png" alt="383282c1-01"></p>
+<p><img src="/posts/383282c1/383282c1/383282c1-01.png" alt="383282c1-01"></p>
 <p>但这边的需求是需要将这个文本里的信息整理到一个word表格中（如下图所示），这样就需要人工的进行好多次的Ctrl C和Ctrl V，实在是太废时间和精力。</p>
-<p><img src="/posts/383282c1/383282c1-02.png" alt="383282c1-02"></p>
+<p><img src="/posts/383282c1/383282c1/383282c1-02.png" alt="383282c1-02"></p>
 <p>所以就在想，能不能让deepseek去生成一个python文件，当读入Multiwfn产生的txt文本文件后，将不同激发态的跃迁轨道、跃迁轨道的贡献、激发波长、激发能和振子强度整理到一个excel表中，同时设置两个阈值，分别控制跃迁轨道的贡献和振子强度，以实现输出仅大于等于振子强度阈值的激发态和大于等于跃迁轨道的贡献的跃迁轨道。最后还需要保证强制输出第一个激发态。</p>
 <h1 id="与deepseek的友好交流"><a href="#与deepseek的友好交流" class="headerlink" title="与deepseek的友好交流"></a>与deepseek的友好交流</h1><p>带着这些需求，便开始与deepseek的多番交流，以及产生代码的测试。产生了以下符合上述条件的代码：</p>
 <div style="max-height: 300px; overflow-y: auto; margin-bottom: 20px;">
@@ -269,7 +270,7 @@
 </div>
 
 <p>首先，使用该部分代码，需要确保你运行的python安装了<code>re</code>、<code>pandas</code>、<code>pathlib</code>这三个库。其次，将待处理文件改名为<code>sample_exc.txt</code>。接着，将上述代码保存为<code>sample_exc.py</code>且与<code>sample_exc.txt</code>在同一个文件夹中。最后，命令行运行<code>python sample_exc.py</code>，应该就可以产生一个<code>excitation_states.xlsx</code>的文件，excel中的内容大概如下图所示，只需要将内容粘贴到word中即可。</p>
-<p><img src="/posts/383282c1/383282c1-03.png" alt="383282c1-03"></p>
+<p><img src="/posts/383282c1/383282c1/383282c1-03.png" alt="383282c1-03"></p>
 <p>当然建议上述python操作，最好是在虚拟环境中运行，感觉会比较安全，在运行时，只需要在对应的虚拟环境中安装对应的库即可。</p>
 <h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>通过这个例子可以看出，将一些简单但需要重复的事，交给deepseek这种大语言模型完全是可行，像我这样一个对python并不是很懂的人，也可以借助与大语言模型的交流，来解决实际工作中的问题。总之，学习一直在路上。</p>
 
