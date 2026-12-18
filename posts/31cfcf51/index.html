@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 7.0.0">
+<meta name="google-site-verification" content="fSQGPNRAU4DCvvnYGCHYOpUg94XlzSCdD5Uk2xLF2fI">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"mancekou.github.io","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+  </script>
+
+  <meta name="description" content="为运行sobMECP程序写的使用教程。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="sobMECP软件使用">
+<meta property="og:url" content="https://mancekou.github.io/posts/31cfcf51/index.html">
+<meta property="og:site_name" content="满东">
+<meta property="og:description" content="为运行sobMECP程序写的使用教程。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://mancekou.github.io/posts/31cfcf51/31cfcf51-01.png">
+<meta property="og:image" content="https://mancekou.github.io/posts/31cfcf51/31cfcf51-02.png">
+<meta property="og:image" content="https://mancekou.github.io/posts/31cfcf51/31cfcf51-03.png">
+<meta property="article:published_time" content="2026-12-18T11:31:14.000Z">
+<meta property="article:modified_time" content="2026-12-18T12:43:01.131Z">
+<meta property="article:author" content="Komanch">
+<meta property="article:tag" content="Gaussian">
+<meta property="article:tag" content="subMECP">
+<meta property="article:tag" content="MECP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mancekou.github.io/posts/31cfcf51/31cfcf51-01.png">
+
+<link rel="canonical" href="https://mancekou.github.io/posts/31cfcf51/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>sobMECP软件使用 | 满东</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<link rel="alternate" href="/atom.xml" title="满东" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">满东</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">真诚 热情 笃行</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">30</span></a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">6</span></a>
+
+  </li>
+        <li class="menu-item menu-item-notes">
+
+    <a href="/notes" rel="section"><i class="fa fa-list-alt fa-fw"></i>手记</a>
+
+  </li>
+        <li class="menu-item menu-item-guestbook">
+
+    <a href="/guestbook/" rel="section"><i class="fa fa-book fa-fw"></i>留言板</a>
+
+  </li>
+        <li class="menu-item menu-item-works">
+
+    <a href="/works" rel="section"><i class="fa fa-laptop fa-fw"></i>参与工作</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>个人说明书</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://mancekou.github.io/posts/31cfcf51/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Komanch">
+      <meta itemprop="description" content="记录一些故事的地方">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="满东">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          sobMECP软件使用
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2026年12月18日 19:31:14" itemprop="dateCreated datePublished" datetime="2026-12-18T19:31:14+08:00">2026年12月18日</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/Learning-notes/" itemprop="url" rel="index"><span itemprop="name">Learning notes</span></a>
+                </span>
+            </span>
+
+          
+            <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv" style="display: none;">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-eye"></i>
+              </span>
+              <span class="post-meta-item-text">阅读次数：</span>
+              <span id="busuanzi_value_page_pv"></span>
+            </span><br>
+            <span class="post-meta-item" title="本文字数">
+              <span class="post-meta-item-icon">
+                <i class="far fa-file-word"></i>
+              </span>
+                <span class="post-meta-item-text">本文字数：</span>
+              <span>3.6k</span>
+            </span>
+            <span class="post-meta-item" title="阅读时长">
+              <span class="post-meta-item-icon">
+                <i class="far fa-clock"></i>
+              </span>
+                <span class="post-meta-item-text">阅读时长 &asymp;</span>
+              <span>6 分钟</span>
+            </span>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>为运行sobMECP程序写的使用教程。</p>
+<span id="more"></span>
+
+<h1 id="软件下载"><a href="#软件下载" class="headerlink" title="软件下载"></a>软件下载</h1><p>sobMECP程序从卢天老师官网下载<a target="_blank" rel="noopener" href="http://sobereva.com/soft/sobMECP.zip">http://sobereva.com/soft/sobMECP.zip</a>。</p>
+<p>以下内容仅针对我遇见的问题进行描述，普适化教程见卢天老师博客写的使用教程<a target="_blank" rel="noopener" href="http://sobereva.com/286">使用sobMECP程序结合Gaussian程序搜索极小能量交叉点</a>。</p>
+<h1 id="前期准备"><a href="#前期准备" class="headerlink" title="前期准备"></a>前期准备</h1><p>程序运行需要的条件：Gaussian16，subMECP，gfortran。</p>
+<h2 id="Gaussian"><a href="#Gaussian" class="headerlink" title="Gaussian"></a>Gaussian</h2><p>Gaussian16服务器已经安装，通过<code>module load g16</code>加载即可。</p>
+<p>因为，服务器采用module系统管理软件，因此，不通过脚本提交任务将没有权限读写gaussian的缓存文件夹，故会出现报错，内容如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Running Job0_A.gjf...</span><br><span class="line">FIO/stdio: Permission denied （权限不足）</span><br><span class="line">FIO-F-/OPEN/unit=11/error code returned by host stdio - 13. （Linux 文件访问权限错误）</span><br><span class="line"> File name = /opt/pub/softwares/g16-c01AVX2/src/Gau-1307102.inp</span><br><span class="line"> In source file ml0.f, at line number 197</span><br><span class="line">addr2line: &#x27;g16&#x27;: No such file</span><br><span class="line">  g16() [0x1677be7]</span><br><span class="line">addr2line: &#x27;g16&#x27;: No such file</span><br><span class="line">  g16() [0x163198f]</span><br><span class="line">…</span><br></pre></td></tr></table></figure>
+
+<p>这些提示表明：服务器上Gaussian在公共软件安装目录，而不是个人用户目录。普通用户通常只有读取和执行权限，没有写入权限。</p>
+<p>Gaussian尝试在这里创建临时文件，但没有权限，导致计算终止。</p>
+<p>解决办法，在自己的用户目录创建临时文件的存储位置：</p>
+<ul>
+<li><p>在<code>#HOME</code>目录下创建g16_scratch文件夹：<code>mkdir -p &quot;$HOME/g16_scratch&quot;</code></p>
+</li>
+<li><p>重新指定Gaussian临时文件路径，在<code>.bashrc</code>文件中添加如下内容：<code>export GAUSS_SCRDIR=&quot;$HOME/g16_scratch&quot;</code></p>
+</li>
+<li><p>执行<code>source #HOME/.bashrc</code></p>
+</li>
+<li><p>检查设置是否成功：<code>echo &quot;$GAUSS_SCRDIR&quot;</code></p>
+</li>
+<li><p>应当输出内容：<code>/home/user_name/g16_scratch</code></p>
+</li>
+</ul>
+<p>以上操作，仅能解决当次问题，重启服务器后，需要重新加载g16和<code>.bashrc</code>文件。</p>
+<p><em>对于在自己账号下安装了Gaussian16的情况，则不需要这么麻烦，保证<code>.bashrc</code>中添加了g16的路径和缓存文件路径即可。</em></p>
+<h2 id="subMECP"><a href="#subMECP" class="headerlink" title="subMECP"></a>subMECP</h2><p>将下载的sobMECP放于服务器用户根目录<code>#HOME/</code>，解压subMECP软件<code>unzip sobMECP.zip</code>。</p>
+<p>解压后目录</p>
+<img src="/posts/31cfcf51/31cfcf51-01.png" width="100%/">
+
+<p>其后的任务提交，将在这个目录进行。</p>
+<h2 id="gfortran（采用方案）"><a href="#gfortran（采用方案）" class="headerlink" title="gfortran（采用方案）"></a>gfortran（采用方案）</h2><p>如果服务器没有，则需要安装。</p>
+<p><strong>服务器未联网情况：</strong></p>
+<ul>
+<li><p>自行下载最新版gcc：<a target="_blank" rel="noopener" href="https://gcc.gnu.org/pub/gcc/releases/">https://gcc.gnu.org/pub/gcc/releases/</a></p>
+</li>
+<li><p>文件后缀为<code>.tar.xz</code></p>
+</li>
+<li><p>然后转移到服务器的用户目录下。</p>
+</li>
+</ul>
+<p><strong>服务器联网情况：</strong></p>
+<ul>
+<li>服务器的用户目录下在线下载：<code>wget https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz</code></li>
+</ul>
+<p><strong>软件安装：</strong></p>
+<ul>
+<li><p>解压文件：<code>tar -xJf gcc-16.2.0.tar.xz</code></p>
+</li>
+<li><p>出现文件夹：<code>gcc-16.2.0</code></p>
+</li>
+<li><p>进入文件夹：<code>cd gcc-16.2.0</code></p>
+</li>
+<li><p>在线下载依赖：<code>./contrib/download_prerequisites</code></p>
+</li>
+<li><p>创建编译目录：<code>mkdir ../gcc-build</code></p>
+</li>
+<li><p>进入编译文件夹：<code>cd .. /gcc-build</code></p>
+</li>
+<li><p>配置安装：</p>
+</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">../gcc-16.2.0/configure \</span><br><span class="line">--prefix=$HOME/software/gcc-16.2.0 \</span><br><span class="line">--enable-languages=c,c++,fortran \</span><br><span class="line">--disable-multilib \</span><br><span class="line">--disable-werror</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><p>确认配置成功后编译：<code>make -j4</code></p>
+</li>
+<li><p>编译成功后安装：<code>make install</code></p>
+</li>
+<li><p>配置环境变量：在<code>#HOME</code>目录下，进入<code>.bashrc</code>文件，添加内容</p>
+</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">export PATH=$HOME/software/gcc-16.2.0/bin:$PATH</span><br><span class="line">export LD_LIBRARY_PATH=$HOME/software/gcc-16.2.0/lib64$&#123;LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><p>执行<code>source #HOME/.bashrc</code>或者重启服务器</p>
+</li>
+<li><p>最后验证：<code>gfortran –version</code></p>
+</li>
+</ul>
+<p>正常输出gfortran的版本号，即为安装成功。</p>
+<h2 id="gfortran的替代方案"><a href="#gfortran的替代方案" class="headerlink" title="gfortran的替代方案"></a>gfortran的替代方案</h2><p>卢天老师提供了另一个解决办法：默认情况<code>prepare.sh</code>是调用gfortran编译器来编译MECP程序。如果服务器没有gfortran，可以改用ifort编译，做法是在<code>prepare.sh</code>里在gfortran前头写上#将之注释掉，而把ifort那行开头的#去掉。</p>
+<h1 id="操作过程"><a href="#操作过程" class="headerlink" title="操作过程"></a>操作过程</h1><p>在Input_Header文件中需要注意的事项：%chk必须得写，chk文件具体怎么命名无所谓。<code>force</code>和<code>guess(read)</code>这两个关键词是必须写的，其它关键词，包括方法和基组、辅助SCF收敛的选项等，根据实际情况去写。必须用#n。</p>
+<ul>
+<li><p>在<code>Input_Header_A</code>文件内添加内容：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">%mem=100GB</span><br><span class="line">%nproc=90</span><br><span class="line">%chk=singlet.chk</span><br><span class="line">#n pbe1pbe genecp scrf=(SMD,Solvent=DMSO) force guess(read)</span><br><span class="line"></span><br><span class="line">First State</span><br><span class="line"></span><br><span class="line">2 1</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>在<code>Input_Header_B</code>文件内添加内容：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">%mem=100GB</span><br><span class="line">%nproc=90</span><br><span class="line">%chk=triplet.chk</span><br><span class="line">#n pbe1pbe genecp scrf=(SMD,Solvent=DMSO) force guess(read)</span><br><span class="line"></span><br><span class="line">triplet State</span><br><span class="line"></span><br><span class="line">2 3</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>优化分子为配合物，需要使用混合基组，<code>Input_Tail</code>文件内添加内容：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">C H N 0</span><br><span class="line">def2SVP</span><br><span class="line">****</span><br><span class="line">Ru 0</span><br><span class="line">SDD</span><br><span class="line">****</span><br><span class="line"></span><br><span class="line">Ru 0</span><br><span class="line">SDD</span><br><span class="line">（这个空行保留）</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>在<code>geom</code>里填好体系初始结构，注意末尾空一行，原子名必须用元素的序号代替。（研究目标为非辐射跃迁路径，使用<sup>3</sup>MC态构型）</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">6   -0.17110831    0.45776462    0.00000000</span><br><span class="line">8   -0.01984499   -0.74914326    0.00000000</span><br><span class="line">1   -1.10138660    1.00356716    0.00000000</span><br><span class="line">1    0.76276200    0.95429984    0.54191098</span><br><span class="line">1    0.76276200    0.95429984   -0.54191098</span><br><span class="line">（这个空行保留）</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure></li>
+</ul>
+<p>给所有文件添加权限<code>chmod +x *</code></p>
+<p>运行<code>./prepare.sh</code>：这将会在当前目录下编译产生<code>MECP.x</code>可执行文件、运行进度文件<code>ProgFile</code>、主脚本<code>runMECP.sh</code>，并且清空当前目录下的零碎文件和JOBS目录。</p>
+<p>运行<code>./runfirst.sh</code>，这将会在初始结构下对两个态进行计算，产生<code>Job0_A.gjf</code>、<code>Job0_B.gjf</code>、<code>Job0_A.log</code>、<code>Job0_B.log</code>以及相应的chk文件。</p>
+<img src="/posts/31cfcf51/31cfcf51-02.png" width="100%/">
+
+<p>运行<code>./runMECP.sh</code>，即开始搜索MECP，直到全部标准收敛为止，收敛信息会不断输出到屏幕上以便监控。随着搜索的进行，<code>geom</code>文件会不断更新为当前结构，<code>ab_initio</code>文件内容会不断更新为当前两个态的能量和梯度，ProgFile里记录的进度信息也会不断更新。</p>
+<img src="/posts/31cfcf51/31cfcf51-03.png" width="100%/">
+
+<p>收敛完成后，屏幕上显示5个YES。</p>
+<p>此时<code>geom</code>文件中的结构就是MECP结构了。从<code>ab_initio</code>文件中可见，两个态的能量。搜索过程的详细信息在<code>ReportFile</code>里可看到。</p>
+<h1 id="其它"><a href="#其它" class="headerlink" title="其它"></a>其它</h1><ul>
+<li><p>如果要调整收敛判断阈值，应修改<code>temp/MECP.f</code>的第300行。总共有5个标准。TDE是能量变化，TDXMax和TDXRMS是位移最大值和方均根，TGMax和TGRMS是受力最大值和方均根。默认情况下，受力和位移判断标准比Gaussian几何优化默认判断标准松将近一倍。</p>
+</li>
+<li><p>如果要调整搜索步数上限，应修改<code>temp/runMECP.sh</code>第30行的数字。默认是100步。</p>
+</li>
+</ul>
+<p>进行如上修改后需再次运行<code>./prepare.sh</code>方可生效。</p>
+<ul>
+<li><p>将traj.xyz拖到VMD程序的主窗口里可以看到搜索过程结构的变化。</p>
+</li>
+<li><p>MECP一般没必要算它的自由能，绝大部分涉及到MECP的文章中也只讨论电子能量。</p>
+</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>本文作者： </strong>Komanch
+  </li>
+  <li class="post-copyright-link">
+    <strong>本文链接：</strong>
+    <a href="https://mancekou.github.io/posts/31cfcf51/" title="sobMECP软件使用">https://mancekou.github.io/posts/31cfcf51/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+			
+			<footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Gaussian/" rel="tag"># Gaussian</a>
+              <a href="/tags/subMECP/" rel="tag"># subMECP</a>
+              <a href="/tags/MECP/" rel="tag"># MECP</a>
+          </div>
+        
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/posts/6e91b400/" rel="prev" title="依旧历，总结25">
+      <i class="fa fa-chevron-left"></i> 依旧历，总结25
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+        
+        <script src="https://giscus.app/client.js"
+				        data-repo="ManceKou/ManceKou.github.io"
+				        data-repo-id="MDEwOlJlcG9zaXRvcnkxODg2MzcxOTE="
+				        data-category="Comments"
+				        data-category-id="DIC_kwDOCz5gB84CcRNH"
+				        data-mapping="pathname"
+				        data-strict="0"
+				        data-reactions-enabled="1"
+				        data-emit-metadata="0"
+				        data-input-position="bottom"
+				        data-theme="preferred_color_scheme"
+				        data-lang="zh-CN"
+				        crossorigin="anonymous"
+				        async>
+				</script>
+      </footer>
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD"><span class="nav-number">1.</span> <span class="nav-text">软件下载</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%89%8D%E6%9C%9F%E5%87%86%E5%A4%87"><span class="nav-number">2.</span> <span class="nav-text">前期准备</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Gaussian"><span class="nav-number">2.1.</span> <span class="nav-text">Gaussian</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#subMECP"><span class="nav-number">2.2.</span> <span class="nav-text">subMECP</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#gfortran%EF%BC%88%E9%87%87%E7%94%A8%E6%96%B9%E6%A1%88%EF%BC%89"><span class="nav-number">2.3.</span> <span class="nav-text">gfortran（采用方案）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#gfortran%E7%9A%84%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88"><span class="nav-number">2.4.</span> <span class="nav-text">gfortran的替代方案</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%93%8D%E4%BD%9C%E8%BF%87%E7%A8%8B"><span class="nav-number">3.</span> <span class="nav-text">操作过程</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%B6%E5%AE%83"><span class="nav-number">4.</span> <span class="nav-text">其它</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Komanch"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Komanch</p>
+  <div class="site-description" itemprop="description">记录一些故事的地方</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives">
+          <span class="site-state-item-count">18</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/categories/">
+          
+        <span class="site-state-item-count">6</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+          
+        <span class="site-state-item-count">30</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="mailto:koumch20@outlook.com" title="E-Mail → mailto:koumch20@outlook.com" rel="noopener" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.researchgate.net/profile/Manchang-Kou" title="Researchgate → https:&#x2F;&#x2F;www.researchgate.net&#x2F;profile&#x2F;Manchang-Kou" rel="noopener" target="_blank"><i class="fa fa-share-alt fa-fw"></i>Researchgate</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://mancekou.github.io/posts/6e97f420/#more" title="个人收藏页 → https:&#x2F;&#x2F;mancekou.github.io&#x2F;posts&#x2F;6e97f420&#x2F;#more"><i class="fas fa-bookmark fa-fw"></i>个人收藏页</a>
+      </span>
+  </div>
+  <div class="">
+    <a target="_blank" class="social-link" href="/atom.xml" style="color: Orange;">
+      <span class="icon">
+        <i class="fa fa-rss"></i>
+      </span>
+      <span class="label">RSS</span>
+    </a>
+  </div>
+  <div class="cc-license motion-element" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
+  </div>
+
+
+  <div class="links-of-blogroll motion-element">
+    <div class="links-of-blogroll-title"><i class="fa fa-link fa-fw"></i>
+      Links
+    </div>
+    <ul class="links-of-blogroll-list">
+        <li class="links-of-blogroll-item">
+          <a href="https://yihui.org/" title="https:&#x2F;&#x2F;yihui.org&#x2F;" rel="noopener" target="_blank">谢益辉</a>
+        </li>
+        <li class="links-of-blogroll-item">
+          <a href="https://jinjipang.com/" title="https:&#x2F;&#x2F;jinjipang.com&#x2F;" rel="noopener" target="_blank">逄金吉</a>
+        </li>
+        <li class="links-of-blogroll-item">
+          <a href="https://yuanfan.rbind.io/" title="https:&#x2F;&#x2F;yuanfan.rbind.io&#x2F;" rel="noopener" target="_blank">袁凡</a>
+        </li>
+        <li class="links-of-blogroll-item">
+          <a href="https://yufree.cn/" title="https:&#x2F;&#x2F;yufree.cn&#x2F;" rel="noopener" target="_blank">于淼</a>
+        </li>
+        <li class="links-of-blogroll-item">
+          <a href="https://mednoter.com/" title="https:&#x2F;&#x2F;mednoter.com&#x2F;" rel="noopener" target="_blank">吕小荣</a>
+        </li>
+        <li class="links-of-blogroll-item">
+          <a href="https://innei.in/about" title="https:&#x2F;&#x2F;innei.in&#x2F;about" rel="noopener" target="_blank">拾一 Innei</a>
+        </li>
+        <li class="links-of-blogroll-item">
+          <a href="https://blog.jiangshen.org/" title="https:&#x2F;&#x2F;blog.jiangshen.org&#x2F;" rel="noopener" target="_blank">Jiang Shen</a>
+        </li>
+    </ul>
+  </div>
+      </div>
+      
+      <!-- Begin Insert clustrmaps.com -->
+    		<!-- <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=WYwfY2m-S2A9AF2BbM9sR-sSfTTJszs7DpiRejm2-Pk&cl=ffffff&w=a"></script> -->
+    	<!-- End Insert clustrmaps.com -->
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 2019 – 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">Komanch</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-area"></i>
+    </span>
+      <span class="post-meta-item-text">站点总字数：</span>
+    <span title="站点总字数">53k</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+      <span class="post-meta-item-text">站点阅读时长 &asymp;</span>
+    <span title="站点阅读时长">1:37</span>
+</div>
+  <div class="powered-by">
+    <!--  %%注释掉 由 Hexo & NexT.Pisces 强力驱动由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+    -->
+  </div>
+
+<span id="sitetime"></span>
+<script language=javascript>
+	function siteTime(){
+		window.setTimeout("siteTime()", 1000);
+		var seconds = 1000;
+		var minutes = seconds * 60;
+		var hours = minutes * 60;
+		var days = hours * 24;
+		var years = days * 365;
+		var today = new Date();
+		var todayYear = today.getFullYear();
+		var todayMonth = today.getMonth()+1;
+		var todayDate = today.getDate();
+		var todayHour = today.getHours();
+		var todayMinute = today.getMinutes();
+		var todaySecond = today.getSeconds();
+		/* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
+		year - 作为date对象的年份，为4位年份值
+		month - 0-11之间的整数，做为date对象的月份
+		day - 1-31之间的整数，做为date对象的天数
+		hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
+		minutes - 0-59之间的整数，做为date对象的分钟数
+		seconds - 0-59之间的整数，做为date对象的秒数
+		microseconds - 0-999之间的整数，做为date对象的毫秒数 */
+		var t1 = Date.UTC(2019,05,25,22,00,00); //北京时间2018-2-13 00:00:00
+		var t2 = Date.UTC(todayYear,todayMonth,todayDate,todayHour,todayMinute,todaySecond);
+		var diff = t2-t1;
+		var diffYears = Math.floor(diff/years);
+		var diffDays = Math.floor((diff/days)-diffYears*365);
+		var diffHours = Math.floor((diff-(diffYears*365+diffDays)*days)/hours);
+		var diffMinutes = Math.floor((diff-(diffYears*365+diffDays)*days-diffHours*hours)/minutes);
+		var diffSeconds = Math.floor((diff-(diffYears*365+diffDays)*days-diffHours*hours-diffMinutes*minutes)/seconds);
+		document.getElementById("sitetime").innerHTML=" 已运行 "+ diffYears +" 年 "+ diffDays+" 天 "+diffHours+" 小时 "+diffMinutes+" 分钟 "+diffSeconds+" 秒";
+	}
+	siteTime();
+</script>
+        
+<div class="busuanzi-count">
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</div>
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/pisces.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+</body>
+</html>
