@@ -29,7 +29,7 @@
 <meta property="og:description" content="该部分内容为一些网页收藏，主要包括常用网址、网站类小工具、期刊网址。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2021-09-07T10:24:53.000Z">
-<meta property="article:modified_time" content="2025-09-23T15:43:59.935Z">
+<meta property="article:modified_time" content="2026-12-18T14:38:03.779Z">
 <meta property="article:author" content="Komanch">
 <meta property="article:tag" content="links">
 <meta name="twitter:card" content="summary">
@@ -227,7 +227,7 @@
                 <i class="far fa-file-word"></i>
               </span>
                 <span class="post-meta-item-text">本文字数：</span>
-              <span>2.5k</span>
+              <span>2.2k</span>
             </span>
             <span class="post-meta-item" title="阅读时长">
               <span class="post-meta-item-icon">
@@ -248,7 +248,6 @@
       
         <p>该部分内容为一些网页收藏，主要包括常用网址、网站类小工具、期刊网址。</p>
 <span id="more"></span>
-
 <style>
     h1 {
         text-align: center;
@@ -256,31 +255,35 @@
     .links-content{
         margin-top:1rem;
     }
-    .link-navigation::after {
-        content: " ";
-        display: block;
-        clear: both;
+    .link-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
     }
     .card {
-        float: left;
-        width: 40%;
-        font-size: 1rem;
-        padding: 10px 2.5%;
-        border-radius: 4px;
-        transition-duration: 0.15s;
-        margin-bottom: 1rem;
-        margin-left: 2.4%;
-        margin-right: 2.4%;
-        display:flex;
-        border: 1px solid #ccc
+            flex: 1 1 max(280px, calc(25% - 0.75rem));
+            min-width: 0;
+            box-sizing: border-box;
+            font-size: 1rem;
+            padding: 10px 16px;
+            border-radius: 4px;
+            transition: transform 0.25s ease,
+                    background-color 0.25s ease,
+                    border-color 0.25s ease,
+                    box-shadow 0.25s ease;
+            display: flex;
+            border: 1px solid #ccc;
     }
     .card-header {
         width: 45%;
         text-align: center;
     }
     .card:hover {
-        transform: scale(1.1);
-        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.12), 0 0 6px 0 rgba(0, 0, 0, 0.04);
+        transform: scale(1.03);
+        background-color: #f0faf5;
+                border-color: #2d8a62;
+        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.12),
+                    0 0 6px 0 rgba(0, 0, 0, 0.04);
     }
     .card a {
         border:none;
@@ -303,8 +306,9 @@
         font-weight: bold;
         text-decoration: none;
     }
-    .card .card-header a:hover {
-        color: #fc6423;
+    /* 鼠标悬浮卡片时，标题变色 */
+    .card:hover .card-header a {
+        color: #344e41;
         text-decoration: none;
     }
     .card .card-header .info {
@@ -315,16 +319,15 @@
         overflow: hidden;
         white-space: nowrap;
     }
-    /* 响应式样式 */  
-    @media (max-width: 1024px) {  
-        .link-navigation {  
-            flex-direction: column; /* 在小屏幕上改为列布局 */  
-        }  
-      
-        .card {  
-            width: 90%; /* 占据全部宽度 */  
-            margin-bottom: 1rem; /* 可调整移动端间距 */  
-        }  
+    /* 鼠标悬浮卡片时，描述文字变色 */
+        .card:hover .card-header .info {
+        color: #687d72;
+        text-decoration: none;
+    }
+    /* 文字过渡动画 */
+    .card .card-header a,
+    .card .card-header .info {
+            transition: color 0.25s ease;
     }
 </style>
 
@@ -359,7 +362,7 @@
       <div class="card">
          <div class="card-header">
             <div>
-               <a target="_blank" rel="noopener" href="http://202.201.13.16/genee/">大型仪器共享平台</a>
+               <a target="_blank" rel="noopener" href="https://yqgx.lzu.edu.cn/lims/">大型仪器共享平台</a>
             </div>
             <div class="info">送样的地方</div>
          </div>
@@ -427,22 +430,6 @@
             <div class="info">免费提供学术文献的网站</div>
          </div>
       </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://chat.deepseek.com/">Deepseek</a>
-            </div>
-            <div class="info">DeepSeek-探索未至之境</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://yiyan.baidu.com/">文心一言</a>
-            </div>
-            <div class="info">百度全新一代知识增强大语言模型</div>
-         </div>
-      </div>
     </div>
   </div>
 </body>
@@ -464,14 +451,6 @@
                <a href="https://mancekou.github.io/posts/2504b91/#more">常见NMR碳谱溶剂峰</a>
             </div>
             <div class="info">查阅碳谱溶剂峰</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://www.nvtav.asia/">谷歌搜索</a>
-            </div>
-            <div class="info">该链接为镜像网址</div>
          </div>
       </div>
       <div class="card">
@@ -558,6 +537,61 @@
   </div>
 </body>
 
+<h1 id="AI相关"><a href="#AI相关" class="headerlink" title="AI相关"></a>AI相关</h1><body>
+    <div class="links-content">
+        <div class="link-navigation">
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a target="_blank" rel="noopener" href="https://chat.deepseek.com/">Deepseek</a>
+            </div>
+            <div class="info">DeepSeek-探索未至之境</div>
+         </div>
+      </div>
+     <div class="card">
+         <div class="card-header">
+            <div>
+               <a target="_blank" rel="noopener" href="https://platform.deepseek.com/">Deepseek开发平台</a>
+            </div>
+            <div class="info">DS的API调用平台</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPT</a>
+            </div>
+            <div class="info">Chat, Work, Create & Code with AI</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a target="_blank" rel="noopener" href="https://gemini.google.com/">Gemini</a>
+            </div>
+            <div class="info">Google开发的AI</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a target="_blank" rel="noopener" href="https://www.doubao.com/chat/">豆包</a>
+            </div>
+            <div class="info">AI聊天智能对话问答助手</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a target="_blank" rel="noopener" href="https://www.helpaio.com/">Help AIO</a>
+            </div>
+            <div class="info">AI中转站</div>
+         </div>
+      </div>
+    </div>
+  </div>
+</body>
+
 <h1 id="试剂药品"><a href="#试剂药品" class="headerlink" title="试剂药品"></a>试剂药品</h1><body>
     <div class="links-content">
         <div class="link-navigation">
@@ -601,11 +635,27 @@
             <div class="info">生物相关的试剂平台</div>
          </div>
       </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a target="_blank" rel="noopener" href="https://www.solarbio.com/">索莱宝</a>
+            </div>
+            <div class="info">生物相关的试剂平台</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a target="_blank" rel="noopener" href="https://www.yeasen.com/">翌圣</a>
+            </div>
+            <div class="info">生物相关的试剂平台</div>
+         </div>
+      </div>
     </div>
   </div>
 </body>
 
-<h1 id="一些论坛"><a href="#一些论坛" class="headerlink" title="一些论坛"></a>一些论坛</h1><body>
+<h1 id="国内论坛"><a href="#国内论坛" class="headerlink" title="国内论坛"></a>国内论坛</h1><body>
     <div class="links-content">
         <div class="link-navigation">
       <div class="card">
@@ -616,25 +666,17 @@
             <div class="info">国内最大的计算化学论坛</div>
          </div>
       </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://zotero-chinese.com/">Zotero非官方中文社区</a>
-            </div>
-            <div class="info">更详细、更易于理解的Zotero中文文档和指导</div>
-         </div>
-      </div>
-    </div>
+          </div>
   </div>
 </body>
 
-<h1 id="影视网址"><a href="#影视网址" class="headerlink" title="影视网址"></a>影视网址</h1><body>
+<h1 id="影音网站"><a href="#影音网站" class="headerlink" title="影音网站"></a>影音网站</h1><body>
     <div class="links-content">
         <div class="link-navigation">
       <div class="card">
          <div class="card-header">
             <div>
-               <a target="_blank" rel="noopener" href="https://ddys.pro/">低端影视</a>
+               <a target="_blank" rel="noopener" href="https://ddys.ai/">低端影视</a>
             </div>
             <div class="info">便捷及超清画质的在线影视剧平台</div>
          </div>
@@ -650,26 +692,19 @@
       <div class="card">
          <div class="card-header">
             <div>
-               <a target="_blank" rel="noopener" href="https://www.agedm.org/">AGE动漫</a>
-            </div>
-            <div class="info">看动漫</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
                <a target="_blank" rel="noopener" href="https://www.douyin.com/">抖音</a>
             </div>
             <div class="info">短视频平台</div>
          </div>
       </div>
-    </div>
-  </div>
-</body>
-
-<h1 id="音乐网址"><a href="#音乐网址" class="headerlink" title="音乐网址"></a>音乐网址</h1><body>
-    <div class="links-content">
-        <div class="link-navigation">
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a target="_blank" rel="noopener" href="https://www.xiaohongshu.com/">小红书</a>
+            </div>
+            <div class="info">看看乐子得了</div>
+         </div>
+      </div>
       <div class="card">
          <div class="card-header">
             <div>
@@ -684,6 +719,14 @@
                <a target="_blank" rel="noopener" href="https://music.apple.com/">Apple Music</a>
             </div>
             <div class="info">Apple官方音乐平台</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a target="_blank" rel="noopener" href="https://tingfm.net/">听FM</a>
+            </div>
+            <div class="info">无登录听广播</div>
          </div>
       </div>
     </div>
@@ -707,125 +750,6 @@
                <a target="_blank" rel="noopener" href="https://cook.yunyoujun.cn/">食用手册</a>
             </div>
             <div class="info">给自己吃什么找个方案</div>
-         </div>
-      </div>
-    </div>
-  </div>
-</body>
-
-<h1 id="期刊网址"><a href="#期刊网址" class="headerlink" title="期刊网址"></a>期刊网址</h1><body>
-    <div class="links-content">
-        <div class="link-navigation">
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://pubs.acs.org/journal/jacsat">Journal of the American Chemical Society</a>
-            </div>
-            <div class="info">ACS旗下JACS</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://onlinelibrary.wiley.com/journal/15213757">Angewandte Chemie International Edition</a>
-            </div>
-            <div class="info">Wiley旗下Angew</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://onlinelibrary.wiley.com/journal/15214095">Advanced Materials</a>
-            </div>
-            <div class="info">Wiley旗下AM</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://onlinelibrary.wiley.com/journal/16163028">Advanced Functional Materials</a>
-            </div>
-            <div class="info">Wiley旗下AFM</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://onlinelibrary.wiley.com/journal/21922659">Advanced Healthcare Materials</a>
-            </div>
-            <div class="info">Wiley旗下AHM</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://pubs.acs.org/journal/ancac3">ACS Nano</a>
-            </div>
-            <div class="info">ACS旗下Nano</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://pubs.acs.org/journal/aamick">ACS Applied Materials & Interfaces</a>
-            </div>
-            <div class="info">ACS旗下AMI</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://pubs.acs.org/journal/ancham">Analytical Chemistry</a>
-            </div>
-            <div class="info">ACS旗下AC</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://pubs.acs.org/journal/jmcmar">Journal of Medicinal Chemistry</a>
-            </div>
-            <div class="info">ACS旗下JMC</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://pubs.acs.org/journal/inocaj">Inorganic Chemistry</a>
-            </div>
-            <div class="info">ACS旗下IC</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://www.sciencedirect.com/journal/sensors-and-actuators-b-chemical">Sensors and Actuators B: Chemicaly</a>
-            </div>
-            <div class="info">Elsevier旗下Sensor B</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://www.sciencedirect.com/journal/talanta">Talanta</a>
-            </div>
-            <div class="info">Elsevier旗下Talanta</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://www.sciencedirect.com/journal/dyes-and-pigments">Dyes and Pigments</a>
-            </div>
-            <div class="info">Elsevier旗下DP</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a target="_blank" rel="noopener" href="https://chemrxiv.org/engage/chemrxiv/public-dashboard">ChemRxiv</a>
-            </div>
-            <div class="info">预印版文献网址</div>
          </div>
       </div>
     </div>
@@ -958,7 +882,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AD%A6%E6%A0%A1%E7%9B%B8%E5%85%B3"><span class="nav-number">1.</span> <span class="nav-text">学校相关</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AD%A6%E4%B9%A0%E7%BD%91%E5%9D%80"><span class="nav-number">2.</span> <span class="nav-text">学习网址</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B7%A5%E5%85%B7%E7%BD%91%E5%9D%80"><span class="nav-number">3.</span> <span class="nav-text">工具网址</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%AF%95%E5%89%82%E8%8D%AF%E5%93%81"><span class="nav-number">4.</span> <span class="nav-text">试剂药品</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E4%BA%9B%E8%AE%BA%E5%9D%9B"><span class="nav-number">5.</span> <span class="nav-text">一些论坛</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BD%B1%E8%A7%86%E7%BD%91%E5%9D%80"><span class="nav-number">6.</span> <span class="nav-text">影视网址</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%9F%B3%E4%B9%90%E7%BD%91%E5%9D%80"><span class="nav-number">7.</span> <span class="nav-text">音乐网址</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BF%AB%E4%B9%90%E4%B8%80%E4%B8%8B"><span class="nav-number">8.</span> <span class="nav-text">快乐一下</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%9C%9F%E5%88%8A%E7%BD%91%E5%9D%80"><span class="nav-number">9.</span> <span class="nav-text">期刊网址</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%A0%94%E7%A9%B6%E5%B0%8F%E7%BB%84"><span class="nav-number">10.</span> <span class="nav-text">研究小组</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AD%A6%E6%A0%A1%E7%9B%B8%E5%85%B3"><span class="nav-number">1.</span> <span class="nav-text">学校相关</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AD%A6%E4%B9%A0%E7%BD%91%E5%9D%80"><span class="nav-number">2.</span> <span class="nav-text">学习网址</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B7%A5%E5%85%B7%E7%BD%91%E5%9D%80"><span class="nav-number">3.</span> <span class="nav-text">工具网址</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#AI%E7%9B%B8%E5%85%B3"><span class="nav-number">4.</span> <span class="nav-text">AI相关</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%AF%95%E5%89%82%E8%8D%AF%E5%93%81"><span class="nav-number">5.</span> <span class="nav-text">试剂药品</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%BD%E5%86%85%E8%AE%BA%E5%9D%9B"><span class="nav-number">6.</span> <span class="nav-text">国内论坛</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BD%B1%E9%9F%B3%E7%BD%91%E7%AB%99"><span class="nav-number">7.</span> <span class="nav-text">影音网站</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BF%AB%E4%B9%90%E4%B8%80%E4%B8%8B"><span class="nav-number">8.</span> <span class="nav-text">快乐一下</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%A0%94%E7%A9%B6%E5%B0%8F%E7%BB%84"><span class="nav-number">9.</span> <span class="nav-text">研究小组</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 
@@ -1082,7 +1006,7 @@
       <i class="fa fa-coffee"></i>
     </span>
       <span class="post-meta-item-text">站点阅读时长 &asymp;</span>
-    <span title="站点阅读时长">1:37</span>
+    <span title="站点阅读时长">1:36</span>
 </div>
   <div class="powered-by">
     <!--  %%注释掉 由 Hexo & NexT.Pisces 强力驱动由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
