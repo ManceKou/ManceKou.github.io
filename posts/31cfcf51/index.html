@@ -254,14 +254,12 @@
       
         <p>为运行sobMECP程序写的使用教程。</p>
 <span id="more"></span>
-
 <h1 id="软件下载"><a href="#软件下载" class="headerlink" title="软件下载"></a>软件下载</h1><p>sobMECP程序从卢天老师官网下载，网址为：<a target="_blank" rel="noopener" href="http://sobereva.com/soft/sobMECP.zip">http://sobereva.com/soft/sobMECP.zip</a>。</p>
 <p>以下内容仅针对我遇见的问题进行描述，普适化教程见卢天老师博客写的使用教程《<a target="_blank" rel="noopener" href="http://sobereva.com/286">使用sobMECP程序结合Gaussian程序搜索极小能量交叉点</a>》。</p>
 <h1 id="前期准备"><a href="#前期准备" class="headerlink" title="前期准备"></a>前期准备</h1><p>程序运行需要的条件：Gaussian16，subMECP，gfortran。</p>
 <h2 id="Gaussian"><a href="#Gaussian" class="headerlink" title="Gaussian"></a>Gaussian</h2><p>Gaussian16服务器已经安装，通过<code>module load g16</code>加载即可。</p>
 <p>因为，服务器采用module系统管理软件，因此，不通过脚本提交任务将没有权限读写gaussian的缓存文件夹，故会出现报错，内容如下：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Running Job0_A.gjf...</span><br><span class="line">FIO/stdio: Permission denied （权限不足）</span><br><span class="line">FIO-F-/OPEN/unit=11/error code returned by host stdio - 13. （Linux 文件访问权限错误）</span><br><span class="line"> File name = /opt/pub/softwares/g16-c01AVX2/src/Gau-1307102.inp</span><br><span class="line"> In source file ml0.f, at line number 197</span><br><span class="line">addr2line: &#x27;g16&#x27;: No such file</span><br><span class="line">  g16() [0x1677be7]</span><br><span class="line">addr2line: &#x27;g16&#x27;: No such file</span><br><span class="line">  g16() [0x163198f]</span><br><span class="line">…</span><br></pre></td></tr></table></figure>
-
 <p>这些提示表明：服务器上Gaussian在公共软件安装目录，而不是个人用户目录。普通用户通常只有读取和执行权限，没有写入权限。</p>
 <p>Gaussian尝试在这里创建临时文件，但没有权限，导致计算终止。</p>
 <p>解决办法，在自己的用户目录创建临时文件的存储位置：</p>
@@ -281,8 +279,7 @@
 <p><em>对于在自己账号下安装了Gaussian16的情况，则不需要这么麻烦，保证<code>.bashrc</code>中添加了g16的路径和缓存文件路径即可。</em></p>
 <h2 id="subMECP"><a href="#subMECP" class="headerlink" title="subMECP"></a>subMECP</h2><p>将下载的sobMECP放于服务器用户根目录<code>#HOME/</code>，解压subMECP软件<code>unzip sobMECP.zip</code>。</p>
 <p>解压后目录</p>
-<img src="/posts/31cfcf51/31cfcf51-01.png" width="100%/">
-
+<p><img src="/posts/31cfcf51/31cfcf51-01.png" width="100%/"></p>
 <p>其后的任务提交，将在这个目录进行。</p>
 <h2 id="gfortran（采用方案）"><a href="#gfortran（采用方案）" class="headerlink" title="gfortran（采用方案）"></a>gfortran（采用方案）</h2><p>如果服务器没有，则需要安装。</p>
 <p><strong>服务器未联网情况：</strong></p>
@@ -316,7 +313,6 @@
 </li>
 </ul>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">../gcc-16.2.0/configure \</span><br><span class="line">--prefix=$HOME/software/gcc-16.2.0 \</span><br><span class="line">--enable-languages=c,c++,fortran \</span><br><span class="line">--disable-multilib \</span><br><span class="line">--disable-werror</span><br></pre></td></tr></table></figure>
-
 <ul>
 <li><p>确认配置成功后编译：<code>make -j4</code></p>
 </li>
@@ -326,7 +322,6 @@
 </li>
 </ul>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">export PATH=$HOME/software/gcc-16.2.0/bin:$PATH</span><br><span class="line">export LD_LIBRARY_PATH=$HOME/software/gcc-16.2.0/lib64$&#123;LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH&#125;</span><br></pre></td></tr></table></figure>
-
 <ul>
 <li><p>执行<code>source #HOME/.bashrc</code>或者重启服务器</p>
 </li>
@@ -347,16 +342,15 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">C H N 0</span><br><span class="line">def2SVP</span><br><span class="line">****</span><br><span class="line">Ru 0</span><br><span class="line">SDD</span><br><span class="line">****</span><br><span class="line"></span><br><span class="line">Ru 0</span><br><span class="line">SDD</span><br><span class="line">（这个空行保留）</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure>
 </li>
 <li><p>在<code>geom</code>里填好体系初始结构，注意末尾空一行，原子名必须用元素的序号代替。（研究目标为非辐射跃迁路径，使用<sup>3</sup>MC态构型）</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">6   -0.17110831    0.45776462    0.00000000</span><br><span class="line">8   -0.01984499   -0.74914326    0.00000000</span><br><span class="line">1   -1.10138660    1.00356716    0.00000000</span><br><span class="line">1    0.76276200    0.95429984    0.54191098</span><br><span class="line">1    0.76276200    0.95429984   -0.54191098</span><br><span class="line">（这个空行保留）</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure></li>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">6   -0.17110831    0.45776462    0.00000000</span><br><span class="line">8   -0.01984499   -0.74914326    0.00000000</span><br><span class="line">1   -1.10138660    1.00356716    0.00000000</span><br><span class="line">1    0.76276200    0.95429984    0.54191098</span><br><span class="line">1    0.76276200    0.95429984   -0.54191098</span><br><span class="line">（这个空行保留）</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure>
+</li>
 </ul>
 <p>给所有文件添加权限<code>chmod +x *</code></p>
 <p>运行<code>./prepare.sh</code>：这将会在当前目录下编译产生<code>MECP.x</code>可执行文件、运行进度文件<code>ProgFile</code>、主脚本<code>runMECP.sh</code>，并且清空当前目录下的零碎文件和JOBS目录。</p>
 <p>运行<code>./runfirst.sh</code>，这将会在初始结构下对两个态进行计算，产生<code>Job0_A.gjf</code>、<code>Job0_B.gjf</code>、<code>Job0_A.log</code>、<code>Job0_B.log</code>以及相应的chk文件。</p>
-<img src="/posts/31cfcf51/31cfcf51-02.png" width="100%/">
-
+<p><img src="/posts/31cfcf51/31cfcf51-02.png" width="100%/"></p>
 <p>运行<code>./runMECP.sh</code>，即开始搜索MECP，直到全部标准收敛为止，收敛信息会不断输出到屏幕上以便监控。随着搜索的进行，<code>geom</code>文件会不断更新为当前结构，<code>ab_initio</code>文件内容会不断更新为当前两个态的能量和梯度，ProgFile里记录的进度信息也会不断更新。</p>
-<img src="/posts/31cfcf51/31cfcf51-03.png" width="100%/">
-
+<p><img src="/posts/31cfcf51/31cfcf51-03.png" width="100%/"></p>
 <p>收敛完成后，屏幕上显示5个YES。</p>
 <p>此时<code>geom</code>文件中的结构就是MECP结构了。从<code>ab_initio</code>文件中可见，两个态的能量。搜索过程的详细信息在<code>ReportFile</code>里可看到。</p>
 <h1 id="其它"><a href="#其它" class="headerlink" title="其它"></a>其它</h1><ul>
@@ -504,7 +498,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
           <a href="/archives">
-          <span class="site-state-item-count">19</span>
+          <span class="site-state-item-count">20</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -607,13 +601,13 @@
       <i class="fa fa-chart-area"></i>
     </span>
       <span class="post-meta-item-text">站点总字数：</span>
-    <span title="站点总字数">63k</span>
+    <span title="站点总字数">69k</span>
     <span class="post-meta-divider">|</span>
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
       <span class="post-meta-item-text">站点阅读时长 &asymp;</span>
-    <span title="站点阅读时长">1:55</span>
+    <span title="站点阅读时长">2:05</span>
 </div>
   <div class="powered-by">
     <!--  %%注释掉 由 Hexo & NexT.Pisces 强力驱动由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
