@@ -64,6 +64,252 @@
       </tags>
   </entry>
   <entry>
+    <title>sobMECP软件使用</title>
+    <url>/posts/31cfcf51/</url>
+    <content><![CDATA[<p>为运行sobMECP程序写的使用教程。</p>
+<span id="more"></span>
+
+<h1 id="软件下载"><a href="#软件下载" class="headerlink" title="软件下载"></a>软件下载</h1><p>sobMECP程序从卢天老师官网下载，网址为：<a href="http://sobereva.com/soft/sobMECP.zip">http://sobereva.com/soft/sobMECP.zip</a>。</p>
+<p>以下内容仅针对我遇见的问题进行描述，普适化教程见卢天老师博客写的使用教程《<a href="http://sobereva.com/286">使用sobMECP程序结合Gaussian程序搜索极小能量交叉点</a>》。</p>
+<h1 id="前期准备"><a href="#前期准备" class="headerlink" title="前期准备"></a>前期准备</h1><p>程序运行需要的条件：Gaussian16，subMECP，gfortran。</p>
+<h2 id="Gaussian"><a href="#Gaussian" class="headerlink" title="Gaussian"></a>Gaussian</h2><p>Gaussian16服务器已经安装，通过<code>module load g16</code>加载即可。</p>
+<p>因为，服务器采用module系统管理软件，因此，不通过脚本提交任务将没有权限读写gaussian的缓存文件夹，故会出现报错，内容如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Running Job0_A.gjf...</span><br><span class="line">FIO/stdio: Permission denied （权限不足）</span><br><span class="line">FIO-F-/OPEN/unit=11/error code returned by host stdio - 13. （Linux 文件访问权限错误）</span><br><span class="line"> File name = /opt/pub/softwares/g16-c01AVX2/src/Gau-1307102.inp</span><br><span class="line"> In source file ml0.f, at line number 197</span><br><span class="line">addr2line: &#x27;g16&#x27;: No such file</span><br><span class="line">  g16() [0x1677be7]</span><br><span class="line">addr2line: &#x27;g16&#x27;: No such file</span><br><span class="line">  g16() [0x163198f]</span><br><span class="line">…</span><br></pre></td></tr></table></figure>
+
+<p>这些提示表明：服务器上Gaussian在公共软件安装目录，而不是个人用户目录。普通用户通常只有读取和执行权限，没有写入权限。</p>
+<p>Gaussian尝试在这里创建临时文件，但没有权限，导致计算终止。</p>
+<p>解决办法，在自己的用户目录创建临时文件的存储位置：</p>
+<ul>
+<li><p>在<code>#HOME</code>目录下创建g16_scratch文件夹：<code>mkdir -p &quot;$HOME/g16_scratch&quot;</code></p>
+</li>
+<li><p>重新指定Gaussian临时文件路径，在<code>.bashrc</code>文件中添加如下内容：<code>export GAUSS_SCRDIR=&quot;$HOME/g16_scratch&quot;</code></p>
+</li>
+<li><p>执行<code>source #HOME/.bashrc</code></p>
+</li>
+<li><p>检查设置是否成功：<code>echo &quot;$GAUSS_SCRDIR&quot;</code></p>
+</li>
+<li><p>应当输出内容：<code>/home/user_name/g16_scratch</code></p>
+</li>
+</ul>
+<p>以上操作，仅能解决当次问题，重启服务器后，需要重新加载g16和<code>.bashrc</code>文件。</p>
+<p><em>对于在自己账号下安装了Gaussian16的情况，则不需要这么麻烦，保证<code>.bashrc</code>中添加了g16的路径和缓存文件路径即可。</em></p>
+<h2 id="subMECP"><a href="#subMECP" class="headerlink" title="subMECP"></a>subMECP</h2><p>将下载的sobMECP放于服务器用户根目录<code>#HOME/</code>，解压subMECP软件<code>unzip sobMECP.zip</code>。</p>
+<p>解压后目录</p>
+<img src="/posts/31cfcf51/31cfcf51-01.png" width="100%/">
+
+<p>其后的任务提交，将在这个目录进行。</p>
+<h2 id="gfortran（采用方案）"><a href="#gfortran（采用方案）" class="headerlink" title="gfortran（采用方案）"></a>gfortran（采用方案）</h2><p>如果服务器没有，则需要安装。</p>
+<p><strong>服务器未联网情况：</strong></p>
+<ul>
+<li><p>自行下载最新版gcc：<a href="https://gcc.gnu.org/pub/gcc/releases/">https://gcc.gnu.org/pub/gcc/releases/</a></p>
+</li>
+<li><p>文件后缀为<code>.tar.xz</code></p>
+</li>
+<li><p>然后转移到服务器的用户目录下。</p>
+</li>
+</ul>
+<p><strong>服务器联网情况：</strong></p>
+<ul>
+<li>服务器的用户目录下在线下载：<code>wget https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz</code></li>
+</ul>
+<p><strong>软件安装：</strong></p>
+<ul>
+<li><p>解压文件：<code>tar -xJf gcc-16.2.0.tar.xz</code></p>
+</li>
+<li><p>出现文件夹：<code>gcc-16.2.0</code></p>
+</li>
+<li><p>进入文件夹：<code>cd gcc-16.2.0</code></p>
+</li>
+<li><p>在线下载依赖：<code>./contrib/download_prerequisites</code></p>
+</li>
+<li><p>创建编译目录：<code>mkdir ../gcc-build</code></p>
+</li>
+<li><p>进入编译文件夹：<code>cd .. /gcc-build</code></p>
+</li>
+<li><p>配置安装：</p>
+</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">../gcc-16.2.0/configure \</span><br><span class="line">--prefix=$HOME/software/gcc-16.2.0 \</span><br><span class="line">--enable-languages=c,c++,fortran \</span><br><span class="line">--disable-multilib \</span><br><span class="line">--disable-werror</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><p>确认配置成功后编译：<code>make -j4</code></p>
+</li>
+<li><p>编译成功后安装：<code>make install</code></p>
+</li>
+<li><p>配置环境变量：在<code>#HOME</code>目录下，进入<code>.bashrc</code>文件，添加内容</p>
+</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">export PATH=$HOME/software/gcc-16.2.0/bin:$PATH</span><br><span class="line">export LD_LIBRARY_PATH=$HOME/software/gcc-16.2.0/lib64$&#123;LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><p>执行<code>source #HOME/.bashrc</code>或者重启服务器</p>
+</li>
+<li><p>最后验证：<code>gfortran –version</code></p>
+</li>
+</ul>
+<p>正常输出gfortran的版本号，即为安装成功。</p>
+<h2 id="gfortran的替代方案"><a href="#gfortran的替代方案" class="headerlink" title="gfortran的替代方案"></a>gfortran的替代方案</h2><p>卢天老师提供了另一个解决办法：默认情况<code>prepare.sh</code>是调用gfortran编译器来编译MECP程序。如果服务器没有gfortran，可以改用ifort编译，做法是在<code>prepare.sh</code>里在gfortran前头写上#将之注释掉，而把ifort那行开头的#去掉。</p>
+<h1 id="操作过程"><a href="#操作过程" class="headerlink" title="操作过程"></a>操作过程</h1><p>在Input_Header文件中需要注意的事项：%chk必须得写，chk文件具体怎么命名无所谓。<code>force</code>和<code>guess(read)</code>这两个关键词是必须写的，其它关键词，包括方法和基组、辅助SCF收敛的选项等，根据实际情况去写。必须用#n。</p>
+<ul>
+<li><p>在<code>Input_Header_A</code>文件内添加内容：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">%mem=100GB</span><br><span class="line">%nproc=90</span><br><span class="line">%chk=singlet.chk</span><br><span class="line">#n pbe1pbe genecp scrf=(SMD,Solvent=DMSO) force guess(read)</span><br><span class="line"></span><br><span class="line">First State</span><br><span class="line"></span><br><span class="line">2 1</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>在<code>Input_Header_B</code>文件内添加内容：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">%mem=100GB</span><br><span class="line">%nproc=90</span><br><span class="line">%chk=triplet.chk</span><br><span class="line">#n pbe1pbe genecp scrf=(SMD,Solvent=DMSO) force guess(read)</span><br><span class="line"></span><br><span class="line">triplet State</span><br><span class="line"></span><br><span class="line">2 3</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>优化分子为配合物，需要使用混合基组，<code>Input_Tail</code>文件内添加内容：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">C H N 0</span><br><span class="line">def2SVP</span><br><span class="line">****</span><br><span class="line">Ru 0</span><br><span class="line">SDD</span><br><span class="line">****</span><br><span class="line"></span><br><span class="line">Ru 0</span><br><span class="line">SDD</span><br><span class="line">（这个空行保留）</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>在<code>geom</code>里填好体系初始结构，注意末尾空一行，原子名必须用元素的序号代替。（研究目标为非辐射跃迁路径，使用<sup>3</sup>MC态构型）</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">6   -0.17110831    0.45776462    0.00000000</span><br><span class="line">8   -0.01984499   -0.74914326    0.00000000</span><br><span class="line">1   -1.10138660    1.00356716    0.00000000</span><br><span class="line">1    0.76276200    0.95429984    0.54191098</span><br><span class="line">1    0.76276200    0.95429984   -0.54191098</span><br><span class="line">（这个空行保留）</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure></li>
+</ul>
+<p>给所有文件添加权限<code>chmod +x *</code></p>
+<p>运行<code>./prepare.sh</code>：这将会在当前目录下编译产生<code>MECP.x</code>可执行文件、运行进度文件<code>ProgFile</code>、主脚本<code>runMECP.sh</code>，并且清空当前目录下的零碎文件和JOBS目录。</p>
+<p>运行<code>./runfirst.sh</code>，这将会在初始结构下对两个态进行计算，产生<code>Job0_A.gjf</code>、<code>Job0_B.gjf</code>、<code>Job0_A.log</code>、<code>Job0_B.log</code>以及相应的chk文件。</p>
+<img src="/posts/31cfcf51/31cfcf51-02.png" width="100%/">
+
+<p>运行<code>./runMECP.sh</code>，即开始搜索MECP，直到全部标准收敛为止，收敛信息会不断输出到屏幕上以便监控。随着搜索的进行，<code>geom</code>文件会不断更新为当前结构，<code>ab_initio</code>文件内容会不断更新为当前两个态的能量和梯度，ProgFile里记录的进度信息也会不断更新。</p>
+<img src="/posts/31cfcf51/31cfcf51-03.png" width="100%/">
+
+<p>收敛完成后，屏幕上显示5个YES。</p>
+<p>此时<code>geom</code>文件中的结构就是MECP结构了。从<code>ab_initio</code>文件中可见，两个态的能量。搜索过程的详细信息在<code>ReportFile</code>里可看到。</p>
+<h1 id="其它"><a href="#其它" class="headerlink" title="其它"></a>其它</h1><ul>
+<li><p>如果要调整收敛判断阈值，应修改<code>temp/MECP.f</code>的第300行。总共有5个标准。TDE是能量变化，TDXMax和TDXRMS是位移最大值和方均根，TGMax和TGRMS是受力最大值和方均根。默认情况下，受力和位移判断标准比Gaussian几何优化默认判断标准松将近一倍。</p>
+</li>
+<li><p>如果要调整搜索步数上限，应修改<code>temp/runMECP.sh</code>第30行的数字。默认是100步。</p>
+</li>
+</ul>
+<p>进行如上修改后需再次运行<code>./prepare.sh</code>方可生效。</p>
+<ul>
+<li><p>将traj.xyz拖到VMD程序的主窗口里可以看到搜索过程结构的变化。</p>
+</li>
+<li><p>MECP一般没必要算它的自由能，绝大部分涉及到MECP的文章中也只讨论电子能量。</p>
+</li>
+</ul>
+]]></content>
+      <categories>
+        <category>Learning notes</category>
+      </categories>
+      <tags>
+        <tag>Gaussian</tag>
+        <tag>subMECP</tag>
+        <tag>MECP</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>《收藏页》的位置更改说明</title>
+    <url>/posts/a783eba7/</url>
+    <content><![CDATA[<p>《<a href="https://mancekou.github.io/posts/6e97f420/#more">收藏页</a>》作为本人基于兴趣以及便利自己的目的进行的整理，但相信随着时间的流逝，也可能会有人喜欢上这个页面（自作多情的想法哈，哈哈哈哈），原先作为post方式显示在首页，就显的略微不合适和美观了。另一方面，随着其它博文的加入，这篇博文也会被排序到后方（博文基于时间排序，随着新博文的添加，旧的就会被挪到后面），不方便查找（现在去找NMR的氢谱和碳谱就有点不那么便利了，需要往后划一些才能看到），随产生更改该博文位置的想法。</p>
+<span id="more"></span>
+
+<h1 id="网络地址"><a href="#网络地址" class="headerlink" title="网络地址"></a>网络地址</h1><p>收藏页：<a href="https://mancekou.github.io/posts/6e97f420/#more">https://mancekou.github.io/posts/6e97f420/#more</a></p>
+<h1 id="更改说明"><a href="#更改说明" class="headerlink" title="更改说明"></a>更改说明</h1><p>原先的收藏页如下图所示，是显示在首页的顶部的，一方面我感觉内容有点空旷，不尽美观，二方面考虑到后期的博文需求，随将该篇博文的链接转移到侧边栏。</p>
+<p><img src="/posts/a783eba7/a783eba7-01.png" alt="a783eba7-01.png"></p>
+<p>相信有的朋友原先已经发现在侧边栏有一个叫<code>Bookmark</code>的链接，这个链接就是对应的《个人收藏页》这篇博文，今天特写这篇博文以作告知（不过做了名字的更改，由原先的<code>Bookmark</code>变更为<code>收藏页</code>）。</p>
+<h1 id="修改方法"><a href="#修改方法" class="headerlink" title="修改方法"></a>修改方法</h1><p>由于本博客是基于hexo的静态网页，对于重新写一个收藏页面，考虑到本人技术有限（俗称：太菜）。因此，使用了一个讨巧的方法，将该《个人收藏页》的发表时间进行了手动更改，将其挪到了最后（最后一篇博文）。现在如果还需要访问该页面的方法有两种，一个是点击如下图所示的首页链接<code>收藏页</code>，二是通过访问最后一篇博文（下拉的最底部，选择最后的页面）。</p>
+<p><img src="/posts/a783eba7/a783eba7-02.png" alt="a783eba7-02.png"></p>
+<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>《收藏页》作为一个我自己觉得用着还算方便的页面，希望阅读到的朋友也可以喜欢。这个收藏页本应该如一个导航页那般，但从新一个页面对于我来说还有点难度，并且现在被记录的内容还不算多，因此，就先将就用吧，等哪天这个页面变得不那么方便的时候，在考虑刚刚提到的写一个导航页。</p>
+]]></content>
+      <categories>
+        <category>Collection</category>
+      </categories>
+      <tags>
+        <tag>links</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>使用Multiwfn软件获取量化计算数据的教程</title>
+    <url>/posts/f5b46dab/</url>
+    <content><![CDATA[<p>由于课题组需求，总是需要帮组内同门完成一些理论计算的工作，但在自己计算完相关工作后，自己可能没有时间来得及帮忙处理数据，特写此问，以帮助组内成员快速处理gaussian输出文件，并拿到自己想要的数据。本博文的内容包括分子能级的获取、分子轨道的成分分析、紫外光谱和发射光谱数据的处理。</p>
+<span id="more"></span>
+
+<p>文中使用到的软件：Multiwfn和GaussView。</p>
+<h1 id="分子的能级"><a href="#分子的能级" class="headerlink" title="分子的能级"></a>分子的能级</h1><p>打开Multiwfn 程序，此时，出现的是一个DOC窗口（黑色的命令行窗口），将分子单点能（single energy）作业的fchk文件，拖入Multiwfn窗口。</p>
+<ul>
+<li>输入0 Show molecular structure and view orbitals，按回车键</li>
+</ul>
+<p>此时，会弹出一个显示窗口，可以直观的观察分子式，以及不同分子轨道的电子云分布，如下图所示。</p>
+<p><img src="/posts/f5b46dab/f5b46dab/f5b46dab-01.png" alt="f5b46dab-01"></p>
+<p>其中，1号红框内可以切换不同的分子轨道，2号红框可以旋转、缩放分子。</p>
+<p>在DOC窗口中，可以读取对应分子轨道的能量，以及能隙，如下图所示。</p>
+<p><img src="/posts/f5b46dab/f5b46dab/f5b46dab-02.png" alt="f5b46dab-02"></p>
+<p>通过，红色框内内容，可以读出轨道255代表的是HOMO轨道，256代表的是LUMO轨道，同理，254就是HOMO-1，257就是LUMO+1，以此类推其它HOMO、LUMO轨道。</p>
+<h1 id="轨道成分"><a href="#轨道成分" class="headerlink" title="轨道成分"></a>轨道成分</h1><p>此处使用NAO方法获取分子轨道成分，具体内容见Sob老师的<a href="http://sobereva.com/131">谈谈轨道成份的计算方法</a>。</p>
+<p>重新打开Multiwfn 程序，将NAO作业的out文件，拖入Multiwfn窗口。</p>
+<ul>
+<li>输入8 Orbital composition analysis</li>
+</ul>
+<ul>
+<li>输入7 Orbital composition analysis by natural atomic orbital (NAO) method</li>
+</ul>
+<p>如果只想分析单个原子在某个分子轨道的贡献。</p>
+<ul>
+<li><p>输入0 Show composition of an orbital</p>
+</li>
+<li><p>输入分析的轨道编号，此处输入255号轨道，输出结果如下</p>
+</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"> Note: All Rydberg NAOs/shells or contributions &lt;=  0.50 % will not be printed</span><br><span class="line"></span><br><span class="line">    NAO#   Center   Label      Type    Composition</span><br><span class="line">      12    1(N )    pz       Val( 2p)     0.968 %</span><br><span class="line">     161    6(C )    px       Val( 2p)     0.578 %</span><br><span class="line">     192    7(C )    px       Val( 2p)     0.554 %</span><br><span class="line">......</span><br><span class="line"></span><br><span class="line"> Condensed NAO terms to shells:</span><br><span class="line">   Atom:     1(N )  Shell:     6( 2p Val)     1.116 %</span><br><span class="line">   Atom:     3(N )  Shell:    28( 2p Val)     0.578 %</span><br><span class="line">   Atom:     4(N )  Shell:    39( 2p Val)     0.588 %</span><br><span class="line">......</span><br><span class="line"></span><br><span class="line"> Composition of different types of shells (%):</span><br><span class="line"> s:   0.668  p:  21.842  d:  77.488  f:   0.007  g:   0.000  h:   0.000</span><br><span class="line"></span><br><span class="line"> Condensed NAO terms to atoms:</span><br><span class="line">   Center   Composition</span><br><span class="line">     1(N )     1.183 %</span><br><span class="line">     3(N )     0.624 %</span><br><span class="line">     4(N )     0.657 %</span><br><span class="line">......</span><br><span class="line"></span><br><span class="line"> Core composition:        0.023 %</span><br><span class="line"> Valence composition:    99.471 %</span><br><span class="line"> Rydberg composition:     0.512 %</span><br><span class="line"></span><br><span class="line"> Orbital delocalization index:   60.34</span><br></pre></td></tr></table></figure>
+
+<p>如果修改展示的贡献范围，可以操作如下：</p>
+<ul>
+<li><p>输入2 Select output mode for option 0, current: Non-Rydberg terms with contribution &gt;  0.50%</p>
+</li>
+<li><p>输入1 Show non-Rydberg NAOs&#x2F;shells</p>
+</li>
+<li><p>输入0 Show composition of an orbital</p>
+</li>
+<li><p>输入分析的轨道编号，此处输入255号轨道</p>
+</li>
+</ul>
+<p>对于各个原子可以找到如下输出：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"> Condensed NAO terms to atoms:</span><br><span class="line">   Center   Composition</span><br><span class="line">     1(N )     1.183 %</span><br><span class="line">     ...        ...</span><br><span class="line">   107(N )     0.563 %</span><br><span class="line">   108(N )     0.919 %</span><br><span class="line">   109(C )     0.013 %</span><br><span class="line">......</span><br></pre></td></tr></table></figure>
+
+<p>其中，我们可以直观的看到，对于255分子轨道主要是Ru原子（77.56%）贡献。</p>
+<p>对于钌原子可以找到如下输出：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">NAO#   Center   Label      Type    Composition</span><br><span class="line">2478  117(Ru)    s        Cor( 4s)     0.018 %</span><br><span class="line">2479  117(Ru)    s        Val( 6s)     0.172 %</span><br><span class="line">2484  117(Ru)    px       Cor( 4p)     0.000 %</span><br><span class="line">2485  117(Ru)    px       Val( 5p)     0.000 %</span><br><span class="line">2489  117(Ru)    py       Cor( 4p)     0.000 %</span><br><span class="line">2490  117(Ru)    py       Val( 5p)     0.000 %</span><br><span class="line">2494  117(Ru)    pz       Cor( 4p)     0.000 %</span><br><span class="line">2495  117(Ru)    pz       Val( 5p)     0.000 %</span><br><span class="line">2499  117(Ru)    dxy      Val( 4d)     1.117 %</span><br><span class="line">2502  117(Ru)    dxz      Val( 4d)     0.345 %</span><br><span class="line">2505  117(Ru)    dyz      Val( 4d)    26.337 %</span><br><span class="line">2508  117(Ru)    dx2y2    Val( 4d)     0.255 %</span><br><span class="line">2511  117(Ru)    dz2      Val( 4d)    49.308 %</span><br></pre></td></tr></table></figure>
+
+<p>其中，我们可以直观的看到，对于钌原子主要是d轨道贡献。</p>
+<p>如果准备分析某一分子片段，则选要先定义片段。</p>
+<ul>
+<li>输入-1 Define fragment for option 1</li>
+<li>输入clean Clean current fragment</li>
+<li>输入a 3,4,6,7,17-19,26,27,30-50,95-98,107-112（此处3,4,6,7,17-19,26,27,30-50,95-98,107-112为举例，以实际的片段序号为准。）</li>
+<li>输入q save and exit</li>
+<li>输入1 Show fragment contribution to a batch of orbitals</li>
+<li>输入255,256 输出结果如下</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Orb.#       Core      Valence     Rydberg      Total</span><br><span class="line"> 255        0.021 %    89.286 %     0.324 %    89.631 %</span><br><span class="line"> 256        0.000 %     0.024 %     0.009 %     0.033 %</span><br></pre></td></tr></table></figure>
+
+<p>其中，我们可以看到，这个片段在255和256轨道的贡献，这里取Total值。</p>
+<p><strong>补充：</strong></p>
+<p>关于原子序号的查找：</p>
+<p>打开GaussView，将NAO作业的out文件，拖入软件。</p>
+<p><img src="/posts/f5b46dab/f5b46dab/f5b46dab-03.png" alt="f5b46dab-01"></p>
+<p>如上图所示，点击View里的Labels选项，此时分子式中就会出现其各个原子的序号，想定义哪一个片段，就整理哪一个片段的原子序号就好，图中，两个邻菲罗啉的原子序号就是3,4,6,7,17-19,26,27,30-50,95-98,107-112。</p>
+<h1 id="紫外吸收光谱"><a href="#紫外吸收光谱" class="headerlink" title="紫外吸收光谱"></a>紫外吸收光谱</h1><p>重新打开Multiwfn 程序，将紫外吸收或者磷光发射作业的out文件，拖入Multiwfn窗口。</p>
+<ul>
+<li>输入18 Electron excitation analysis</li>
+<li>输入15 Print major MO transitions in all excited states</li>
+</ul>
+<p>此时，就会输出紫外吸收的组态信息，如下图所示。</p>
+<p><img src="/posts/f5b46dab/f5b46dab/f5b46dab-04.png" alt="f5b46dab-04"></p>
+<p>其中，1代表S1态，2.5460 eV代表激发能，486.98 nm代表激发波长，f代表振子强度，Spin multiplicity代表多重度，其余部分就是组态信息（包含不同的跃迁轨道以及贡献成分）</p>
+<p>（发射光谱的分析同紫外吸收光谱光谱分析的内容，在此不再赘述。）</p>
+<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>Multiwfn可以从Sob老师的论坛“计算化学公社“获取。</p>
+<p>（网址：<a href="http://bbs.keinsci.com/forum.php">http://bbs.keinsci.com/forum.php</a>）</p>
+<p>该博文参考了Sob老师的多篇博文，如有兴趣自行到公社获取。</p>
+<p>若待发表论文中有使用Sob老师的相关研究成果，建议引用相关研究成果。</p>
+]]></content>
+      <categories>
+        <category>Learning notes</category>
+      </categories>
+      <tags>
+        <tag>Multiwfn</tag>
+        <tag>Notes</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>2024的暑假之行</title>
     <url>/posts/aea410b9/</url>
     <content><![CDATA[<p>用朋友圈的九宫格总结这次暑假，总觉的缺点意思，也不知道那九张照片可以代表这丰富的两周行程，随写这篇流水帐，将我所见所闻陈述一遍。</p>
@@ -308,454 +554,9 @@
         <category>Learning notes</category>
       </categories>
       <tags>
+        <tag>Notes</tag>
         <tag>Chemdraw software</tag>
-        <tag>Notes</tag>
         <tag>Draw</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>《收藏页》的位置更改说明</title>
-    <url>/posts/a783eba7/</url>
-    <content><![CDATA[<p>《<a href="https://mancekou.github.io/posts/6e97f420/#more">收藏页</a>》作为本人基于兴趣以及便利自己的目的进行的整理，但相信随着时间的流逝，也可能会有人喜欢上这个页面（自作多情的想法哈，哈哈哈哈），原先作为post方式显示在首页，就显的略微不合适和美观了。另一方面，随着其它博文的加入，这篇博文也会被排序到后方（博文基于时间排序，随着新博文的添加，旧的就会被挪到后面），不方便查找（现在去找NMR的氢谱和碳谱就有点不那么便利了，需要往后划一些才能看到），随产生更改该博文位置的想法。</p>
-<span id="more"></span>
-
-<h1 id="网络地址"><a href="#网络地址" class="headerlink" title="网络地址"></a>网络地址</h1><p>收藏页：<a href="https://mancekou.github.io/posts/6e97f420/#more">https://mancekou.github.io/posts/6e97f420/#more</a></p>
-<h1 id="更改说明"><a href="#更改说明" class="headerlink" title="更改说明"></a>更改说明</h1><p>原先的收藏页如下图所示，是显示在首页的顶部的，一方面我感觉内容有点空旷，不尽美观，二方面考虑到后期的博文需求，随将该篇博文的链接转移到侧边栏。</p>
-<p><img src="/posts/a783eba7/a783eba7-01.png" alt="a783eba7-01.png"></p>
-<p>相信有的朋友原先已经发现在侧边栏有一个叫<code>Bookmark</code>的链接，这个链接就是对应的《个人收藏页》这篇博文，今天特写这篇博文以作告知（不过做了名字的更改，由原先的<code>Bookmark</code>变更为<code>收藏页</code>）。</p>
-<h1 id="修改方法"><a href="#修改方法" class="headerlink" title="修改方法"></a>修改方法</h1><p>由于本博客是基于hexo的静态网页，对于重新写一个收藏页面，考虑到本人技术有限（俗称：太菜）。因此，使用了一个讨巧的方法，将该《个人收藏页》的发表时间进行了手动更改，将其挪到了最后（最后一篇博文）。现在如果还需要访问该页面的方法有两种，一个是点击如下图所示的首页链接<code>收藏页</code>，二是通过访问最后一篇博文（下拉的最底部，选择最后的页面）。</p>
-<p><img src="/posts/a783eba7/a783eba7-02.png" alt="a783eba7-02.png"></p>
-<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>《收藏页》作为一个我自己觉得用着还算方便的页面，希望阅读到的朋友也可以喜欢。这个收藏页本应该如一个导航页那般，但从新一个页面对于我来说还有点难度，并且现在被记录的内容还不算多，因此，就先将就用吧，等哪天这个页面变得不那么方便的时候，在考虑刚刚提到的写一个导航页。</p>
-]]></content>
-      <categories>
-        <category>Collection</category>
-      </categories>
-      <tags>
-        <tag>links</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>ChimeraX软件的学习记录</title>
-    <url>/posts/9549c3dc/</url>
-    <content><![CDATA[<p>UCSF ChimeraX（或简称ChimeraX）是继UCSF Chimer之后，生物计算、可视化和信息学资源（RBVI）的下一代分子可视化程序（这句话是从官网上抄的）。ChimeraX作为一款功能强大的生化分析和可视化软件，对于我这样一个学化学的，是不太会那些高端操作的，也没那能力，但最近觉得ChimeraX做的图质感很好，随产生了用该软件画反应机理计算中的分子结构图的想法。但我是小白呀，从没接触过该软件，对于分子的调整完全不了解。本着边学边做笔记的想法，随产生了写这篇博文的想法。</p>
-<span id="more"></span>
-
-<h1 id="软件的安装"><a href="#软件的安装" class="headerlink" title="软件的安装"></a>软件的安装</h1><p>软件的下载，来自官网 <a href="https://www.cgl.ucsf.edu/chimerax/">UCSF ChimeraX Home Page</a>。</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-01.png" alt="ChimeraX_web1"></p>
-<p>点击Download，进入软件下载页面 <a href="https://www.cgl.ucsf.edu/chimerax/download.html">Download UCSF ChimeraX</a>。</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-02.png" alt="Chimera_download"></p>
-<p>此处下载的版本为Windows ChimearX-1.8.exe，点击上图红色框的位置，进入到UCSF ChimeraX的非商业软件许可协议，点击最下方的 Accept，即可下载该软件。</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-03.png" alt="Chimera_agreement"></p>
-<p>根据作者要求使用该软件发表文章应添加acknowledgment和cite。</p>
-<blockquote>
-<p>include an acknowledgment similar to the following:<br>Molecular graphics and analyses performed with UCSF ChimeraX, developed by the Resource for Biocomputing, Visualization, and Informatics at the University of California, San Francisco, with support from National Institutes of Health R01-GM129325 and the Office of Cyber Infrastructure and Computational Biology, National Institute of Allergy and Infectious Diseases.<br>cite one or more of the <a href="https://www.cgl.ucsf.edu/chimerax/docs/morerefs.html">ChimeraX references</a>, mainly:<br>UCSF ChimeraX: Tools for structure building and analysis. Meng EC, Goddard TD, Pettersen EF, Couch GS, Pearson ZJ, Morris JH, Ferrin TE. Protein Sci. 2023 Nov;32(11):e4792.</p>
-<p>UCSF ChimeraX: Structure visualization for researchers, educators, and developers. Pettersen EF, Goddard TD, Huang CC, Meng EC, Couch GS, Croll TI, Morris JH, Ferrin TE. Protein Sci. 2021 Jan;30(1):70-82.</p>
-<p>UCSF ChimeraX: Meeting modern challenges in visualization and analysis. Goddard TD, Huang CC, Meng EC, Pettersen EF, Couch GS, Morris JH, Ferrin TE. Protein Sci. 2018 Jan;27(1):14-25.</p>
-<p>Publications include papers, posters, films, videos, exhibits, and artwork. The home page <a href="https://www.rbvi.ucsf.edu/chimerax/">https://www.rbvi.ucsf.edu/chimerax</a> can also be cited.</p>
-</blockquote>
-<p>下载完软件安装包后，对于Windows系统直接双击即可，在安装的过程中，如果有修改安装路径的需求，应自定义安装路径（点击下图红色框选择安装位置）。</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-04.png" alt="Chimera_installl"></p>
-<p>正常安装完后，双击桌面图标，即可使用该软件。</p>
-<h1 id="软件的使用"><a href="#软件的使用" class="headerlink" title="软件的使用"></a>软件的使用</h1><h2 id="文件的准备"><a href="#文件的准备" class="headerlink" title="文件的准备"></a>文件的准备</h2><p>最近刚好做了一个醛胺氨缩合的过渡态，就以这个有机反应进行举例，反应方程式如下：</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-05.png" alt="Aldoamine_condensation"></p>
-<p>对于这个反应的进行过程，从量子化学的角度由应该如何考虑呐？</p>
-<p>那么就需要思考这个反应的醛基是如何进攻苯胺，如果找到这个过渡态，也就找到了常说的反应能垒。</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-06.png" alt="Aldoamine_condensation_mechanism"></p>
-<p>如上氨基氮进攻羰基碳，形成中间态，再通过质子交换，将羰基碳氢转移到羰基氧上，最后脱水形成亚胺。</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-07.jpg" alt="Mechanism_diagram_1"></p>
-<p>上图是通过Gaussian找到的两个过渡态，频率计算验证只有一个虚频，最后通过IRC找到了对应的始态和终态，与推测的结果一致，证明了这些过度态的合理性。</p>
-<p>在以上一通操作下，获得了一个始态、一个终态、两个过渡态和三个中间态，虽然也成功画出了反应路径的能级图，但总觉得GaussView导出的分子结构图不是很美观（肯定也能用拉），因此开始本博文的内容，进一步的美化。</p>
-<h2 id="文件格式的转换"><a href="#文件格式的转换" class="headerlink" title="文件格式的转换"></a>文件格式的转换</h2><p>一般Gaussian计算过的输出文件为out文件，需要将out文件转化为pdb文件。</p>
-<p>此处使用卢天老师的<a href="http://sobereva.com/multiwfn/">Multiwfn</a>软件进行格式转换。</p>
-<h2 id="文件的导入"><a href="#文件的导入" class="headerlink" title="文件的导入"></a>文件的导入</h2><p>双击桌面的ChimeraX软件图标，进入到软件界面。</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-08.png" alt="Chimera_interface"></p>
-<p>将刚才导出的pdb文件拖入软件的灰色窗口，这里TS1的pdb文件为例。</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-09.png" alt="Chimera_molecule"></p>
-<p>操作：</p>
-<ul>
-<li>按住鼠标左键移动鼠标，可以旋转分子模型；</li>
-<li>按住鼠标滚轮移动鼠标，可以平移分子模型；</li>
-<li>旋转鼠标滚轮，可以放大或缩小分子模型。</li>
-</ul>
-<p>对于这个分子，现在我对它的模型是满意的，但是它在显示上是有一个错误的地方，即氨基氮与醛基碳之间的键不应该是实键，因为是过度态，应该为虚键这种伪键才对。以下内容将针对这个目的进行操作实现。</p>
-<h2 id="分子模型的修改"><a href="#分子模型的修改" class="headerlink" title="分子模型的修改"></a>分子模型的修改</h2><p>根据在计算化学公社查到的一篇名为《<a href="http://bbs.keinsci.com/forum.php?mod=viewthread&tid=36383&highlight=Chimera%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%D4%B6%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%D4%AD%EF%BF%BD%EF%BF%BD%D6%AE%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%D3%B7%EF%BF%BD%CA%BD%EF%BF%BD%EF%BF%BD">Chimera如何自定义两个原子之间的连接方式呢</a>》的博文，获得了一种修改两个原子之间连接方式的方法。</p>
-<p>博文内容为：</p>
-<blockquote>
-<p>首先第一步，Alt+鼠标左键选择想要改变的键，点击右下角的放大镜图标，打开Inspect Selection窗口；第二步选择Molecule model选项，将下面的line style改成自己想要的模式；第三步选择Bond选项，将bond style改为wire，将halfbond mode关闭后可以在color处更改键的颜色；第四步退出选中模式即可，图中的实键已经变为了自己想要的虚线。另外这个过程是可逆的，也有其他的选项可供大家设置，谢谢大家。</p>
-</blockquote>
-<p>我也尝试了改博主写的的修改方法，但是在做到第二步的时候，就遇到了问题，在软件的Inspect Selection窗口没有Molecule model选项，因此没能推进下去。（我电脑安装的软件也没有显示第一步所说的放大镜图标，该窗口的打开，我是通过home选项下的Selection部分的inspect打开的。）</p>
-<p>由于上面的方法没有行通，因此又继续寻找了新的方法。</p>
-<p>其实上面也讲了，对于该分子只是希望在两个原子之家形成以虚线形式显示的伪键。因此，首先去查询了如何创建一个新的伪键，官方文档给出的是通过命令行的方法，但是经过了多次尝试，并没有成功执行目标命令，这条路随止。（后期如果我看懂了官方文档，我在补充这部分内容）</p>
-<p>无意间我看到了distance这个选项，想到我本来的目的就是创建一个虚线的伪键，以及显示对应的长度，那么是不是可以通过distance来实现我的目的，随进行了尝试。</p>
-<p><strong>第一步</strong>，按住ctrl键使用鼠标选中需要修改的键（选中后会出现绿色边框）；</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-10.png" alt="Chimera_bondselection"></p>
-<p><strong>第二步</strong>，在点击Actions下的Atoms&#x2F;Bonds选项的Hide，隐藏该碳氮键；</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-11.png" alt="Chimera_bondhide"></p>
-<p><strong>第三步</strong>，点击Right Mouse选项下的Annotation部分的Distance（选中后该icon会出现绿色背景），接着同时按着Ctrl和Shift，选中氨基氮原子和醛基碳原子，再右击鼠标，就会产生虚线的伪键和键长参数；</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-12.png" alt="Chimera_bonddistance"></p>
-<p><strong>第四步</strong>，按住Ctrl后，选中虚线伪键，点击home选项下的Selection部分的inspect打开Selection Insqector窗口；</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-13.png" alt="Chimera_bondselectioninspector"></p>
-<p><strong>第五步</strong>，在Selection Insqector窗口将Inspect的Pseudibonds改为Pseudibond models，通过修改Color可以改变键的颜色，修改Dashes可以改变伪键的分段数，修改Radius可以改变伪键的半径。（这里我只改变了Dashes，因为感觉原先的分段太密集了。）</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-14.png" alt="Chimera_bondstyle"></p>
-<p><strong>第六步</strong>，点击Right Mouse选项下的Annotation部分的Move label（选中后该icon会出现绿色背景），然后将鼠标移动至label处并按住鼠标右键，即可移动label位置；</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-15.png" alt="Chimera_bondlabelmove"></p>
-<p>另一种方法，在最下方的Command命令窗口输入label offset 0.1,0.2,0，来修改标签的位置。</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-16.png" alt="Chimera_bondlabel"></p>
-<blockquote>
-<p>offset将标签的绝对偏移量指定为屏幕坐标系中沿x、y和z轴的三个逗号分隔值x、y、z，以数据的距离单位（通常为Å）表示。偏移量是标签矩形左下角相对于标记项目中心的位置。可以给出负值。默认偏移量为：0,0,0。</p>
-</blockquote>
-<p>注：第二种方法，通过上述命令只适合单label，对于多label的位置调整，还请自行查阅官方文档。</p>
-<p><strong>第七步</strong>，点击home选项下的Background部分White，修改背景为白色；</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-17.png" alt="Chimera_bondbackground"></p>
-<p><strong>第八步</strong>，点击File下的Save…保存文件，建议保存一份文件名为cxs的ChimeraX文件，再保存一份文件名为bmp或者png的图片文件。（这里保存为bmp文件）</p>
-<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-18.bmp" alt="TS1"></p>
-<p>以上操作就算完成了最开始的的想法，画出一个过渡态的伪键，并标记其键长。对于其他的分子同理操作。</p>
-<h2 id="修改后的反应机理图"><a href="#修改后的反应机理图" class="headerlink" title="修改后的反应机理图"></a>修改后的反应机理图</h2><p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-19.jpg" alt="Mechanism_diagram_2"></p>
-<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>ChimeraX作为一款功能强大的生化分析和可视化软件，对于我现在使用的是有点大材小用了，但现阶段也仅仅是使用它重画了分子结构（用C4D太麻烦了，也不太会，而ChimeraX的分子渲染风格是美观的）。以上记录笔记仅仅是简单的文件导入和图片的导出操作，关于软件的其它操作，等学会了再补充进来。</p>
-]]></content>
-      <categories>
-        <category>Learning notes</category>
-      </categories>
-      <tags>
-        <tag>Notes</tag>
-        <tag>Draw</tag>
-        <tag>ChimeraX software</tag>
-        <tag>Install software</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>sobMECP软件使用</title>
-    <url>/posts/31cfcf51/</url>
-    <content><![CDATA[<p>为运行sobMECP程序写的使用教程。</p>
-<span id="more"></span>
-
-<h1 id="软件下载"><a href="#软件下载" class="headerlink" title="软件下载"></a>软件下载</h1><p>sobMECP程序从卢天老师官网下载，网址为：<a href="http://sobereva.com/soft/sobMECP.zip">http://sobereva.com/soft/sobMECP.zip</a>。</p>
-<p>以下内容仅针对我遇见的问题进行描述，普适化教程见卢天老师博客写的使用教程《<a href="http://sobereva.com/286">使用sobMECP程序结合Gaussian程序搜索极小能量交叉点</a>》。</p>
-<h1 id="前期准备"><a href="#前期准备" class="headerlink" title="前期准备"></a>前期准备</h1><p>程序运行需要的条件：Gaussian16，subMECP，gfortran。</p>
-<h2 id="Gaussian"><a href="#Gaussian" class="headerlink" title="Gaussian"></a>Gaussian</h2><p>Gaussian16服务器已经安装，通过<code>module load g16</code>加载即可。</p>
-<p>因为，服务器采用module系统管理软件，因此，不通过脚本提交任务将没有权限读写gaussian的缓存文件夹，故会出现报错，内容如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Running Job0_A.gjf...</span><br><span class="line">FIO/stdio: Permission denied （权限不足）</span><br><span class="line">FIO-F-/OPEN/unit=11/error code returned by host stdio - 13. （Linux 文件访问权限错误）</span><br><span class="line"> File name = /opt/pub/softwares/g16-c01AVX2/src/Gau-1307102.inp</span><br><span class="line"> In source file ml0.f, at line number 197</span><br><span class="line">addr2line: &#x27;g16&#x27;: No such file</span><br><span class="line">  g16() [0x1677be7]</span><br><span class="line">addr2line: &#x27;g16&#x27;: No such file</span><br><span class="line">  g16() [0x163198f]</span><br><span class="line">…</span><br></pre></td></tr></table></figure>
-
-<p>这些提示表明：服务器上Gaussian在公共软件安装目录，而不是个人用户目录。普通用户通常只有读取和执行权限，没有写入权限。</p>
-<p>Gaussian尝试在这里创建临时文件，但没有权限，导致计算终止。</p>
-<p>解决办法，在自己的用户目录创建临时文件的存储位置：</p>
-<ul>
-<li><p>在<code>#HOME</code>目录下创建g16_scratch文件夹：<code>mkdir -p &quot;$HOME/g16_scratch&quot;</code></p>
-</li>
-<li><p>重新指定Gaussian临时文件路径，在<code>.bashrc</code>文件中添加如下内容：<code>export GAUSS_SCRDIR=&quot;$HOME/g16_scratch&quot;</code></p>
-</li>
-<li><p>执行<code>source #HOME/.bashrc</code></p>
-</li>
-<li><p>检查设置是否成功：<code>echo &quot;$GAUSS_SCRDIR&quot;</code></p>
-</li>
-<li><p>应当输出内容：<code>/home/user_name/g16_scratch</code></p>
-</li>
-</ul>
-<p>以上操作，仅能解决当次问题，重启服务器后，需要重新加载g16和<code>.bashrc</code>文件。</p>
-<p><em>对于在自己账号下安装了Gaussian16的情况，则不需要这么麻烦，保证<code>.bashrc</code>中添加了g16的路径和缓存文件路径即可。</em></p>
-<h2 id="subMECP"><a href="#subMECP" class="headerlink" title="subMECP"></a>subMECP</h2><p>将下载的sobMECP放于服务器用户根目录<code>#HOME/</code>，解压subMECP软件<code>unzip sobMECP.zip</code>。</p>
-<p>解压后目录</p>
-<img src="/posts/31cfcf51/31cfcf51-01.png" width="100%/">
-
-<p>其后的任务提交，将在这个目录进行。</p>
-<h2 id="gfortran（采用方案）"><a href="#gfortran（采用方案）" class="headerlink" title="gfortran（采用方案）"></a>gfortran（采用方案）</h2><p>如果服务器没有，则需要安装。</p>
-<p><strong>服务器未联网情况：</strong></p>
-<ul>
-<li><p>自行下载最新版gcc：<a href="https://gcc.gnu.org/pub/gcc/releases/">https://gcc.gnu.org/pub/gcc/releases/</a></p>
-</li>
-<li><p>文件后缀为<code>.tar.xz</code></p>
-</li>
-<li><p>然后转移到服务器的用户目录下。</p>
-</li>
-</ul>
-<p><strong>服务器联网情况：</strong></p>
-<ul>
-<li>服务器的用户目录下在线下载：<code>wget https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz</code></li>
-</ul>
-<p><strong>软件安装：</strong></p>
-<ul>
-<li><p>解压文件：<code>tar -xJf gcc-16.2.0.tar.xz</code></p>
-</li>
-<li><p>出现文件夹：<code>gcc-16.2.0</code></p>
-</li>
-<li><p>进入文件夹：<code>cd gcc-16.2.0</code></p>
-</li>
-<li><p>在线下载依赖：<code>./contrib/download_prerequisites</code></p>
-</li>
-<li><p>创建编译目录：<code>mkdir ../gcc-build</code></p>
-</li>
-<li><p>进入编译文件夹：<code>cd .. /gcc-build</code></p>
-</li>
-<li><p>配置安装：</p>
-</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">../gcc-16.2.0/configure \</span><br><span class="line">--prefix=$HOME/software/gcc-16.2.0 \</span><br><span class="line">--enable-languages=c,c++,fortran \</span><br><span class="line">--disable-multilib \</span><br><span class="line">--disable-werror</span><br></pre></td></tr></table></figure>
-
-<ul>
-<li><p>确认配置成功后编译：<code>make -j4</code></p>
-</li>
-<li><p>编译成功后安装：<code>make install</code></p>
-</li>
-<li><p>配置环境变量：在<code>#HOME</code>目录下，进入<code>.bashrc</code>文件，添加内容</p>
-</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">export PATH=$HOME/software/gcc-16.2.0/bin:$PATH</span><br><span class="line">export LD_LIBRARY_PATH=$HOME/software/gcc-16.2.0/lib64$&#123;LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH&#125;</span><br></pre></td></tr></table></figure>
-
-<ul>
-<li><p>执行<code>source #HOME/.bashrc</code>或者重启服务器</p>
-</li>
-<li><p>最后验证：<code>gfortran –version</code></p>
-</li>
-</ul>
-<p>正常输出gfortran的版本号，即为安装成功。</p>
-<h2 id="gfortran的替代方案"><a href="#gfortran的替代方案" class="headerlink" title="gfortran的替代方案"></a>gfortran的替代方案</h2><p>卢天老师提供了另一个解决办法：默认情况<code>prepare.sh</code>是调用gfortran编译器来编译MECP程序。如果服务器没有gfortran，可以改用ifort编译，做法是在<code>prepare.sh</code>里在gfortran前头写上#将之注释掉，而把ifort那行开头的#去掉。</p>
-<h1 id="操作过程"><a href="#操作过程" class="headerlink" title="操作过程"></a>操作过程</h1><p>在Input_Header文件中需要注意的事项：%chk必须得写，chk文件具体怎么命名无所谓。<code>force</code>和<code>guess(read)</code>这两个关键词是必须写的，其它关键词，包括方法和基组、辅助SCF收敛的选项等，根据实际情况去写。必须用#n。</p>
-<ul>
-<li><p>在<code>Input_Header_A</code>文件内添加内容：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">%mem=100GB</span><br><span class="line">%nproc=90</span><br><span class="line">%chk=singlet.chk</span><br><span class="line">#n pbe1pbe genecp scrf=(SMD,Solvent=DMSO) force guess(read)</span><br><span class="line"></span><br><span class="line">First State</span><br><span class="line"></span><br><span class="line">2 1</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure>
-</li>
-<li><p>在<code>Input_Header_B</code>文件内添加内容：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">%mem=100GB</span><br><span class="line">%nproc=90</span><br><span class="line">%chk=triplet.chk</span><br><span class="line">#n pbe1pbe genecp scrf=(SMD,Solvent=DMSO) force guess(read)</span><br><span class="line"></span><br><span class="line">triplet State</span><br><span class="line"></span><br><span class="line">2 3</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure>
-</li>
-<li><p>优化分子为配合物，需要使用混合基组，<code>Input_Tail</code>文件内添加内容：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">C H N 0</span><br><span class="line">def2SVP</span><br><span class="line">****</span><br><span class="line">Ru 0</span><br><span class="line">SDD</span><br><span class="line">****</span><br><span class="line"></span><br><span class="line">Ru 0</span><br><span class="line">SDD</span><br><span class="line">（这个空行保留）</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure>
-</li>
-<li><p>在<code>geom</code>里填好体系初始结构，注意末尾空一行，原子名必须用元素的序号代替。（研究目标为非辐射跃迁路径，使用<sup>3</sup>MC态构型）</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">6   -0.17110831    0.45776462    0.00000000</span><br><span class="line">8   -0.01984499   -0.74914326    0.00000000</span><br><span class="line">1   -1.10138660    1.00356716    0.00000000</span><br><span class="line">1    0.76276200    0.95429984    0.54191098</span><br><span class="line">1    0.76276200    0.95429984   -0.54191098</span><br><span class="line">（这个空行保留）</span><br><span class="line">（这个空行保留）</span><br></pre></td></tr></table></figure></li>
-</ul>
-<p>给所有文件添加权限<code>chmod +x *</code></p>
-<p>运行<code>./prepare.sh</code>：这将会在当前目录下编译产生<code>MECP.x</code>可执行文件、运行进度文件<code>ProgFile</code>、主脚本<code>runMECP.sh</code>，并且清空当前目录下的零碎文件和JOBS目录。</p>
-<p>运行<code>./runfirst.sh</code>，这将会在初始结构下对两个态进行计算，产生<code>Job0_A.gjf</code>、<code>Job0_B.gjf</code>、<code>Job0_A.log</code>、<code>Job0_B.log</code>以及相应的chk文件。</p>
-<img src="/posts/31cfcf51/31cfcf51-02.png" width="100%/">
-
-<p>运行<code>./runMECP.sh</code>，即开始搜索MECP，直到全部标准收敛为止，收敛信息会不断输出到屏幕上以便监控。随着搜索的进行，<code>geom</code>文件会不断更新为当前结构，<code>ab_initio</code>文件内容会不断更新为当前两个态的能量和梯度，ProgFile里记录的进度信息也会不断更新。</p>
-<img src="/posts/31cfcf51/31cfcf51-03.png" width="100%/">
-
-<p>收敛完成后，屏幕上显示5个YES。</p>
-<p>此时<code>geom</code>文件中的结构就是MECP结构了。从<code>ab_initio</code>文件中可见，两个态的能量。搜索过程的详细信息在<code>ReportFile</code>里可看到。</p>
-<h1 id="其它"><a href="#其它" class="headerlink" title="其它"></a>其它</h1><ul>
-<li><p>如果要调整收敛判断阈值，应修改<code>temp/MECP.f</code>的第300行。总共有5个标准。TDE是能量变化，TDXMax和TDXRMS是位移最大值和方均根，TGMax和TGRMS是受力最大值和方均根。默认情况下，受力和位移判断标准比Gaussian几何优化默认判断标准松将近一倍。</p>
-</li>
-<li><p>如果要调整搜索步数上限，应修改<code>temp/runMECP.sh</code>第30行的数字。默认是100步。</p>
-</li>
-</ul>
-<p>进行如上修改后需再次运行<code>./prepare.sh</code>方可生效。</p>
-<ul>
-<li><p>将traj.xyz拖到VMD程序的主窗口里可以看到搜索过程结构的变化。</p>
-</li>
-<li><p>MECP一般没必要算它的自由能，绝大部分涉及到MECP的文章中也只讨论电子能量。</p>
-</li>
-</ul>
-]]></content>
-      <categories>
-        <category>Learning notes</category>
-      </categories>
-      <tags>
-        <tag>Gaussian</tag>
-        <tag>subMECP</tag>
-        <tag>MECP</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>使用Multiwfn软件获取量化计算数据的教程</title>
-    <url>/posts/f5b46dab/</url>
-    <content><![CDATA[<p>由于课题组需求，总是需要帮组内同门完成一些理论计算的工作，但在自己计算完相关工作后，自己可能没有时间来得及帮忙处理数据，特写此问，以帮助组内成员快速处理gaussian输出文件，并拿到自己想要的数据。本博文的内容包括分子能级的获取、分子轨道的成分分析、紫外光谱和发射光谱数据的处理。</p>
-<span id="more"></span>
-
-<p>文中使用到的软件：Multiwfn和GaussView。</p>
-<h1 id="分子的能级"><a href="#分子的能级" class="headerlink" title="分子的能级"></a>分子的能级</h1><p>打开Multiwfn 程序，此时，出现的是一个DOC窗口（黑色的命令行窗口），将分子单点能（single energy）作业的fchk文件，拖入Multiwfn窗口。</p>
-<ul>
-<li>输入0 Show molecular structure and view orbitals，按回车键</li>
-</ul>
-<p>此时，会弹出一个显示窗口，可以直观的观察分子式，以及不同分子轨道的电子云分布，如下图所示。</p>
-<p><img src="/posts/f5b46dab/f5b46dab/f5b46dab-01.png" alt="f5b46dab-01"></p>
-<p>其中，1号红框内可以切换不同的分子轨道，2号红框可以旋转、缩放分子。</p>
-<p>在DOC窗口中，可以读取对应分子轨道的能量，以及能隙，如下图所示。</p>
-<p><img src="/posts/f5b46dab/f5b46dab/f5b46dab-02.png" alt="f5b46dab-02"></p>
-<p>通过，红色框内内容，可以读出轨道255代表的是HOMO轨道，256代表的是LUMO轨道，同理，254就是HOMO-1，257就是LUMO+1，以此类推其它HOMO、LUMO轨道。</p>
-<h1 id="轨道成分"><a href="#轨道成分" class="headerlink" title="轨道成分"></a>轨道成分</h1><p>此处使用NAO方法获取分子轨道成分，具体内容见Sob老师的<a href="http://sobereva.com/131">谈谈轨道成份的计算方法</a>。</p>
-<p>重新打开Multiwfn 程序，将NAO作业的out文件，拖入Multiwfn窗口。</p>
-<ul>
-<li>输入8 Orbital composition analysis</li>
-</ul>
-<ul>
-<li>输入7 Orbital composition analysis by natural atomic orbital (NAO) method</li>
-</ul>
-<p>如果只想分析单个原子在某个分子轨道的贡献。</p>
-<ul>
-<li><p>输入0 Show composition of an orbital</p>
-</li>
-<li><p>输入分析的轨道编号，此处输入255号轨道，输出结果如下</p>
-</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"> Note: All Rydberg NAOs/shells or contributions &lt;=  0.50 % will not be printed</span><br><span class="line"></span><br><span class="line">    NAO#   Center   Label      Type    Composition</span><br><span class="line">      12    1(N )    pz       Val( 2p)     0.968 %</span><br><span class="line">     161    6(C )    px       Val( 2p)     0.578 %</span><br><span class="line">     192    7(C )    px       Val( 2p)     0.554 %</span><br><span class="line">......</span><br><span class="line"></span><br><span class="line"> Condensed NAO terms to shells:</span><br><span class="line">   Atom:     1(N )  Shell:     6( 2p Val)     1.116 %</span><br><span class="line">   Atom:     3(N )  Shell:    28( 2p Val)     0.578 %</span><br><span class="line">   Atom:     4(N )  Shell:    39( 2p Val)     0.588 %</span><br><span class="line">......</span><br><span class="line"></span><br><span class="line"> Composition of different types of shells (%):</span><br><span class="line"> s:   0.668  p:  21.842  d:  77.488  f:   0.007  g:   0.000  h:   0.000</span><br><span class="line"></span><br><span class="line"> Condensed NAO terms to atoms:</span><br><span class="line">   Center   Composition</span><br><span class="line">     1(N )     1.183 %</span><br><span class="line">     3(N )     0.624 %</span><br><span class="line">     4(N )     0.657 %</span><br><span class="line">......</span><br><span class="line"></span><br><span class="line"> Core composition:        0.023 %</span><br><span class="line"> Valence composition:    99.471 %</span><br><span class="line"> Rydberg composition:     0.512 %</span><br><span class="line"></span><br><span class="line"> Orbital delocalization index:   60.34</span><br></pre></td></tr></table></figure>
-
-<p>如果修改展示的贡献范围，可以操作如下：</p>
-<ul>
-<li><p>输入2 Select output mode for option 0, current: Non-Rydberg terms with contribution &gt;  0.50%</p>
-</li>
-<li><p>输入1 Show non-Rydberg NAOs&#x2F;shells</p>
-</li>
-<li><p>输入0 Show composition of an orbital</p>
-</li>
-<li><p>输入分析的轨道编号，此处输入255号轨道</p>
-</li>
-</ul>
-<p>对于各个原子可以找到如下输出：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"> Condensed NAO terms to atoms:</span><br><span class="line">   Center   Composition</span><br><span class="line">     1(N )     1.183 %</span><br><span class="line">     ...        ...</span><br><span class="line">   107(N )     0.563 %</span><br><span class="line">   108(N )     0.919 %</span><br><span class="line">   109(C )     0.013 %</span><br><span class="line">......</span><br></pre></td></tr></table></figure>
-
-<p>其中，我们可以直观的看到，对于255分子轨道主要是Ru原子（77.56%）贡献。</p>
-<p>对于钌原子可以找到如下输出：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">NAO#   Center   Label      Type    Composition</span><br><span class="line">2478  117(Ru)    s        Cor( 4s)     0.018 %</span><br><span class="line">2479  117(Ru)    s        Val( 6s)     0.172 %</span><br><span class="line">2484  117(Ru)    px       Cor( 4p)     0.000 %</span><br><span class="line">2485  117(Ru)    px       Val( 5p)     0.000 %</span><br><span class="line">2489  117(Ru)    py       Cor( 4p)     0.000 %</span><br><span class="line">2490  117(Ru)    py       Val( 5p)     0.000 %</span><br><span class="line">2494  117(Ru)    pz       Cor( 4p)     0.000 %</span><br><span class="line">2495  117(Ru)    pz       Val( 5p)     0.000 %</span><br><span class="line">2499  117(Ru)    dxy      Val( 4d)     1.117 %</span><br><span class="line">2502  117(Ru)    dxz      Val( 4d)     0.345 %</span><br><span class="line">2505  117(Ru)    dyz      Val( 4d)    26.337 %</span><br><span class="line">2508  117(Ru)    dx2y2    Val( 4d)     0.255 %</span><br><span class="line">2511  117(Ru)    dz2      Val( 4d)    49.308 %</span><br></pre></td></tr></table></figure>
-
-<p>其中，我们可以直观的看到，对于钌原子主要是d轨道贡献。</p>
-<p>如果准备分析某一分子片段，则选要先定义片段。</p>
-<ul>
-<li>输入-1 Define fragment for option 1</li>
-<li>输入clean Clean current fragment</li>
-<li>输入a 3,4,6,7,17-19,26,27,30-50,95-98,107-112（此处3,4,6,7,17-19,26,27,30-50,95-98,107-112为举例，以实际的片段序号为准。）</li>
-<li>输入q save and exit</li>
-<li>输入1 Show fragment contribution to a batch of orbitals</li>
-<li>输入255,256 输出结果如下</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Orb.#       Core      Valence     Rydberg      Total</span><br><span class="line"> 255        0.021 %    89.286 %     0.324 %    89.631 %</span><br><span class="line"> 256        0.000 %     0.024 %     0.009 %     0.033 %</span><br></pre></td></tr></table></figure>
-
-<p>其中，我们可以看到，这个片段在255和256轨道的贡献，这里取Total值。</p>
-<p><strong>补充：</strong></p>
-<p>关于原子序号的查找：</p>
-<p>打开GaussView，将NAO作业的out文件，拖入软件。</p>
-<p><img src="/posts/f5b46dab/f5b46dab/f5b46dab-03.png" alt="f5b46dab-01"></p>
-<p>如上图所示，点击View里的Labels选项，此时分子式中就会出现其各个原子的序号，想定义哪一个片段，就整理哪一个片段的原子序号就好，图中，两个邻菲罗啉的原子序号就是3,4,6,7,17-19,26,27,30-50,95-98,107-112。</p>
-<h1 id="紫外吸收光谱"><a href="#紫外吸收光谱" class="headerlink" title="紫外吸收光谱"></a>紫外吸收光谱</h1><p>重新打开Multiwfn 程序，将紫外吸收或者磷光发射作业的out文件，拖入Multiwfn窗口。</p>
-<ul>
-<li>输入18 Electron excitation analysis</li>
-<li>输入15 Print major MO transitions in all excited states</li>
-</ul>
-<p>此时，就会输出紫外吸收的组态信息，如下图所示。</p>
-<p><img src="/posts/f5b46dab/f5b46dab/f5b46dab-04.png" alt="f5b46dab-04"></p>
-<p>其中，1代表S1态，2.5460 eV代表激发能，486.98 nm代表激发波长，f代表振子强度，Spin multiplicity代表多重度，其余部分就是组态信息（包含不同的跃迁轨道以及贡献成分）</p>
-<p>（发射光谱的分析同紫外吸收光谱光谱分析的内容，在此不再赘述。）</p>
-<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>Multiwfn可以从Sob老师的论坛“计算化学公社“获取。</p>
-<p>（网址：<a href="http://bbs.keinsci.com/forum.php">http://bbs.keinsci.com/forum.php</a>）</p>
-<p>该博文参考了Sob老师的多篇博文，如有兴趣自行到公社获取。</p>
-<p>若待发表论文中有使用Sob老师的相关研究成果，建议引用相关研究成果。</p>
-]]></content>
-      <categories>
-        <category>Learning notes</category>
-      </categories>
-      <tags>
-        <tag>Notes</tag>
-        <tag>Multiwfn</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>依旧历，总结25</title>
-    <url>/posts/6e91b400/</url>
-    <content><![CDATA[<p>依照旧历，每年起始，都会总结上一年，想想一年干了什么事，没干什么事，以及又想干什么事。一般而言，总结应该是年前的事，不过今年年前从西北内陆来到了东南沿海补实验，显得忙了一些，随把总结的事宜拖拉到现在。</p>
-<span id="more"></span>
-
-<h1 id="起始"><a href="#起始" class="headerlink" title="起始"></a>起始</h1><p>记得在元旦前夕写完24年总结后，问了王岩要不要一起跨年，刚好大家都闲着，就这样约上了跨年活动。下午下班后，我便坐着地铁去和王岩碰面，先在他家吃了年夜饭，后又和他的朋友一起去了老街跨年。</p>
-<p>兰州每逢节日，总还是热闹的，可能是西北人都喜热闹，不喜冷清吧。还记得当年万达茂放墩子炮，吸引好多人去围观，当然我也是那波凑热闹的人，最后回学校的时候，连地铁站都挤不进去，还是和一起的朋友骑共享单车到老街，才坐上的地铁。</p>
-<p>就这样2025的开端这样开始了，在兰州。</p>
-<h1 id="学业"><a href="#学业" class="headerlink" title="学业"></a>学业</h1><p>25年起始，那会儿，还在进行文章的第一次返修，看到审稿意见的时候，只想说，“这审稿人真会挑我不会回答的问题”。虽然和审稿人来回拉扯了很久，总共进行了三次返修，好在正月十五的时候顺利接收了。</p>
-<p>过去的一年里，<br>学业上，有所进步，硕士阶段做的工作终于见刊，凭借前面的已经发表的工作，以及参与的系列工作，申请到博士国奖。</p>
-<p>但仍有拖拉之处，个人工作的推进仍然缓慢，需要更加努力。</p>
-<h1 id="生活"><a href="#生活" class="headerlink" title="生活"></a>生活</h1><p>25年，继续尝试走出学校，虽然有时候还是一个人，但也开始与父母、朋友们一起出发，去见不同的风景。</p>
-<p>暑假时，带父母去九寨沟旅游，和师姐徒步虎跳峡，去文昌看火箭发射。由于想看日出云海，去爬了临夏的莲花山。</p>
-<p>除了徒步和爬山外，依旧选择通过骑行放松自己，五一的时候，一个人骑行了兰州-马坡-榆中环线（100 km）。普通周末如果不犯懒的话，就会去一个人骑车爬兰山。</p>
-<h1 id="见面"><a href="#见面" class="headerlink" title="见面"></a>见面</h1><p>过去的一年里和一些朋友继续保持着联系，时不时也会小聚一下，也见到一些很久没见到朋友，以及认识了一些新的朋友。</p>
-<p>三月份，<br>在兰州见到了赶考回家的尹盼，请她吃了我认为好吃的混沌（我觉得叫抄手更合适）。</p>
-<p>五一假期，参加周师兄答谢宴，在秦安见到了毕业的周师兄和张师兄，以及中科院的韩师姐。</p>
-<p>暑假见到了冯师姐和朱，参加了王婷的婚礼，见到了朋友王文元，因为时间不合适，就没在武都见到小石，不过常保持着联系。</p>
-<p>国庆见到了本科同学沈耿亮，在饭桌上，大家依旧健聊。耿亮应该是我大学毕业后我见到的第一个大学同学（当然张耀除外，因为，他和我既是大学同学，也是研究生室友）。</p>
-<p>在慈溪做实验的这段时间，认识了师兄课题组的学生，大家都很好，得空时，会一起约饭、玩耍（当然也很感谢他们教我做实验）。</p>
-<h1 id="欢送"><a href="#欢送" class="headerlink" title="欢送"></a>欢送</h1><p>六月，欢送毕业生——发生在学校里的季节性活动。李师兄做出了自己的顶刊工作，去了宁大发展，崔师兄留在了兰州继续开展博士后工作，师妹们都回到了自己老家，寻找属于自己的那一份工作。</p>
-<p>在欢送活动上，课题的人都有参加。张师妹因为家里有事，没能参加（至于她自己的毕业照有没有拍上，我便不知道了，反正课题组的毕业照她没有参加）。</p>
-<p>#小结</p>
-<p>25年，我感觉是很快的一年，最开始从家里过完年，然后去到兰州上班，中间经历了暑假，然后又开始新的学期，现在已经是新的一年。</p>
-<p>这种感觉上的时间快，可能是因为焦虑变得更多了，大量的时间被低效的工作方式浪费，同时又在哪里通过额外的加班来弥补那一点心的不安。最后形成一种恶性循环，不停地加班，低效的工作，导致又加班。现在来看，有一个合适的规划，是一个很重要的事，既需要当天的待办事项，也需要未来一段时间的代办事项，同时，对完成事项，及时的进行归纳整理总结。</p>
-<p>回顾去年的几个目标</p>
-<ul>
-<li>和父母联系的次数多一些</li>
-<li>和朋友保持着联系</li>
-<li>工作上取得一些进展</li>
-<li>再次挑战自己，多出去转转</li>
-<li>大家都开心快乐</li>
-</ul>
-<p>现在来看，每个目标都有完成，和父母保持了比以前多联系，也主动的想起问问家里人近况，朋友继续保持着联系，工作进展有所推进，也出门转过。</p>
-<p>下一年里，希望毕业工作量能够完全推完，不要再在27年做实验了。就业工作也能推上日程。其它，还是如24年目标那样，继续保持着，常和父母、朋友联系，适当放松。</p>
-]]></content>
-      <categories>
-        <category>Summary</category>
-      </categories>
-      <tags>
-        <tag>Record</tag>
-        <tag>Amuse oneself</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>关于Hexo博客内容迁移的备忘录</title>
-    <url>/posts/e6b74078/</url>
-    <content><![CDATA[<p>最近我那台在2016年买的惠普笔记本电脑在各种科研任务的加持下，终于卡的让我不能忍受。奈何在我钱包的不支持下，选择了格式化电脑并重装系统的道路。其中就伴随这各种文件的备份，其中，我的博客本地内容迁移就成了一件头疼的事。以前，虽然也重装过这台电脑，也重新备份过该博客的本地内容，但并没有留下相关的方法笔记，网上资料确实不少，但有些确实写的繁琐，随写本内容，为给自己留一个操作流程的备忘录，当然也希望这部分内容可以帮助有遇到同样问题的人。</p>
-<span id="more"></span>
-<h1 id="原始数据的备份"><a href="#原始数据的备份" class="headerlink" title="原始数据的备份"></a>原始数据的备份</h1><p>网上有通过github直接clone仓库的方案，但对于个人仓库大概率是有目的的进行迁移，因此通常还会保留原始的本地文件夹及内容。</p>
-<p>所以，对于原始数据的备份，这边选择直接copy旧电脑的文件夹到新的U盘或者云上。为了提高传输效率建议压缩后进行传输。</p>
-<h1 id="原始数据的迁移"><a href="#原始数据的迁移" class="headerlink" title="原始数据的迁移"></a>原始数据的迁移</h1><p>将U盘或者云上的数据拷贝到新电脑的目标文件夹，为了安装不报错建议将node_modules文件夹删除。</p>
-<p><img src="/posts/e6b74078/e6b74078/e6b74078-01.png" alt="movefile"></p>
-<blockquote>
-<p>自己测试了一下，也可以不删除这个文件夹。</p>
-</blockquote>
-<h1 id="软件及环境的准备"><a href="#软件及环境的准备" class="headerlink" title="软件及环境的准备"></a>软件及环境的准备</h1><h2 id="git软件的准备"><a href="#git软件的准备" class="headerlink" title="git软件的准备"></a>git软件的准备</h2><p>软件的下载：<a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a></p>
-<p>建议下载最新版本，在安装的过程中，除安装位置视个人情况更改，其他默认即可。</p>
-<h2 id="Node软件的准备"><a href="#Node软件的准备" class="headerlink" title="Node软件的准备"></a>Node软件的准备</h2><p>软件的下载：<a href="https://nodejs.org/en/download/prebuilt-installer">https://nodejs.org/en/download/prebuilt-installer</a></p>
-<p>建议下载最新版本，在安装的过程中，除安装位置视个人情况更改，其他默认即可。（Node版本低可能会导致报错）</p>
-<h2 id="环境的准备"><a href="#环境的准备" class="headerlink" title="环境的准备"></a>环境的准备</h2><blockquote>
-<p>对于git，网上有教程说需要进行git的系统变量配置。一般来说，根据默认安装git已经被写入系统的环境变量中，因此这一步没太有必要，如果不放心，可以自行百度如何将git添加到系统变量的PATH中。</p>
-</blockquote>
-<h2 id="gitbash设置用户"><a href="#gitbash设置用户" class="headerlink" title="gitbash设置用户"></a>gitbash设置用户</h2><p>在备份了本地内容的目标文件夹中右击鼠标，可以见到<code>Open Git Bash here</code>的选项，选中并单击即可打开gitbash。</p>
-<p>先设置用户名：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git config --global user.name &quot;your name&quot;</span><br></pre></td></tr></table></figure>
-
-<p><code>your name</code>建议根据github仓库设置。</p>
-<p>再设置邮箱：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git config --global user.name &quot;your email&quot;</span><br></pre></td></tr></table></figure>
-
-<p><code>your email</code>建议根据github仓库设置。</p>
-<h2 id="SSH的配置"><a href="#SSH的配置" class="headerlink" title="SSH的配置"></a>SSH的配置</h2><p>使用<code>~/.ssh</code>或者<code>~/.ssh ls</code>查看电脑是否有.ssh文件夹。</p>
-<ul>
-<li>如果有的话，就会显示<code>bash: /c/Users/…/.ssh: Is a directory</code></li>
-<li>如果没有的话，便会显示<code>bash: /c/Users/…/.ssh: No such file or directory</code></li>
-</ul>
-<p>这里的Users为电脑的用户名。</p>
-<p>如果没有.ssh文件夹，在gitbash中输入<code>ssh-keygen -t rsa -C &quot;your email&quot;</code>。</p>
-<p>剩下的回车即可，直至结束。</p>
-<p>当看到如下内容后，说明设置成功。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Your identification has been saved in /c/Users/…/.ssh/id_rsa</span><br><span class="line">Your public key has been saved in /c/Users/…/.ssh/id_rsa.pub</span><br></pre></td></tr></table></figure>
-
-<p>同时他也会展示他的密钥内容。</p>
-<h2 id="将密钥添加到Github"><a href="#将密钥添加到Github" class="headerlink" title="将密钥添加到Github"></a>将密钥添加到Github</h2><p>打开github并登录到自己的页面，点击右上角自己的头像，进入Settings页面。</p>
-<p><img src="/posts/e6b74078/e6b74078/e6b74078-02.png" alt="setting"></p>
-<p>在settings中选择SSH and GPG keys，并点击New SSH key，进入如下页面。</p>
-<p><img src="/posts/e6b74078/e6b74078/e6b74078-03.png" alt="ssh"></p>
-<p>Title部分可以根据自己喜好输入内容，这边以为仓库名为例。</p>
-<p>Key部分可以在<code>C:\Users\…\.ssh</code>中的id_rsa.pub文件中获取，使用记事本打卡即可查看其中的内容，全部复制后，粘贴到此处的Key中。</p>
-<p>这两部分设置完后，点击Add SSH key，同时也会email中收到SSH key添加成功的邮件。</p>
-<p>在gitbash中输入<code>ssh -T git@github.com</code>，如果显示<code>Hi “your name”! You’ve successfully authenticated, but GitHub does not provide shell access.</code>，说明成功设置密钥，并建立连接。</p>
-<h2 id="hexo的准备"><a href="#hexo的准备" class="headerlink" title="hexo的准备"></a>hexo的准备</h2><p>输入<code>npm install hexo-cli -g</code>安装hexo。</p>
-<p>执行完上面的命令后，输入<code>npm install</code>安装依赖，执行完后，会产生一个node_modules的文件夹。</p>
-<blockquote>
-<p>如果在迁移的时候没有删除node_modules，就可以不用执行npm install安装依赖。</p>
-</blockquote>
-<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>通过上面的操作，这个时候就可以使用<code>hexo clean</code>、<code>hexo g</code>和<code>hexo d</code>等来测试是否迁移并配置成功。如果一切顺利，那就祝你 Have a good day 。</p>
-<p>资料参考：<br><a href="https://blog.csdn.net/qq_36667170/article/details/118163563">[1] 换电脑后怎么迁移hexo博客？</a><br><a href="https://blog.csdn.net/qq_36667170/article/details/79094257">[2] Git教程 SSH keys配置</a></p>
-]]></content>
-      <categories>
-        <category>Learning notes</category>
-      </categories>
-      <tags>
-        <tag>Notes</tag>
-        <tag>Hexo</tag>
-        <tag>Blogs</tag>
       </tags>
   </entry>
   <entry>
@@ -979,12 +780,19 @@
 <h1 id="实现功能"><a href="#实现功能" class="headerlink" title="实现功能"></a>实现功能</h1><p>将xyz坐标文件，转化为可以直接粘贴到word中的为excel文件。</p>
 <h1 id="准备条件"><a href="#准备条件" class="headerlink" title="准备条件"></a>准备条件</h1><p>需要电脑安装<code>python</code>，并安装库<code>pandas</code>。</p>
 <p>将输出的<code>out</code>文件，通过卢天的Multiwfn软件，生成对应的<code>xyz</code>文件。</p>
+<img src="/posts/1961caba/1961caba-01.png" width="100%/">
+
 <p><em>由于Gaussian产生的输出文件包含多个结构，其中，最后一个结构是有用的，所以直接用Multiwfn导出是一个便捷的方法。当然，对于直接从out文件中提取坐标肯定也是可行，只是需要多聊一点天。</em></p>
-<p>将<code>python</code>脚本和<code>xyz</code>文件放在同一个目录中，通过文本编辑器修改脚本中的文件名即可。</p>
+<p>将<code>python</code>脚本和<code>.xyz</code>文件放在同一个目录中，通过文本编辑器修改脚本中的文件名即可。</p>
 <p>修改位置如下：</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">input_file = &#x27;sample.xyz&#x27;</span><br><span class="line">output_file = &#x27;sample.xlsx&#x27;</span><br></pre></td></tr></table></figure>
 
-<p>将sample改为自己的文件名，或者修改自己文件名为sample。</p>
+<blockquote>
+<p>将sample改为自己的文件名，或者修改自己文件名为sample，都可。</p>
+</blockquote>
+<p>在当前目录打开终端，输入<code>python.exe Gaussian_cartesian_coordinate_output.py</code>，回车一次后，即可见<code>.xlsx</code>文件输出在当前目录，整理后如图:</p>
+<img src="/posts/1961caba/1961caba-02.png" width="100%/">
+
 <h1 id="脚本下载"><a href="#脚本下载" class="headerlink" title="脚本下载"></a>脚本下载</h1><div class="download-container">
     <a class="download-btn" href="/downloads/Gaussian_cartesian_coordinate_output.py" download="Gaussian_cartesian_coordinate_output.py">
         <svg viewbox="0 0 24 24" aria-hidden="true">
@@ -1000,6 +808,754 @@
 
 
 ]]></content>
+      <categories>
+        <category>Learning notes</category>
+      </categories>
+      <tags>
+        <tag>Multiwfn</tag>
+        <tag>Python</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>依旧历，总结25</title>
+    <url>/posts/6e91b400/</url>
+    <content><![CDATA[<p>依照旧历，每年起始，都会总结上一年，想想一年干了什么事，没干什么事，以及又想干什么事。一般而言，总结应该是年前的事，不过今年年前从西北内陆来到了东南沿海补实验，显得忙了一些，随把总结的事宜拖拉到现在。</p>
+<span id="more"></span>
+
+<h1 id="起始"><a href="#起始" class="headerlink" title="起始"></a>起始</h1><p>记得在元旦前夕写完24年总结后，问了王岩要不要一起跨年，刚好大家都闲着，就这样约上了跨年活动。下午下班后，我便坐着地铁去和王岩碰面，先在他家吃了年夜饭，后又和他的朋友一起去了老街跨年。</p>
+<p>兰州每逢节日，总还是热闹的，可能是西北人都喜热闹，不喜冷清吧。还记得当年万达茂放墩子炮，吸引好多人去围观，当然我也是那波凑热闹的人，最后回学校的时候，连地铁站都挤不进去，还是和一起的朋友骑共享单车到老街，才坐上的地铁。</p>
+<p>就这样2025的开端这样开始了，在兰州。</p>
+<h1 id="学业"><a href="#学业" class="headerlink" title="学业"></a>学业</h1><p>25年起始，那会儿，还在进行文章的第一次返修，看到审稿意见的时候，只想说，“这审稿人真会挑我不会回答的问题”。虽然和审稿人来回拉扯了很久，总共进行了三次返修，好在正月十五的时候顺利接收了。</p>
+<p>过去的一年里，<br>学业上，有所进步，硕士阶段做的工作终于见刊，凭借前面的已经发表的工作，以及参与的系列工作，申请到博士国奖。</p>
+<p>但仍有拖拉之处，个人工作的推进仍然缓慢，需要更加努力。</p>
+<h1 id="生活"><a href="#生活" class="headerlink" title="生活"></a>生活</h1><p>25年，继续尝试走出学校，虽然有时候还是一个人，但也开始与父母、朋友们一起出发，去见不同的风景。</p>
+<p>暑假时，带父母去九寨沟旅游，和师姐徒步虎跳峡，去文昌看火箭发射。由于想看日出云海，去爬了临夏的莲花山。</p>
+<p>除了徒步和爬山外，依旧选择通过骑行放松自己，五一的时候，一个人骑行了兰州-马坡-榆中环线（100 km）。普通周末如果不犯懒的话，就会去一个人骑车爬兰山。</p>
+<h1 id="见面"><a href="#见面" class="headerlink" title="见面"></a>见面</h1><p>过去的一年里和一些朋友继续保持着联系，时不时也会小聚一下，也见到一些很久没见到朋友，以及认识了一些新的朋友。</p>
+<p>三月份，<br>在兰州见到了赶考回家的尹盼，请她吃了我认为好吃的混沌（我觉得叫抄手更合适）。</p>
+<p>五一假期，参加周师兄答谢宴，在秦安见到了毕业的周师兄和张师兄，以及中科院的韩师姐。</p>
+<p>暑假见到了冯师姐和朱，参加了王婷的婚礼，见到了朋友王文元，因为时间不合适，就没在武都见到小石，不过常保持着联系。</p>
+<p>国庆见到了本科同学沈耿亮，在饭桌上，大家依旧健聊。耿亮应该是我大学毕业后我见到的第一个大学同学（当然张耀除外，因为，他和我既是大学同学，也是研究生室友）。</p>
+<p>在慈溪做实验的这段时间，认识了师兄课题组的学生，大家都很好，得空时，会一起约饭、玩耍（当然也很感谢他们教我做实验）。</p>
+<h1 id="欢送"><a href="#欢送" class="headerlink" title="欢送"></a>欢送</h1><p>六月，欢送毕业生——发生在学校里的季节性活动。李师兄做出了自己的顶刊工作，去了宁大发展，崔师兄留在了兰州继续开展博士后工作，师妹们都回到了自己老家，寻找属于自己的那一份工作。</p>
+<p>在欢送活动上，课题的人都有参加。张师妹因为家里有事，没能参加（至于她自己的毕业照有没有拍上，我便不知道了，反正课题组的毕业照她没有参加）。</p>
+<p>#小结</p>
+<p>25年，我感觉是很快的一年，最开始从家里过完年，然后去到兰州上班，中间经历了暑假，然后又开始新的学期，现在已经是新的一年。</p>
+<p>这种感觉上的时间快，可能是因为焦虑变得更多了，大量的时间被低效的工作方式浪费，同时又在哪里通过额外的加班来弥补那一点心的不安。最后形成一种恶性循环，不停地加班，低效的工作，导致又加班。现在来看，有一个合适的规划，是一个很重要的事，既需要当天的待办事项，也需要未来一段时间的代办事项，同时，对完成事项，及时的进行归纳整理总结。</p>
+<p>回顾去年的几个目标</p>
+<ul>
+<li>和父母联系的次数多一些</li>
+<li>和朋友保持着联系</li>
+<li>工作上取得一些进展</li>
+<li>再次挑战自己，多出去转转</li>
+<li>大家都开心快乐</li>
+</ul>
+<p>现在来看，每个目标都有完成，和父母保持了比以前多联系，也主动的想起问问家里人近况，朋友继续保持着联系，工作进展有所推进，也出门转过。</p>
+<p>下一年里，希望毕业工作量能够完全推完，不要再在27年做实验了。就业工作也能推上日程。其它，还是如24年目标那样，继续保持着，常和父母、朋友联系，适当放松。</p>
+]]></content>
+      <categories>
+        <category>Summary</category>
+      </categories>
+      <tags>
+        <tag>Record</tag>
+        <tag>Amuse oneself</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>ChimeraX软件的学习记录</title>
+    <url>/posts/9549c3dc/</url>
+    <content><![CDATA[<p>UCSF ChimeraX（或简称ChimeraX）是继UCSF Chimer之后，生物计算、可视化和信息学资源（RBVI）的下一代分子可视化程序（这句话是从官网上抄的）。ChimeraX作为一款功能强大的生化分析和可视化软件，对于我这样一个学化学的，是不太会那些高端操作的，也没那能力，但最近觉得ChimeraX做的图质感很好，随产生了用该软件画反应机理计算中的分子结构图的想法。但我是小白呀，从没接触过该软件，对于分子的调整完全不了解。本着边学边做笔记的想法，随产生了写这篇博文的想法。</p>
+<span id="more"></span>
+
+<h1 id="软件的安装"><a href="#软件的安装" class="headerlink" title="软件的安装"></a>软件的安装</h1><p>软件的下载，来自官网 <a href="https://www.cgl.ucsf.edu/chimerax/">UCSF ChimeraX Home Page</a>。</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-01.png" alt="ChimeraX_web1"></p>
+<p>点击Download，进入软件下载页面 <a href="https://www.cgl.ucsf.edu/chimerax/download.html">Download UCSF ChimeraX</a>。</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-02.png" alt="Chimera_download"></p>
+<p>此处下载的版本为Windows ChimearX-1.8.exe，点击上图红色框的位置，进入到UCSF ChimeraX的非商业软件许可协议，点击最下方的 Accept，即可下载该软件。</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-03.png" alt="Chimera_agreement"></p>
+<p>根据作者要求使用该软件发表文章应添加acknowledgment和cite。</p>
+<blockquote>
+<p>include an acknowledgment similar to the following:<br>Molecular graphics and analyses performed with UCSF ChimeraX, developed by the Resource for Biocomputing, Visualization, and Informatics at the University of California, San Francisco, with support from National Institutes of Health R01-GM129325 and the Office of Cyber Infrastructure and Computational Biology, National Institute of Allergy and Infectious Diseases.<br>cite one or more of the <a href="https://www.cgl.ucsf.edu/chimerax/docs/morerefs.html">ChimeraX references</a>, mainly:<br>UCSF ChimeraX: Tools for structure building and analysis. Meng EC, Goddard TD, Pettersen EF, Couch GS, Pearson ZJ, Morris JH, Ferrin TE. Protein Sci. 2023 Nov;32(11):e4792.</p>
+<p>UCSF ChimeraX: Structure visualization for researchers, educators, and developers. Pettersen EF, Goddard TD, Huang CC, Meng EC, Couch GS, Croll TI, Morris JH, Ferrin TE. Protein Sci. 2021 Jan;30(1):70-82.</p>
+<p>UCSF ChimeraX: Meeting modern challenges in visualization and analysis. Goddard TD, Huang CC, Meng EC, Pettersen EF, Couch GS, Morris JH, Ferrin TE. Protein Sci. 2018 Jan;27(1):14-25.</p>
+<p>Publications include papers, posters, films, videos, exhibits, and artwork. The home page <a href="https://www.rbvi.ucsf.edu/chimerax/">https://www.rbvi.ucsf.edu/chimerax</a> can also be cited.</p>
+</blockquote>
+<p>下载完软件安装包后，对于Windows系统直接双击即可，在安装的过程中，如果有修改安装路径的需求，应自定义安装路径（点击下图红色框选择安装位置）。</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-04.png" alt="Chimera_installl"></p>
+<p>正常安装完后，双击桌面图标，即可使用该软件。</p>
+<h1 id="软件的使用"><a href="#软件的使用" class="headerlink" title="软件的使用"></a>软件的使用</h1><h2 id="文件的准备"><a href="#文件的准备" class="headerlink" title="文件的准备"></a>文件的准备</h2><p>最近刚好做了一个醛胺氨缩合的过渡态，就以这个有机反应进行举例，反应方程式如下：</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-05.png" alt="Aldoamine_condensation"></p>
+<p>对于这个反应的进行过程，从量子化学的角度由应该如何考虑呐？</p>
+<p>那么就需要思考这个反应的醛基是如何进攻苯胺，如果找到这个过渡态，也就找到了常说的反应能垒。</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-06.png" alt="Aldoamine_condensation_mechanism"></p>
+<p>如上氨基氮进攻羰基碳，形成中间态，再通过质子交换，将羰基碳氢转移到羰基氧上，最后脱水形成亚胺。</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-07.jpg" alt="Mechanism_diagram_1"></p>
+<p>上图是通过Gaussian找到的两个过渡态，频率计算验证只有一个虚频，最后通过IRC找到了对应的始态和终态，与推测的结果一致，证明了这些过度态的合理性。</p>
+<p>在以上一通操作下，获得了一个始态、一个终态、两个过渡态和三个中间态，虽然也成功画出了反应路径的能级图，但总觉得GaussView导出的分子结构图不是很美观（肯定也能用拉），因此开始本博文的内容，进一步的美化。</p>
+<h2 id="文件格式的转换"><a href="#文件格式的转换" class="headerlink" title="文件格式的转换"></a>文件格式的转换</h2><p>一般Gaussian计算过的输出文件为out文件，需要将out文件转化为pdb文件。</p>
+<p>此处使用卢天老师的<a href="http://sobereva.com/multiwfn/">Multiwfn</a>软件进行格式转换。</p>
+<h2 id="文件的导入"><a href="#文件的导入" class="headerlink" title="文件的导入"></a>文件的导入</h2><p>双击桌面的ChimeraX软件图标，进入到软件界面。</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-08.png" alt="Chimera_interface"></p>
+<p>将刚才导出的pdb文件拖入软件的灰色窗口，这里TS1的pdb文件为例。</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-09.png" alt="Chimera_molecule"></p>
+<p>操作：</p>
+<ul>
+<li>按住鼠标左键移动鼠标，可以旋转分子模型；</li>
+<li>按住鼠标滚轮移动鼠标，可以平移分子模型；</li>
+<li>旋转鼠标滚轮，可以放大或缩小分子模型。</li>
+</ul>
+<p>对于这个分子，现在我对它的模型是满意的，但是它在显示上是有一个错误的地方，即氨基氮与醛基碳之间的键不应该是实键，因为是过度态，应该为虚键这种伪键才对。以下内容将针对这个目的进行操作实现。</p>
+<h2 id="分子模型的修改"><a href="#分子模型的修改" class="headerlink" title="分子模型的修改"></a>分子模型的修改</h2><p>根据在计算化学公社查到的一篇名为《<a href="http://bbs.keinsci.com/forum.php?mod=viewthread&tid=36383&highlight=Chimera%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%D4%B6%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%D4%AD%EF%BF%BD%EF%BF%BD%D6%AE%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%D3%B7%EF%BF%BD%CA%BD%EF%BF%BD%EF%BF%BD">Chimera如何自定义两个原子之间的连接方式呢</a>》的博文，获得了一种修改两个原子之间连接方式的方法。</p>
+<p>博文内容为：</p>
+<blockquote>
+<p>首先第一步，Alt+鼠标左键选择想要改变的键，点击右下角的放大镜图标，打开Inspect Selection窗口；第二步选择Molecule model选项，将下面的line style改成自己想要的模式；第三步选择Bond选项，将bond style改为wire，将halfbond mode关闭后可以在color处更改键的颜色；第四步退出选中模式即可，图中的实键已经变为了自己想要的虚线。另外这个过程是可逆的，也有其他的选项可供大家设置，谢谢大家。</p>
+</blockquote>
+<p>我也尝试了改博主写的的修改方法，但是在做到第二步的时候，就遇到了问题，在软件的Inspect Selection窗口没有Molecule model选项，因此没能推进下去。（我电脑安装的软件也没有显示第一步所说的放大镜图标，该窗口的打开，我是通过home选项下的Selection部分的inspect打开的。）</p>
+<p>由于上面的方法没有行通，因此又继续寻找了新的方法。</p>
+<p>其实上面也讲了，对于该分子只是希望在两个原子之家形成以虚线形式显示的伪键。因此，首先去查询了如何创建一个新的伪键，官方文档给出的是通过命令行的方法，但是经过了多次尝试，并没有成功执行目标命令，这条路随止。（后期如果我看懂了官方文档，我在补充这部分内容）</p>
+<p>无意间我看到了distance这个选项，想到我本来的目的就是创建一个虚线的伪键，以及显示对应的长度，那么是不是可以通过distance来实现我的目的，随进行了尝试。</p>
+<p><strong>第一步</strong>，按住ctrl键使用鼠标选中需要修改的键（选中后会出现绿色边框）；</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-10.png" alt="Chimera_bondselection"></p>
+<p><strong>第二步</strong>，在点击Actions下的Atoms&#x2F;Bonds选项的Hide，隐藏该碳氮键；</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-11.png" alt="Chimera_bondhide"></p>
+<p><strong>第三步</strong>，点击Right Mouse选项下的Annotation部分的Distance（选中后该icon会出现绿色背景），接着同时按着Ctrl和Shift，选中氨基氮原子和醛基碳原子，再右击鼠标，就会产生虚线的伪键和键长参数；</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-12.png" alt="Chimera_bonddistance"></p>
+<p><strong>第四步</strong>，按住Ctrl后，选中虚线伪键，点击home选项下的Selection部分的inspect打开Selection Insqector窗口；</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-13.png" alt="Chimera_bondselectioninspector"></p>
+<p><strong>第五步</strong>，在Selection Insqector窗口将Inspect的Pseudibonds改为Pseudibond models，通过修改Color可以改变键的颜色，修改Dashes可以改变伪键的分段数，修改Radius可以改变伪键的半径。（这里我只改变了Dashes，因为感觉原先的分段太密集了。）</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-14.png" alt="Chimera_bondstyle"></p>
+<p><strong>第六步</strong>，点击Right Mouse选项下的Annotation部分的Move label（选中后该icon会出现绿色背景），然后将鼠标移动至label处并按住鼠标右键，即可移动label位置；</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-15.png" alt="Chimera_bondlabelmove"></p>
+<p>另一种方法，在最下方的Command命令窗口输入label offset 0.1,0.2,0，来修改标签的位置。</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-16.png" alt="Chimera_bondlabel"></p>
+<blockquote>
+<p>offset将标签的绝对偏移量指定为屏幕坐标系中沿x、y和z轴的三个逗号分隔值x、y、z，以数据的距离单位（通常为Å）表示。偏移量是标签矩形左下角相对于标记项目中心的位置。可以给出负值。默认偏移量为：0,0,0。</p>
+</blockquote>
+<p>注：第二种方法，通过上述命令只适合单label，对于多label的位置调整，还请自行查阅官方文档。</p>
+<p><strong>第七步</strong>，点击home选项下的Background部分White，修改背景为白色；</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-17.png" alt="Chimera_bondbackground"></p>
+<p><strong>第八步</strong>，点击File下的Save…保存文件，建议保存一份文件名为cxs的ChimeraX文件，再保存一份文件名为bmp或者png的图片文件。（这里保存为bmp文件）</p>
+<p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-18.bmp" alt="TS1"></p>
+<p>以上操作就算完成了最开始的的想法，画出一个过渡态的伪键，并标记其键长。对于其他的分子同理操作。</p>
+<h2 id="修改后的反应机理图"><a href="#修改后的反应机理图" class="headerlink" title="修改后的反应机理图"></a>修改后的反应机理图</h2><p><img src="/posts/9549c3dc/9549c3dc/9549c3dc-19.jpg" alt="Mechanism_diagram_2"></p>
+<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>ChimeraX作为一款功能强大的生化分析和可视化软件，对于我现在使用的是有点大材小用了，但现阶段也仅仅是使用它重画了分子结构（用C4D太麻烦了，也不太会，而ChimeraX的分子渲染风格是美观的）。以上记录笔记仅仅是简单的文件导入和图片的导出操作，关于软件的其它操作，等学会了再补充进来。</p>
+]]></content>
+      <categories>
+        <category>Learning notes</category>
+      </categories>
+      <tags>
+        <tag>Notes</tag>
+        <tag>Draw</tag>
+        <tag>ChimeraX software</tag>
+        <tag>Install software</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>关于Hexo博客内容迁移的备忘录</title>
+    <url>/posts/e6b74078/</url>
+    <content><![CDATA[<p>最近我那台在2016年买的惠普笔记本电脑在各种科研任务的加持下，终于卡的让我不能忍受。奈何在我钱包的不支持下，选择了格式化电脑并重装系统的道路。其中就伴随这各种文件的备份，其中，我的博客本地内容迁移就成了一件头疼的事。以前，虽然也重装过这台电脑，也重新备份过该博客的本地内容，但并没有留下相关的方法笔记，网上资料确实不少，但有些确实写的繁琐，随写本内容，为给自己留一个操作流程的备忘录，当然也希望这部分内容可以帮助有遇到同样问题的人。</p>
+<span id="more"></span>
+<h1 id="原始数据的备份"><a href="#原始数据的备份" class="headerlink" title="原始数据的备份"></a>原始数据的备份</h1><p>网上有通过github直接clone仓库的方案，但对于个人仓库大概率是有目的的进行迁移，因此通常还会保留原始的本地文件夹及内容。</p>
+<p>所以，对于原始数据的备份，这边选择直接copy旧电脑的文件夹到新的U盘或者云上。为了提高传输效率建议压缩后进行传输。</p>
+<h1 id="原始数据的迁移"><a href="#原始数据的迁移" class="headerlink" title="原始数据的迁移"></a>原始数据的迁移</h1><p>将U盘或者云上的数据拷贝到新电脑的目标文件夹，为了安装不报错建议将node_modules文件夹删除。</p>
+<p><img src="/posts/e6b74078/e6b74078/e6b74078-01.png" alt="movefile"></p>
+<blockquote>
+<p>自己测试了一下，也可以不删除这个文件夹。</p>
+</blockquote>
+<h1 id="软件及环境的准备"><a href="#软件及环境的准备" class="headerlink" title="软件及环境的准备"></a>软件及环境的准备</h1><h2 id="git软件的准备"><a href="#git软件的准备" class="headerlink" title="git软件的准备"></a>git软件的准备</h2><p>软件的下载：<a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a></p>
+<p>建议下载最新版本，在安装的过程中，除安装位置视个人情况更改，其他默认即可。</p>
+<h2 id="Node软件的准备"><a href="#Node软件的准备" class="headerlink" title="Node软件的准备"></a>Node软件的准备</h2><p>软件的下载：<a href="https://nodejs.org/en/download/prebuilt-installer">https://nodejs.org/en/download/prebuilt-installer</a></p>
+<p>建议下载最新版本，在安装的过程中，除安装位置视个人情况更改，其他默认即可。（Node版本低可能会导致报错）</p>
+<h2 id="环境的准备"><a href="#环境的准备" class="headerlink" title="环境的准备"></a>环境的准备</h2><blockquote>
+<p>对于git，网上有教程说需要进行git的系统变量配置。一般来说，根据默认安装git已经被写入系统的环境变量中，因此这一步没太有必要，如果不放心，可以自行百度如何将git添加到系统变量的PATH中。</p>
+</blockquote>
+<h2 id="gitbash设置用户"><a href="#gitbash设置用户" class="headerlink" title="gitbash设置用户"></a>gitbash设置用户</h2><p>在备份了本地内容的目标文件夹中右击鼠标，可以见到<code>Open Git Bash here</code>的选项，选中并单击即可打开gitbash。</p>
+<p>先设置用户名：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git config --global user.name &quot;your name&quot;</span><br></pre></td></tr></table></figure>
+
+<p><code>your name</code>建议根据github仓库设置。</p>
+<p>再设置邮箱：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git config --global user.name &quot;your email&quot;</span><br></pre></td></tr></table></figure>
+
+<p><code>your email</code>建议根据github仓库设置。</p>
+<h2 id="SSH的配置"><a href="#SSH的配置" class="headerlink" title="SSH的配置"></a>SSH的配置</h2><p>使用<code>~/.ssh</code>或者<code>~/.ssh ls</code>查看电脑是否有.ssh文件夹。</p>
+<ul>
+<li>如果有的话，就会显示<code>bash: /c/Users/…/.ssh: Is a directory</code></li>
+<li>如果没有的话，便会显示<code>bash: /c/Users/…/.ssh: No such file or directory</code></li>
+</ul>
+<p>这里的Users为电脑的用户名。</p>
+<p>如果没有.ssh文件夹，在gitbash中输入<code>ssh-keygen -t rsa -C &quot;your email&quot;</code>。</p>
+<p>剩下的回车即可，直至结束。</p>
+<p>当看到如下内容后，说明设置成功。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Your identification has been saved in /c/Users/…/.ssh/id_rsa</span><br><span class="line">Your public key has been saved in /c/Users/…/.ssh/id_rsa.pub</span><br></pre></td></tr></table></figure>
+
+<p>同时他也会展示他的密钥内容。</p>
+<h2 id="将密钥添加到Github"><a href="#将密钥添加到Github" class="headerlink" title="将密钥添加到Github"></a>将密钥添加到Github</h2><p>打开github并登录到自己的页面，点击右上角自己的头像，进入Settings页面。</p>
+<p><img src="/posts/e6b74078/e6b74078/e6b74078-02.png" alt="setting"></p>
+<p>在settings中选择SSH and GPG keys，并点击New SSH key，进入如下页面。</p>
+<p><img src="/posts/e6b74078/e6b74078/e6b74078-03.png" alt="ssh"></p>
+<p>Title部分可以根据自己喜好输入内容，这边以为仓库名为例。</p>
+<p>Key部分可以在<code>C:\Users\…\.ssh</code>中的id_rsa.pub文件中获取，使用记事本打卡即可查看其中的内容，全部复制后，粘贴到此处的Key中。</p>
+<p>这两部分设置完后，点击Add SSH key，同时也会email中收到SSH key添加成功的邮件。</p>
+<p>在gitbash中输入<code>ssh -T git@github.com</code>，如果显示<code>Hi “your name”! You’ve successfully authenticated, but GitHub does not provide shell access.</code>，说明成功设置密钥，并建立连接。</p>
+<h2 id="hexo的准备"><a href="#hexo的准备" class="headerlink" title="hexo的准备"></a>hexo的准备</h2><p>输入<code>npm install hexo-cli -g</code>安装hexo。</p>
+<p>执行完上面的命令后，输入<code>npm install</code>安装依赖，执行完后，会产生一个node_modules的文件夹。</p>
+<blockquote>
+<p>如果在迁移的时候没有删除node_modules，就可以不用执行npm install安装依赖。</p>
+</blockquote>
+<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>通过上面的操作，这个时候就可以使用<code>hexo clean</code>、<code>hexo g</code>和<code>hexo d</code>等来测试是否迁移并配置成功。如果一切顺利，那就祝你 Have a good day 。</p>
+<p>资料参考：<br><a href="https://blog.csdn.net/qq_36667170/article/details/118163563">[1] 换电脑后怎么迁移hexo博客？</a><br><a href="https://blog.csdn.net/qq_36667170/article/details/79094257">[2] Git教程 SSH keys配置</a></p>
+]]></content>
+      <categories>
+        <category>Learning notes</category>
+      </categories>
+      <tags>
+        <tag>Notes</tag>
+        <tag>Hexo</tag>
+        <tag>Blogs</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>常见NMR碳谱溶剂峰</title>
+    <url>/posts/2504b91/</url>
+    <content><![CDATA[<p>书接上回《<a href="https://mancekou.github.io/posts/55e617e7/#more">常见NMR氢谱溶剂峰</a>》的整理，现特整理一下碳谱的氘代溶剂峰及溶剂峰的表。</p>
+<span id="more"></span>
+
+<style>
+    /* 表格滚动容器 */
+    .table-container {
+        width: 100%;
+        height: 60vh;
+        overflow-y: auto;
+        overflow-x: auto;
+        overscroll-behavior-y: contain;
+        margin: 20px 0;
+        border-radius: 6px;
+    }
+
+    /* 表格基础样式 */
+    .table-row-hover {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 0;
+        border-left: 1px solid #ddd;
+        border-top: 1px solid #ddd;
+    }
+
+    /* 清除表格及内容区域的默认背景色 */
+    .table-row-hover,
+    .table-row-hover tbody,
+    .table-row-hover tbody tr,
+    .table-row-hover tbody td {
+        background-color: transparent !important;
+    }
+
+    /* 表头及单元格 */
+    .table-row-hover th,
+    .table-row-hover td {
+        border: none;
+        border-right: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        padding: 12px;
+        text-align: center;
+        position: relative;
+        transition: background-color 0.3s ease,
+                    color 0.3s ease,
+                    transform 0.3s ease,
+                    box-shadow 0.3s ease;
+    }
+
+    /* 固定表头并保留背景色 */
+    .table-row-hover thead th {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: #f8f9fa;
+        font-weight: bold;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 默认背景透明 */
+    .table-row-hover tbody tr,
+    .table-row-hover tbody td,
+    .table-row-hover tbody th {
+        background-color: transparent !important;
+    }
+
+    /* 第一列和第二列默认背景色，与表头保持一致 */
+    .table-row-hover tbody .label-column {
+        background-color: #f8f9fa !important;
+    }
+
+    /* 当前行和当前列高亮 */
+    .table-row-hover tbody .row-hover,
+    .table-row-hover tbody .column-hover {
+        background-color: #f1f1f1 !important;
+    }
+
+    /* 对应的氘代试剂表头高亮 */
+    .table-row-hover thead .column-hover {
+        background-color: #dddddd !important;
+        color: #344e41;
+    }
+
+    /* 对应的溶剂名称和氢高亮 */
+    .table-row-hover tbody .label-hover {
+        background-color: #dddddd !important;
+        color: #344e41;
+    }
+
+    /* 当前鼠标所在的信号数值 */
+    .table-row-hover tbody .cell-hover {
+        background-color: #686868 !important;
+        color: #ffffff !important;
+        transform: scale(1.03);
+        box-shadow: 0 4px 12px rgba(45, 138, 98, 0.25);
+        z-index: 2;
+    }
+
+    /* 颜色过渡动画 */
+    .table-row-hover th,
+    .table-row-hover td {
+        transition: background-color 0.15s ease,
+                    color 0.15s ease,
+                    transform 0.2s ease,
+                    box-shadow 0.2s ease;
+    }
+</style>
+
+<table class="table-row-hover">
+    <thead>
+        <tr>
+            <th>溶剂</th>
+            <th></th>
+            <th style>CDCl<sub>3</sub></th>
+            <th style>(CD<sub>3</sub>)<sub>2</sub>CO</th>
+            <th style>(CD<sub>3</sub>)<sub>2</sub>SO</th>
+            <th style>C<sub>6</sub>D<sub>6</sub></th>
+            <th style>CD<sub>3</sub>CN</th>
+            <th style>CD<sub>3</sub>OD</th>
+            <th style>D<sub>2</sub>O</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th rowspan="2" style>溶剂峰</th>
+            <td style>—</td>
+            <td>77.1</td>
+            <td>206</td>
+            <td>39.5</td>
+            <td>128.1</td>
+            <td>118.3</td>
+            <td>49.0</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td style>—</td>
+            <td>—</td>
+            <td>29.8</td>
+            <td>—</td>
+            <td>—</td>
+            <td>1.3</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <th rowspan="2" style>乙酸</th>
+            <td>CO</td>
+            <td>176</td>
+            <td>172.3</td>
+            <td>171.9</td>
+            <td>176</td>
+            <td>173.2</td>
+            <td>175.1</td>
+            <td>177.2</td>
+        </tr>
+        <tr>
+            <td>CH<sub>3</sub></td>
+            <td>20.8</td>
+            <td>20.5</td>
+            <td>20.9</td>
+            <td>20.3</td>
+            <td>20.7</td>
+            <td>20.6</td>
+            <td>21.0</td>
+        </tr>
+        <tr>
+            <th rowspan="2" style>丙酮</th>
+            <td>CO</td>
+            <td>207.1</td>
+            <td>205.9</td>
+            <td>206.3</td>
+            <td>204</td>
+            <td>207.4</td>
+            <td>209.7</td>
+            <td>215</td>
+        </tr>
+        <tr>
+            <td>CH<sub>3</sub></td>
+            <td>30.9</td>
+            <td>30.6</td>
+            <td>30.6</td>
+            <td>30.1</td>
+            <td>30.9</td>
+            <td>30.7</td>
+            <td>30.9</td>
+        </tr>
+        <tr>
+            <th rowspan="2" style>乙腈</th>
+            <td>CN</td>
+            <td>116.4</td>
+            <td>117.6</td>
+            <td>117.9</td>
+            <td>116</td>
+            <td>118.3</td>
+            <td>118.1</td>
+            <td>119.7</td>
+        </tr>
+        <tr>
+            <td>CH<sub>3</sub></td>
+            <td>1.9</td>
+            <td>1.1</td>
+            <td>1.0</td>
+            <td>2.0</td>
+            <td>1.8</td>
+            <td>0.8</td>
+            <td>1.5</td>
+        </tr>
+        <tr>
+            <th style>甲醇</th>
+            <td>—</td>
+            <td>50.4</td>
+            <td>49.8</td>
+            <td>48.6</td>
+            <td>49.9</td>
+            <td>49.9</td>
+            <td>49.9</td>
+            <td>49.5</td>
+        </tr>
+        <tr>
+            <th rowspan="2" style>乙醚</th>
+            <td>CH<sub>2</sub></td>
+            <td>65.9</td>
+            <td>66.0</td>
+            <td>62.0</td>
+            <td>66.0</td>
+            <td>66.4</td>
+            <td>66.9</td>
+            <td>66.4</td>
+        </tr>
+        <tr>
+            <td style>CH<sub>3</sub></td>
+            <td>15.2</td>
+            <td>15.8</td>
+            <td>15.0</td>
+            <td>15.5</td>
+            <td>15.6</td>
+            <td>15.5</td>
+            <td>14.8</td>
+        </tr>
+        <tr>
+            <th rowspan="2" style>乙醇</th>
+            <td>CH<sub>2</sub></td>
+            <td>58.3</td>
+            <td>57.8</td>
+            <td>56.1</td>
+            <td>58.0</td>
+            <td>58.0</td>
+            <td>58.3</td>
+            <td>58.0</td>
+        </tr>
+        <tr>
+            <td>CH<sub>3</sub></td>
+            <td>18.4</td>
+            <td>18.9</td>
+            <td>18.5</td>
+            <td>18.7</td>
+            <td>18.8</td>
+            <td>18.4</td>
+            <td>17.5</td>
+        </tr>
+        <tr>
+            <th rowspan="4">乙酸乙酯</th>
+            <td>CO</td>
+            <td>171.4</td>
+            <td>171</td>
+            <td>170.3</td>
+            <td>170.4</td>
+            <td>171.7</td>
+            <td>172.9</td>
+            <td>175.3</td>
+        </tr>
+        <tr>
+            <td>CH<sub>2</sub></td>
+            <td>60.5</td>
+            <td>60.6</td>
+            <td>59.7</td>
+            <td>60.2</td>
+            <td>61.0</td>
+            <td>61.5</td>
+            <td>62.3</td>
+        </tr>
+        <tr>
+            <td>CH<sub>3</sub>CO</td>
+            <td>21.0</td>
+            <td>20.8</td>
+            <td>20.7</td>
+            <td>20.2</td>
+            <td>21.2</td>
+            <td>20.9</td>
+            <td>21.1</td>
+        </tr>
+        <tr>
+            <td>CH<sub>2</sub>CH<sub>3</sub></td>
+            <td>14.2</td>
+            <td>14.5</td>
+            <td>14.4</td>
+            <td>14.4</td>
+            <td>14.5</td>
+            <td>14.5</td>
+            <td>13.9</td>
+        </tr>
+        <tr>
+            <th>氯仿</th>
+            <td>—</td>
+            <td>77.3</td>
+            <td>79.2</td>
+            <td>79.1</td>
+            <td>77.8</td>
+            <td>79.2</td>
+            <td>79.4</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <th rowspan="3">正己烷</th>
+            <td>CH<sub>2</sub></td>
+            <td>31.6</td>
+            <td>32.3</td>
+            <td>31.0</td>
+            <td>32.0</td>
+            <td>32.4</td>
+            <td>32.7</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>CH<sub>2</sub></td>
+            <td>22.7</td>
+            <td>23.3</td>
+            <td>22.0</td>
+            <td>23.0</td>
+            <td>23.4</td>
+            <td>23.7</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>CH<sub>3</sub></td>
+            <td>14.1</td>
+            <td>14.3</td>
+            <td>13.9</td>
+            <td>14.3</td>
+            <td>14.4</td>
+            <td>14.4</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <th rowspan="3">二甲基甲酰胺</th>
+            <td>CHO</td>
+            <td>162.3</td>
+            <td>163</td>
+            <td>163</td>
+            <td>162</td>
+            <td>163.2</td>
+            <td>164.7</td>
+            <td>165.5</td>
+        </tr>
+        <tr>
+            <td>CH<sub>3</sub></td>
+            <td>36.4</td>
+            <td>36.1</td>
+            <td>35.7</td>
+            <td>35.0</td>
+            <td>36.6</td>
+            <td>36.9</td>
+            <td>37.5</td>
+        </tr>
+        <tr>
+            <td>CH<sub>3</sub></td>
+            <td>31.4</td>
+            <td>31.1</td>
+            <td>30.7</td>
+            <td>30.7</td>
+            <td>31.3</td>
+            <td>31.6</td>
+            <td>32.0</td>
+        </tr>
+        <tr>
+            <th>二甲基亚砜</th>
+            <td>—</td>
+            <td>40.8/td>
+            </td><td>41.2</td>
+            <td>40.4</td>
+            <td>40.0</td>
+            <td>41.3</td>
+            <td>40.4</td>
+            <td>39.4</td>
+        </tr>
+        <tr>
+            <th>二氯甲烷</th>
+            <td>—</td>
+            <td>53.5</td>
+            <td>54.9</td>
+            <td>54.8</td>
+            <td>53.5</td>
+            <td>55.3</td>
+            <td>54.8</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <th>环己烷</th>
+            <td>—</td>
+            <td>26.9</td>
+            <td>27.5</td>
+            <td>26.3</td>
+            <td>27.3</td>
+            <td>27.6</td>
+            <td>28.0</td>
+            <td>—</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>参考文献：<em>Org. Process Res. Dev.</em> <strong>2016</strong>, 20(3), 661–667</p>
+<script>
+    document.querySelectorAll('.table-row-hover').forEach(table => {
+
+        // 建立表格实际位置映射
+        const grid = [];
+        const positions = new Map();
+
+        Array.from(table.rows).forEach((row, rowIndex) => {
+            grid[rowIndex] ??= [];
+
+            let colIndex = 0;
+
+            Array.from(row.cells).forEach(cell => {
+
+                // 跳过被上一行合并单元格占用的位置
+                while (grid[rowIndex][colIndex]) {
+                    colIndex++;
+                }
+
+                const rowspan = cell.rowSpan;
+                const colspan = cell.colSpan;
+
+                // 保存当前单元格的实际行列位置
+                positions.set(cell, {
+                    row: rowIndex,
+                    col: colIndex
+                });
+
+                // 填充合并单元格所占据的所有位置
+                for (let r = 0; r < rowspan; r++) {
+                    grid[rowIndex + r] ??= [];
+
+                    for (let c = 0; c < colspan; c++) {
+                        grid[rowIndex + r][colIndex + c] = cell;
+                    }
+                }
+
+                colIndex += colspan;
+            });
+        });
+
+        // 为第一列（溶剂）和第二列（氢）添加默认样式
+        grid.forEach(row => {
+            row[0]?.classList.add('label-column');
+            row[1]?.classList.add('label-column');
+        });
+
+        // 记录当前高亮的单元格
+        const highlighted = new Set();
+
+        let currentCell = null;
+
+        // 添加高亮
+        function highlight(cell, className) {
+            if (!cell) return;
+
+            cell.classList.add(className);
+            highlighted.add(cell);
+        }
+
+        // 清除高亮
+        function clearHighlight() {
+            highlighted.forEach(cell => {
+                cell.classList.remove(
+                    'row-hover',
+                    'column-hover',
+                    'label-hover',
+                    'cell-hover'
+                );
+            });
+
+            highlighted.clear();
+            currentCell = null;
+        }
+
+        // 鼠标移动到单元格
+        table.addEventListener('mouseover', event => {
+
+            const cell = event.target.closest('td, th');
+
+            if (!cell || cell === currentCell) return;
+
+            clearHighlight();
+
+            const position = positions.get(cell);
+
+            if (!position) return;
+
+            const { row, col } = position;
+
+            // 跳过表头、溶剂列、氢列
+            if (cell.closest('thead') || col < 2) return;
+
+            currentCell = cell;
+
+            // 1. 高亮当前行的所有信号数值
+            for (let c = 2; c < grid[row].length; c++) {
+                highlight(grid[row][c], 'row-hover');
+            }
+
+            // 2. 高亮当前列及对应的氘代试剂表头
+            grid.forEach(currentRow => {
+                highlight(currentRow[col], 'column-hover');
+            });
+
+            // 3. 高亮对应的溶剂名称，支持 rowspan
+            highlight(grid[row][0], 'label-hover');
+
+            // 4. 高亮对应的氢
+            highlight(grid[row][1], 'label-hover');
+
+            // 5. 高亮当前信号数值
+            highlight(cell, 'cell-hover');
+        });
+
+        // 鼠标离开表格，清除全部高亮
+        table.addEventListener('mouseleave', clearHighlight);
+
+    });
+</script>
+]]></content>
+      <categories>
+        <category>Learning notes</category>
+      </categories>
+      <tags>
+        <tag>Notes</tag>
+        <tag>NMR</tag>
+      </tags>
   </entry>
   <entry>
     <title>常见NMR氢谱溶剂峰</title>
@@ -1545,548 +2101,6 @@
 
 <p>这里提供一个链接来自中国科学技术大学<a href="http://staff.ustc.edu.cn/~xswang77/indexchinese.html">王细胜课题组</a>提供的<a href="http://staff.ustc.edu.cn/~xswang77/download/NMRweiyi.pdf">常见官能团氢谱化学位移表</a>以作分析参考。</p>
 <p>本页面灵感来源 ：<a href="http://811.mh0351.xyz/">马师兄的网站</a></p>
-<script>
-    document.querySelectorAll('.table-row-hover').forEach(table => {
-
-        // 建立表格实际位置映射
-        const grid = [];
-        const positions = new Map();
-
-        Array.from(table.rows).forEach((row, rowIndex) => {
-            grid[rowIndex] ??= [];
-
-            let colIndex = 0;
-
-            Array.from(row.cells).forEach(cell => {
-
-                // 跳过被上一行合并单元格占用的位置
-                while (grid[rowIndex][colIndex]) {
-                    colIndex++;
-                }
-
-                const rowspan = cell.rowSpan;
-                const colspan = cell.colSpan;
-
-                // 保存当前单元格的实际行列位置
-                positions.set(cell, {
-                    row: rowIndex,
-                    col: colIndex
-                });
-
-                // 填充合并单元格所占据的所有位置
-                for (let r = 0; r < rowspan; r++) {
-                    grid[rowIndex + r] ??= [];
-
-                    for (let c = 0; c < colspan; c++) {
-                        grid[rowIndex + r][colIndex + c] = cell;
-                    }
-                }
-
-                colIndex += colspan;
-            });
-        });
-
-        // 为第一列（溶剂）和第二列（氢）添加默认样式
-        grid.forEach(row => {
-            row[0]?.classList.add('label-column');
-            row[1]?.classList.add('label-column');
-        });
-
-        // 记录当前高亮的单元格
-        const highlighted = new Set();
-
-        let currentCell = null;
-
-        // 添加高亮
-        function highlight(cell, className) {
-            if (!cell) return;
-
-            cell.classList.add(className);
-            highlighted.add(cell);
-        }
-
-        // 清除高亮
-        function clearHighlight() {
-            highlighted.forEach(cell => {
-                cell.classList.remove(
-                    'row-hover',
-                    'column-hover',
-                    'label-hover',
-                    'cell-hover'
-                );
-            });
-
-            highlighted.clear();
-            currentCell = null;
-        }
-
-        // 鼠标移动到单元格
-        table.addEventListener('mouseover', event => {
-
-            const cell = event.target.closest('td, th');
-
-            if (!cell || cell === currentCell) return;
-
-            clearHighlight();
-
-            const position = positions.get(cell);
-
-            if (!position) return;
-
-            const { row, col } = position;
-
-            // 跳过表头、溶剂列、氢列
-            if (cell.closest('thead') || col < 2) return;
-
-            currentCell = cell;
-
-            // 1. 高亮当前行的所有信号数值
-            for (let c = 2; c < grid[row].length; c++) {
-                highlight(grid[row][c], 'row-hover');
-            }
-
-            // 2. 高亮当前列及对应的氘代试剂表头
-            grid.forEach(currentRow => {
-                highlight(currentRow[col], 'column-hover');
-            });
-
-            // 3. 高亮对应的溶剂名称，支持 rowspan
-            highlight(grid[row][0], 'label-hover');
-
-            // 4. 高亮对应的氢
-            highlight(grid[row][1], 'label-hover');
-
-            // 5. 高亮当前信号数值
-            highlight(cell, 'cell-hover');
-        });
-
-        // 鼠标离开表格，清除全部高亮
-        table.addEventListener('mouseleave', clearHighlight);
-
-    });
-</script>
-]]></content>
-      <categories>
-        <category>Learning notes</category>
-      </categories>
-      <tags>
-        <tag>Notes</tag>
-        <tag>NMR</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>常见NMR碳谱溶剂峰</title>
-    <url>/posts/2504b91/</url>
-    <content><![CDATA[<p>书接上回《<a href="https://mancekou.github.io/posts/55e617e7/#more">常见NMR氢谱溶剂峰</a>》的整理，现特整理一下碳谱的氘代溶剂峰及溶剂峰的表。</p>
-<span id="more"></span>
-
-<style>
-    /* 表格滚动容器 */
-    .table-container {
-        width: 100%;
-        height: 60vh;
-        overflow-y: auto;
-        overflow-x: auto;
-        overscroll-behavior-y: contain;
-        margin: 20px 0;
-        border-radius: 6px;
-    }
-
-    /* 表格基础样式 */
-    .table-row-hover {
-        width: 100%;
-        border-collapse: separate;
-        border-spacing: 0;
-        margin: 0;
-        border-left: 1px solid #ddd;
-        border-top: 1px solid #ddd;
-    }
-
-    /* 清除表格及内容区域的默认背景色 */
-    .table-row-hover,
-    .table-row-hover tbody,
-    .table-row-hover tbody tr,
-    .table-row-hover tbody td {
-        background-color: transparent !important;
-    }
-
-    /* 表头及单元格 */
-    .table-row-hover th,
-    .table-row-hover td {
-        border: none;
-        border-right: 1px solid #ddd;
-        border-bottom: 1px solid #ddd;
-        padding: 12px;
-        text-align: center;
-        position: relative;
-        transition: background-color 0.3s ease,
-                    color 0.3s ease,
-                    transform 0.3s ease,
-                    box-shadow 0.3s ease;
-    }
-
-    /* 固定表头并保留背景色 */
-    .table-row-hover thead th {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        background-color: #f8f9fa;
-        font-weight: bold;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-    }
-
-    /* 默认背景透明 */
-    .table-row-hover tbody tr,
-    .table-row-hover tbody td,
-    .table-row-hover tbody th {
-        background-color: transparent !important;
-    }
-
-    /* 第一列和第二列默认背景色，与表头保持一致 */
-    .table-row-hover tbody .label-column {
-        background-color: #f8f9fa !important;
-    }
-
-    /* 当前行和当前列高亮 */
-    .table-row-hover tbody .row-hover,
-    .table-row-hover tbody .column-hover {
-        background-color: #f1f1f1 !important;
-    }
-
-    /* 对应的氘代试剂表头高亮 */
-    .table-row-hover thead .column-hover {
-        background-color: #dddddd !important;
-        color: #344e41;
-    }
-
-    /* 对应的溶剂名称和氢高亮 */
-    .table-row-hover tbody .label-hover {
-        background-color: #dddddd !important;
-        color: #344e41;
-    }
-
-    /* 当前鼠标所在的信号数值 */
-    .table-row-hover tbody .cell-hover {
-        background-color: #686868 !important;
-        color: #ffffff !important;
-        transform: scale(1.03);
-        box-shadow: 0 4px 12px rgba(45, 138, 98, 0.25);
-        z-index: 2;
-    }
-
-    /* 颜色过渡动画 */
-    .table-row-hover th,
-    .table-row-hover td {
-        transition: background-color 0.15s ease,
-                    color 0.15s ease,
-                    transform 0.2s ease,
-                    box-shadow 0.2s ease;
-    }
-</style>
-
-<table class="table-row-hover">
-    <thead>
-        <tr>
-            <th>溶剂</th>
-            <th></th>
-            <th style>CDCl<sub>3</sub></th>
-            <th style>(CD<sub>3</sub>)<sub>2</sub>CO</th>
-            <th style>(CD<sub>3</sub>)<sub>2</sub>SO</th>
-            <th style>C<sub>6</sub>D<sub>6</sub></th>
-            <th style>CD<sub>3</sub>CN</th>
-            <th style>CD<sub>3</sub>OD</th>
-            <th style>D<sub>2</sub>O</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th rowspan="2" style>溶剂峰</th>
-            <td style>—</td>
-            <td>77.1</td>
-            <td>206</td>
-            <td>39.5</td>
-            <td>128.1</td>
-            <td>118.3</td>
-            <td>49.0</td>
-            <td>—</td>
-        </tr>
-        <tr>
-            <td style>—</td>
-            <td>—</td>
-            <td>29.8</td>
-            <td>—</td>
-            <td>—</td>
-            <td>1.3</td>
-            <td>—</td>
-            <td>—</td>
-        </tr>
-        <tr>
-            <th rowspan="2" style>乙酸</th>
-            <td>CO</td>
-            <td>176</td>
-            <td>172.3</td>
-            <td>171.9</td>
-            <td>176</td>
-            <td>173.2</td>
-            <td>175.1</td>
-            <td>177.2</td>
-        </tr>
-        <tr>
-            <td>CH<sub>3</sub></td>
-            <td>20.8</td>
-            <td>20.5</td>
-            <td>20.9</td>
-            <td>20.3</td>
-            <td>20.7</td>
-            <td>20.6</td>
-            <td>21.0</td>
-        </tr>
-        <tr>
-            <th rowspan="2" style>丙酮</th>
-            <td>CO</td>
-            <td>207.1</td>
-            <td>205.9</td>
-            <td>206.3</td>
-            <td>204</td>
-            <td>207.4</td>
-            <td>209.7</td>
-            <td>215</td>
-        </tr>
-        <tr>
-            <td>CH<sub>3</sub></td>
-            <td>30.9</td>
-            <td>30.6</td>
-            <td>30.6</td>
-            <td>30.1</td>
-            <td>30.9</td>
-            <td>30.7</td>
-            <td>30.9</td>
-        </tr>
-        <tr>
-            <th rowspan="2" style>乙腈</th>
-            <td>CN</td>
-            <td>116.4</td>
-            <td>117.6</td>
-            <td>117.9</td>
-            <td>116</td>
-            <td>118.3</td>
-            <td>118.1</td>
-            <td>119.7</td>
-        </tr>
-        <tr>
-            <td>CH<sub>3</sub></td>
-            <td>1.9</td>
-            <td>1.1</td>
-            <td>1.0</td>
-            <td>2.0</td>
-            <td>1.8</td>
-            <td>0.8</td>
-            <td>1.5</td>
-        </tr>
-        <tr>
-            <th style>甲醇</th>
-            <td>—</td>
-            <td>50.4</td>
-            <td>49.8</td>
-            <td>48.6</td>
-            <td>49.9</td>
-            <td>49.9</td>
-            <td>49.9</td>
-            <td>49.5</td>
-        </tr>
-        <tr>
-            <th rowspan="2" style>乙醚</th>
-            <td>CH<sub>2</sub></td>
-            <td>65.9</td>
-            <td>66.0</td>
-            <td>62.0</td>
-            <td>66.0</td>
-            <td>66.4</td>
-            <td>66.9</td>
-            <td>66.4</td>
-        </tr>
-        <tr>
-            <td style>CH<sub>3</sub></td>
-            <td>15.2</td>
-            <td>15.8</td>
-            <td>15.0</td>
-            <td>15.5</td>
-            <td>15.6</td>
-            <td>15.5</td>
-            <td>14.8</td>
-        </tr>
-        <tr>
-            <th rowspan="2" style>乙醇</th>
-            <td>CH<sub>2</sub></td>
-            <td>58.3</td>
-            <td>57.8</td>
-            <td>56.1</td>
-            <td>58.0</td>
-            <td>58.0</td>
-            <td>58.3</td>
-            <td>58.0</td>
-        </tr>
-        <tr>
-            <td>CH<sub>3</sub></td>
-            <td>18.4</td>
-            <td>18.9</td>
-            <td>18.5</td>
-            <td>18.7</td>
-            <td>18.8</td>
-            <td>18.4</td>
-            <td>17.5</td>
-        </tr>
-        <tr>
-            <th rowspan="4">乙酸乙酯</th>
-            <td>CO</td>
-            <td>171.4</td>
-            <td>171</td>
-            <td>170.3</td>
-            <td>170.4</td>
-            <td>171.7</td>
-            <td>172.9</td>
-            <td>175.3</td>
-        </tr>
-        <tr>
-            <td>CH<sub>2</sub></td>
-            <td>60.5</td>
-            <td>60.6</td>
-            <td>59.7</td>
-            <td>60.2</td>
-            <td>61.0</td>
-            <td>61.5</td>
-            <td>62.3</td>
-        </tr>
-        <tr>
-            <td>CH<sub>3</sub>CO</td>
-            <td>21.0</td>
-            <td>20.8</td>
-            <td>20.7</td>
-            <td>20.2</td>
-            <td>21.2</td>
-            <td>20.9</td>
-            <td>21.1</td>
-        </tr>
-        <tr>
-            <td>CH<sub>2</sub>CH<sub>3</sub></td>
-            <td>14.2</td>
-            <td>14.5</td>
-            <td>14.4</td>
-            <td>14.4</td>
-            <td>14.5</td>
-            <td>14.5</td>
-            <td>13.9</td>
-        </tr>
-        <tr>
-            <th>氯仿</th>
-            <td>—</td>
-            <td>77.3</td>
-            <td>79.2</td>
-            <td>79.1</td>
-            <td>77.8</td>
-            <td>79.2</td>
-            <td>79.4</td>
-            <td>—</td>
-        </tr>
-        <tr>
-            <th rowspan="3">正己烷</th>
-            <td>CH<sub>2</sub></td>
-            <td>31.6</td>
-            <td>32.3</td>
-            <td>31.0</td>
-            <td>32.0</td>
-            <td>32.4</td>
-            <td>32.7</td>
-            <td>—</td>
-        </tr>
-        <tr>
-            <td>CH<sub>2</sub></td>
-            <td>22.7</td>
-            <td>23.3</td>
-            <td>22.0</td>
-            <td>23.0</td>
-            <td>23.4</td>
-            <td>23.7</td>
-            <td>—</td>
-        </tr>
-        <tr>
-            <td>CH<sub>3</sub></td>
-            <td>14.1</td>
-            <td>14.3</td>
-            <td>13.9</td>
-            <td>14.3</td>
-            <td>14.4</td>
-            <td>14.4</td>
-            <td>—</td>
-        </tr>
-        <tr>
-            <th rowspan="3">二甲基甲酰胺</th>
-            <td>CHO</td>
-            <td>162.3</td>
-            <td>163</td>
-            <td>163</td>
-            <td>162</td>
-            <td>163.2</td>
-            <td>164.7</td>
-            <td>165.5</td>
-        </tr>
-        <tr>
-            <td>CH<sub>3</sub></td>
-            <td>36.4</td>
-            <td>36.1</td>
-            <td>35.7</td>
-            <td>35.0</td>
-            <td>36.6</td>
-            <td>36.9</td>
-            <td>37.5</td>
-        </tr>
-        <tr>
-            <td>CH<sub>3</sub></td>
-            <td>31.4</td>
-            <td>31.1</td>
-            <td>30.7</td>
-            <td>30.7</td>
-            <td>31.3</td>
-            <td>31.6</td>
-            <td>32.0</td>
-        </tr>
-        <tr>
-            <th>二甲基亚砜</th>
-            <td>—</td>
-            <td>40.8/td>
-            </td><td>41.2</td>
-            <td>40.4</td>
-            <td>40.0</td>
-            <td>41.3</td>
-            <td>40.4</td>
-            <td>39.4</td>
-        </tr>
-        <tr>
-            <th>二氯甲烷</th>
-            <td>—</td>
-            <td>53.5</td>
-            <td>54.9</td>
-            <td>54.8</td>
-            <td>53.5</td>
-            <td>55.3</td>
-            <td>54.8</td>
-            <td>—</td>
-        </tr>
-        <tr>
-            <th>环己烷</th>
-            <td>—</td>
-            <td>26.9</td>
-            <td>27.5</td>
-            <td>26.3</td>
-            <td>27.3</td>
-            <td>27.6</td>
-            <td>28.0</td>
-            <td>—</td>
-        </tr>
-    </tbody>
-</table>
-
-<p>参考文献：<em>Org. Process Res. Dev.</em> <strong>2016</strong>, 20(3), 661–667</p>
 <script>
     document.querySelectorAll('.table-row-hover').forEach(table => {
 
@@ -2871,10 +2885,10 @@
         <category>Learning notes</category>
       </categories>
       <tags>
-        <tag>Notes</tag>
         <tag>Multiwfn</tag>
-        <tag>Excite states</tag>
+        <tag>Notes</tag>
         <tag>Python</tag>
+        <tag>Excite states</tag>
       </tags>
   </entry>
   <entry>
