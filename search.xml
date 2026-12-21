@@ -277,27 +277,6 @@
       </tags>
   </entry>
   <entry>
-    <title>《收藏页》的位置更改说明</title>
-    <url>/posts/a783eba7/</url>
-    <content><![CDATA[<p>《<a href="https://mancekou.github.io/posts/6e97f420/#more">收藏页</a>》作为本人基于兴趣以及便利自己的目的进行的整理，但相信随着时间的流逝，也可能会有人喜欢上这个页面（自作多情的想法哈，哈哈哈哈），原先作为post方式显示在首页，就显的略微不合适和美观了。另一方面，随着其它博文的加入，这篇博文也会被排序到后方（博文基于时间排序，随着新博文的添加，旧的就会被挪到后面），不方便查找（现在去找NMR的氢谱和碳谱就有点不那么便利了，需要往后划一些才能看到），随产生更改该博文位置的想法。</p>
-<span id="more"></span>
-
-<h1 id="网络地址"><a href="#网络地址" class="headerlink" title="网络地址"></a>网络地址</h1><p>收藏页：<a href="https://mancekou.github.io/posts/6e97f420/#more">https://mancekou.github.io/posts/6e97f420/#more</a></p>
-<h1 id="更改说明"><a href="#更改说明" class="headerlink" title="更改说明"></a>更改说明</h1><p>原先的收藏页如下图所示，是显示在首页的顶部的，一方面我感觉内容有点空旷，不尽美观，二方面考虑到后期的博文需求，随将该篇博文的链接转移到侧边栏。</p>
-<p><img src="/posts/a783eba7/a783eba7-01.png" alt="a783eba7-01.png"></p>
-<p>相信有的朋友原先已经发现在侧边栏有一个叫<code>Bookmark</code>的链接，这个链接就是对应的《个人收藏页》这篇博文，今天特写这篇博文以作告知（不过做了名字的更改，由原先的<code>Bookmark</code>变更为<code>收藏页</code>）。</p>
-<h1 id="修改方法"><a href="#修改方法" class="headerlink" title="修改方法"></a>修改方法</h1><p>由于本博客是基于hexo的静态网页，对于重新写一个收藏页面，考虑到本人技术有限（俗称：太菜）。因此，使用了一个讨巧的方法，将该《个人收藏页》的发表时间进行了手动更改，将其挪到了最后（最后一篇博文）。现在如果还需要访问该页面的方法有两种，一个是点击如下图所示的首页链接<code>收藏页</code>，二是通过访问最后一篇博文（下拉的最底部，选择最后的页面）。</p>
-<p><img src="/posts/a783eba7/a783eba7-02.png" alt="a783eba7-02.png"></p>
-<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>《收藏页》作为一个我自己觉得用着还算方便的页面，希望阅读到的朋友也可以喜欢。这个收藏页本应该如一个导航页那般，但从新一个页面对于我来说还有点难度，并且现在被记录的内容还不算多，因此，就先将就用吧，等哪天这个页面变得不那么方便的时候，在考虑刚刚提到的写一个导航页。</p>
-]]></content>
-      <categories>
-        <category>Collection</category>
-      </categories>
-      <tags>
-        <tag>links</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Chemdraw画化学分子式的参数设置</title>
     <url>/posts/904ca03/</url>
     <content><![CDATA[<p>Chemdraw默认的风格确实有点丑，不那么好看，所以总想探讨一下。如何才能画出和文献里的相像的分子式一直是我思考的问题，浏览文献可以发现，大家的画法各式各样，但整体美观。这篇博文的内容主要描述自己使用的一些参数设置，以得到还算看得过眼的化学分子式。</p>
@@ -332,6 +311,27 @@
         <tag>Chemdraw software</tag>
         <tag>Notes</tag>
         <tag>Draw</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>《收藏页》的位置更改说明</title>
+    <url>/posts/a783eba7/</url>
+    <content><![CDATA[<p>《<a href="https://mancekou.github.io/posts/6e97f420/#more">收藏页</a>》作为本人基于兴趣以及便利自己的目的进行的整理，但相信随着时间的流逝，也可能会有人喜欢上这个页面（自作多情的想法哈，哈哈哈哈），原先作为post方式显示在首页，就显的略微不合适和美观了。另一方面，随着其它博文的加入，这篇博文也会被排序到后方（博文基于时间排序，随着新博文的添加，旧的就会被挪到后面），不方便查找（现在去找NMR的氢谱和碳谱就有点不那么便利了，需要往后划一些才能看到），随产生更改该博文位置的想法。</p>
+<span id="more"></span>
+
+<h1 id="网络地址"><a href="#网络地址" class="headerlink" title="网络地址"></a>网络地址</h1><p>收藏页：<a href="https://mancekou.github.io/posts/6e97f420/#more">https://mancekou.github.io/posts/6e97f420/#more</a></p>
+<h1 id="更改说明"><a href="#更改说明" class="headerlink" title="更改说明"></a>更改说明</h1><p>原先的收藏页如下图所示，是显示在首页的顶部的，一方面我感觉内容有点空旷，不尽美观，二方面考虑到后期的博文需求，随将该篇博文的链接转移到侧边栏。</p>
+<p><img src="/posts/a783eba7/a783eba7-01.png" alt="a783eba7-01.png"></p>
+<p>相信有的朋友原先已经发现在侧边栏有一个叫<code>Bookmark</code>的链接，这个链接就是对应的《个人收藏页》这篇博文，今天特写这篇博文以作告知（不过做了名字的更改，由原先的<code>Bookmark</code>变更为<code>收藏页</code>）。</p>
+<h1 id="修改方法"><a href="#修改方法" class="headerlink" title="修改方法"></a>修改方法</h1><p>由于本博客是基于hexo的静态网页，对于重新写一个收藏页面，考虑到本人技术有限（俗称：太菜）。因此，使用了一个讨巧的方法，将该《个人收藏页》的发表时间进行了手动更改，将其挪到了最后（最后一篇博文）。现在如果还需要访问该页面的方法有两种，一个是点击如下图所示的首页链接<code>收藏页</code>，二是通过访问最后一篇博文（下拉的最底部，选择最后的页面）。</p>
+<p><img src="/posts/a783eba7/a783eba7-02.png" alt="a783eba7-02.png"></p>
+<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>《收藏页》作为一个我自己觉得用着还算方便的页面，希望阅读到的朋友也可以喜欢。这个收藏页本应该如一个导航页那般，但从新一个页面对于我来说还有点难度，并且现在被记录的内容还不算多，因此，就先将就用吧，等哪天这个页面变得不那么方便的时候，在考虑刚刚提到的写一个导航页。</p>
+]]></content>
+      <categories>
+        <category>Collection</category>
+      </categories>
+      <tags>
+        <tag>links</tag>
       </tags>
   </entry>
   <entry>
@@ -429,8 +429,8 @@
     <content><![CDATA[<p>为运行sobMECP程序写的使用教程。</p>
 <span id="more"></span>
 
-<h1 id="软件下载"><a href="#软件下载" class="headerlink" title="软件下载"></a>软件下载</h1><p>sobMECP程序从卢天老师官网下载<a href="http://sobereva.com/soft/sobMECP.zip">http://sobereva.com/soft/sobMECP.zip</a>。</p>
-<p>以下内容仅针对我遇见的问题进行描述，普适化教程见卢天老师博客写的使用教程<a href="http://sobereva.com/286">使用sobMECP程序结合Gaussian程序搜索极小能量交叉点</a>。</p>
+<h1 id="软件下载"><a href="#软件下载" class="headerlink" title="软件下载"></a>软件下载</h1><p>sobMECP程序从卢天老师官网下载，网址为：<a href="http://sobereva.com/soft/sobMECP.zip">http://sobereva.com/soft/sobMECP.zip</a>。</p>
+<p>以下内容仅针对我遇见的问题进行描述，普适化教程见卢天老师博客写的使用教程《<a href="http://sobereva.com/286">使用sobMECP程序结合Gaussian程序搜索极小能量交叉点</a>》。</p>
 <h1 id="前期准备"><a href="#前期准备" class="headerlink" title="前期准备"></a>前期准备</h1><p>程序运行需要的条件：Gaussian16，subMECP，gfortran。</p>
 <h2 id="Gaussian"><a href="#Gaussian" class="headerlink" title="Gaussian"></a>Gaussian</h2><p>Gaussian16服务器已经安装，通过<code>module load g16</code>加载即可。</p>
 <p>因为，服务器采用module系统管理软件，因此，不通过脚本提交任务将没有权限读写gaussian的缓存文件夹，故会出现报错，内容如下：</p>
@@ -647,6 +647,359 @@
         <tag>Notes</tag>
         <tag>Multiwfn</tag>
       </tags>
+  </entry>
+  <entry>
+    <title>依旧历，总结25</title>
+    <url>/posts/6e91b400/</url>
+    <content><![CDATA[<p>依照旧历，每年起始，都会总结上一年，想想一年干了什么事，没干什么事，以及又想干什么事。一般而言，总结应该是年前的事，不过今年年前从西北内陆来到了东南沿海补实验，显得忙了一些，随把总结的事宜拖拉到现在。</p>
+<span id="more"></span>
+
+<h1 id="起始"><a href="#起始" class="headerlink" title="起始"></a>起始</h1><p>记得在元旦前夕写完24年总结后，问了王岩要不要一起跨年，刚好大家都闲着，就这样约上了跨年活动。下午下班后，我便坐着地铁去和王岩碰面，先在他家吃了年夜饭，后又和他的朋友一起去了老街跨年。</p>
+<p>兰州每逢节日，总还是热闹的，可能是西北人都喜热闹，不喜冷清吧。还记得当年万达茂放墩子炮，吸引好多人去围观，当然我也是那波凑热闹的人，最后回学校的时候，连地铁站都挤不进去，还是和一起的朋友骑共享单车到老街，才坐上的地铁。</p>
+<p>就这样2025的开端这样开始了，在兰州。</p>
+<h1 id="学业"><a href="#学业" class="headerlink" title="学业"></a>学业</h1><p>25年起始，那会儿，还在进行文章的第一次返修，看到审稿意见的时候，只想说，“这审稿人真会挑我不会回答的问题”。虽然和审稿人来回拉扯了很久，总共进行了三次返修，好在正月十五的时候顺利接收了。</p>
+<p>过去的一年里，<br>学业上，有所进步，硕士阶段做的工作终于见刊，凭借前面的已经发表的工作，以及参与的系列工作，申请到博士国奖。</p>
+<p>但仍有拖拉之处，个人工作的推进仍然缓慢，需要更加努力。</p>
+<h1 id="生活"><a href="#生活" class="headerlink" title="生活"></a>生活</h1><p>25年，继续尝试走出学校，虽然有时候还是一个人，但也开始与父母、朋友们一起出发，去见不同的风景。</p>
+<p>暑假时，带父母去九寨沟旅游，和师姐徒步虎跳峡，去文昌看火箭发射。由于想看日出云海，去爬了临夏的莲花山。</p>
+<p>除了徒步和爬山外，依旧选择通过骑行放松自己，五一的时候，一个人骑行了兰州-马坡-榆中环线（100 km）。普通周末如果不犯懒的话，就会去一个人骑车爬兰山。</p>
+<h1 id="见面"><a href="#见面" class="headerlink" title="见面"></a>见面</h1><p>过去的一年里和一些朋友继续保持着联系，时不时也会小聚一下，也见到一些很久没见到朋友，以及认识了一些新的朋友。</p>
+<p>三月份，<br>在兰州见到了赶考回家的尹盼，请她吃了我认为好吃的混沌（我觉得叫抄手更合适）。</p>
+<p>五一假期，参加周师兄答谢宴，在秦安见到了毕业的周师兄和张师兄，以及中科院的韩师姐。</p>
+<p>暑假见到了冯师姐和朱，参加了王婷的婚礼，见到了朋友王文元，因为时间不合适，就没在武都见到小石，不过常保持着联系。</p>
+<p>国庆见到了本科同学沈耿亮，在饭桌上，大家依旧健聊。耿亮应该是我大学毕业后我见到的第一个大学同学（当然张耀除外，因为，他和我既是大学同学，也是研究生室友）。</p>
+<p>在慈溪做实验的这段时间，认识了师兄课题组的学生，大家都很好，得空时，会一起约饭、玩耍（当然也很感谢他们教我做实验）。</p>
+<h1 id="欢送"><a href="#欢送" class="headerlink" title="欢送"></a>欢送</h1><p>六月，欢送毕业生——发生在学校里的季节性活动。李师兄做出了自己的顶刊工作，去了宁大发展，崔师兄留在了兰州继续开展博士后工作，师妹们都回到了自己老家，寻找属于自己的那一份工作。</p>
+<p>在欢送活动上，课题的人都有参加。张师妹因为家里有事，没能参加（至于她自己的毕业照有没有拍上，我便不知道了，反正课题组的毕业照她没有参加）。</p>
+<p>#小结</p>
+<p>25年，我感觉是很快的一年，最开始从家里过完年，然后去到兰州上班，中间经历了暑假，然后又开始新的学期，现在已经是新的一年。</p>
+<p>这种感觉上的时间快，可能是因为焦虑变得更多了，大量的时间被低效的工作方式浪费，同时又在哪里通过额外的加班来弥补那一点心的不安。最后形成一种恶性循环，不停地加班，低效的工作，导致又加班。现在来看，有一个合适的规划，是一个很重要的事，既需要当天的待办事项，也需要未来一段时间的代办事项，同时，对完成事项，及时的进行归纳整理总结。</p>
+<p>回顾去年的几个目标</p>
+<ul>
+<li>和父母联系的次数多一些</li>
+<li>和朋友保持着联系</li>
+<li>工作上取得一些进展</li>
+<li>再次挑战自己，多出去转转</li>
+<li>大家都开心快乐</li>
+</ul>
+<p>现在来看，每个目标都有完成，和父母保持了比以前多联系，也主动的想起问问家里人近况，朋友继续保持着联系，工作进展有所推进，也出门转过。</p>
+<p>下一年里，希望毕业工作量能够完全推完，不要再在27年做实验了。就业工作也能推上日程。其它，还是如24年目标那样，继续保持着，常和父母、朋友联系，适当放松。</p>
+]]></content>
+      <categories>
+        <category>Summary</category>
+      </categories>
+      <tags>
+        <tag>Record</tag>
+        <tag>Amuse oneself</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>关于Hexo博客内容迁移的备忘录</title>
+    <url>/posts/e6b74078/</url>
+    <content><![CDATA[<p>最近我那台在2016年买的惠普笔记本电脑在各种科研任务的加持下，终于卡的让我不能忍受。奈何在我钱包的不支持下，选择了格式化电脑并重装系统的道路。其中就伴随这各种文件的备份，其中，我的博客本地内容迁移就成了一件头疼的事。以前，虽然也重装过这台电脑，也重新备份过该博客的本地内容，但并没有留下相关的方法笔记，网上资料确实不少，但有些确实写的繁琐，随写本内容，为给自己留一个操作流程的备忘录，当然也希望这部分内容可以帮助有遇到同样问题的人。</p>
+<span id="more"></span>
+<h1 id="原始数据的备份"><a href="#原始数据的备份" class="headerlink" title="原始数据的备份"></a>原始数据的备份</h1><p>网上有通过github直接clone仓库的方案，但对于个人仓库大概率是有目的的进行迁移，因此通常还会保留原始的本地文件夹及内容。</p>
+<p>所以，对于原始数据的备份，这边选择直接copy旧电脑的文件夹到新的U盘或者云上。为了提高传输效率建议压缩后进行传输。</p>
+<h1 id="原始数据的迁移"><a href="#原始数据的迁移" class="headerlink" title="原始数据的迁移"></a>原始数据的迁移</h1><p>将U盘或者云上的数据拷贝到新电脑的目标文件夹，为了安装不报错建议将node_modules文件夹删除。</p>
+<p><img src="/posts/e6b74078/e6b74078/e6b74078-01.png" alt="movefile"></p>
+<blockquote>
+<p>自己测试了一下，也可以不删除这个文件夹。</p>
+</blockquote>
+<h1 id="软件及环境的准备"><a href="#软件及环境的准备" class="headerlink" title="软件及环境的准备"></a>软件及环境的准备</h1><h2 id="git软件的准备"><a href="#git软件的准备" class="headerlink" title="git软件的准备"></a>git软件的准备</h2><p>软件的下载：<a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a></p>
+<p>建议下载最新版本，在安装的过程中，除安装位置视个人情况更改，其他默认即可。</p>
+<h2 id="Node软件的准备"><a href="#Node软件的准备" class="headerlink" title="Node软件的准备"></a>Node软件的准备</h2><p>软件的下载：<a href="https://nodejs.org/en/download/prebuilt-installer">https://nodejs.org/en/download/prebuilt-installer</a></p>
+<p>建议下载最新版本，在安装的过程中，除安装位置视个人情况更改，其他默认即可。（Node版本低可能会导致报错）</p>
+<h2 id="环境的准备"><a href="#环境的准备" class="headerlink" title="环境的准备"></a>环境的准备</h2><blockquote>
+<p>对于git，网上有教程说需要进行git的系统变量配置。一般来说，根据默认安装git已经被写入系统的环境变量中，因此这一步没太有必要，如果不放心，可以自行百度如何将git添加到系统变量的PATH中。</p>
+</blockquote>
+<h2 id="gitbash设置用户"><a href="#gitbash设置用户" class="headerlink" title="gitbash设置用户"></a>gitbash设置用户</h2><p>在备份了本地内容的目标文件夹中右击鼠标，可以见到<code>Open Git Bash here</code>的选项，选中并单击即可打开gitbash。</p>
+<p>先设置用户名：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git config --global user.name &quot;your name&quot;</span><br></pre></td></tr></table></figure>
+
+<p><code>your name</code>建议根据github仓库设置。</p>
+<p>再设置邮箱：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git config --global user.name &quot;your email&quot;</span><br></pre></td></tr></table></figure>
+
+<p><code>your email</code>建议根据github仓库设置。</p>
+<h2 id="SSH的配置"><a href="#SSH的配置" class="headerlink" title="SSH的配置"></a>SSH的配置</h2><p>使用<code>~/.ssh</code>或者<code>~/.ssh ls</code>查看电脑是否有.ssh文件夹。</p>
+<ul>
+<li>如果有的话，就会显示<code>bash: /c/Users/…/.ssh: Is a directory</code></li>
+<li>如果没有的话，便会显示<code>bash: /c/Users/…/.ssh: No such file or directory</code></li>
+</ul>
+<p>这里的Users为电脑的用户名。</p>
+<p>如果没有.ssh文件夹，在gitbash中输入<code>ssh-keygen -t rsa -C &quot;your email&quot;</code>。</p>
+<p>剩下的回车即可，直至结束。</p>
+<p>当看到如下内容后，说明设置成功。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Your identification has been saved in /c/Users/…/.ssh/id_rsa</span><br><span class="line">Your public key has been saved in /c/Users/…/.ssh/id_rsa.pub</span><br></pre></td></tr></table></figure>
+
+<p>同时他也会展示他的密钥内容。</p>
+<h2 id="将密钥添加到Github"><a href="#将密钥添加到Github" class="headerlink" title="将密钥添加到Github"></a>将密钥添加到Github</h2><p>打开github并登录到自己的页面，点击右上角自己的头像，进入Settings页面。</p>
+<p><img src="/posts/e6b74078/e6b74078/e6b74078-02.png" alt="setting"></p>
+<p>在settings中选择SSH and GPG keys，并点击New SSH key，进入如下页面。</p>
+<p><img src="/posts/e6b74078/e6b74078/e6b74078-03.png" alt="ssh"></p>
+<p>Title部分可以根据自己喜好输入内容，这边以为仓库名为例。</p>
+<p>Key部分可以在<code>C:\Users\…\.ssh</code>中的id_rsa.pub文件中获取，使用记事本打卡即可查看其中的内容，全部复制后，粘贴到此处的Key中。</p>
+<p>这两部分设置完后，点击Add SSH key，同时也会email中收到SSH key添加成功的邮件。</p>
+<p>在gitbash中输入<code>ssh -T git@github.com</code>，如果显示<code>Hi “your name”! You’ve successfully authenticated, but GitHub does not provide shell access.</code>，说明成功设置密钥，并建立连接。</p>
+<h2 id="hexo的准备"><a href="#hexo的准备" class="headerlink" title="hexo的准备"></a>hexo的准备</h2><p>输入<code>npm install hexo-cli -g</code>安装hexo。</p>
+<p>执行完上面的命令后，输入<code>npm install</code>安装依赖，执行完后，会产生一个node_modules的文件夹。</p>
+<blockquote>
+<p>如果在迁移的时候没有删除node_modules，就可以不用执行npm install安装依赖。</p>
+</blockquote>
+<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>通过上面的操作，这个时候就可以使用<code>hexo clean</code>、<code>hexo g</code>和<code>hexo d</code>等来测试是否迁移并配置成功。如果一切顺利，那就祝你 Have a good day 。</p>
+<p>资料参考：<br><a href="https://blog.csdn.net/qq_36667170/article/details/118163563">[1] 换电脑后怎么迁移hexo博客？</a><br><a href="https://blog.csdn.net/qq_36667170/article/details/79094257">[2] Git教程 SSH keys配置</a></p>
+]]></content>
+      <categories>
+        <category>Learning notes</category>
+      </categories>
+      <tags>
+        <tag>Notes</tag>
+        <tag>Hexo</tag>
+        <tag>Blogs</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>基于Gaussian理论计算的粗浅经验小结</title>
+    <url>/posts/2dd13f90/</url>
+    <content><![CDATA[<p>由于本科时，在任老师的指导下，了解并学习了关于理论计算在单分子配合物分子中的应用，因此小入了一点门。到了研究生阶段，也就想着尝试将理论计算结合到自己的工作中，我的研究课题是基于钌配合物的探针和光敏剂设计，因此主要做的工作是基于金属配合物发光的理论研究。但是，我们课题组有不少的同学的研究方向为基于过渡和稀土金属的分子笼或MOFs的催化性能研究和识别性能研究，有时也需要相应的理论计算支持。而关于这个方向的计算与我自己的研究方向是有所不同的，因此想着写一篇简单的博文，整理一些自己认为重要的点方便自己回顾，同时期望帮助组内的同学可以快速的上手操作并获取自己想要的数据。</p>
+<span id="more"></span>
+
+<h1 id="前期准备"><a href="#前期准备" class="headerlink" title="前期准备"></a>前期准备</h1><p>设备：服务器（不建议使用个人电脑进行提交任务）、个人电脑（用于前期的输入文件准备和数据可视化与处理）</p>
+<p>服务器系统：Linux系统（Windows的Gaussian的运行效率没有Linux的好）（听说的，具体那看到的忘了，反正建议使用Linux系统）</p>
+<p>个人电脑系统：什么系统都行（Windows、Mac或Linux），只要自己会用（反正我用的Windows）</p>
+<p>软件：Gaussian（用于执行计算任务，安装于服务器），GaussView（用于数据的可视化与处理，安装在于个人电脑），Multiwfn（用于数据的处理，安装于个人电脑和服务器都行，只要再相应的系统会用就行）</p>
+<p>个人技能：应该知道如果操作Linux系统（非桌面系统），以及如何建模、准备Gaussian输入文件和提交Gaussian任务（后面我还是会写一点的）</p>
+<h1 id="Linux系统的操作"><a href="#Linux系统的操作" class="headerlink" title="Linux系统的操作"></a>Linux系统的操作</h1><p>使用Linux应该了解的操作应该有如何进入文件夹、如何退出文件夹、如何显示当前文件夹的文件、如何copy文件、如何删除文件和如何删除文件夹等等，反正就是在Win系统中常见的操作应该学会如何使用<code>命令行</code>的方式进行操作。</p>
+<h2 id="文件夹操作"><a href="#文件夹操作" class="headerlink" title="文件夹操作"></a>文件夹操作</h2><p>为什么要进行文件的操作捏，因为在Linux系统中，进行相关的任务操作都是在当前的文件中进行，并不能在文件夹1中去操作文件夹2中的任务，为了操作文件夹2中的任务，需要通过文件夹的切换，到文件夹2中后才能进行任务操作。因此有必要了解下面写的一些简单的命令，当然Linux系统的命令是丰富的，如果需要完成一些下面没有提到的操作，可以直接在浏览器搜索<a href="https://cn.bing.com/search?pglt=171&q=Linux%E5%91%BD%E4%BB%A4%E5%A4%A7%E5%85%A8&cvid=1c4b1e04a6914bc8ab47cc0fee3704a2&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQABhAMgYIAhAAGEAyBggDEAAYQDIGCAQQABhAMgYIBRAAGEAyBggGEAAYQDIGCAcQABhAMgYICBAAGEDSAQc2MzNqMGoxqAIAsAIA&FORM=ANAB01&PC=EDGEDB">Linux命令大全</a>（应该会出现很多，捡一下觉得顺眼的学习一下就好了）。</p>
+<p><strong>创建文件夹</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">mkdir 文件夹</span><br></pre></td></tr></table></figure>
+
+<p>就像上面写的那样，很简单的。</p>
+<p><strong>进入文件夹</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">cd 文件夹</span><br></pre></td></tr></table></figure>
+
+<p>只需要<code>cd</code>文件夹就可以进入下一级文件夹。</p>
+<p><strong>返回上级文件夹</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">cd ../</span><br></pre></td></tr></table></figure>
+
+<p>在<code>cd</code>的时候使用两个点和一个反斜杠就可以返回到上一级文件夹。</p>
+<p>当然我们也是可以使用cd进入到多层文件夹里面，只需要如下操作就可以。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">cd 文件夹1/文件夹2</span><br></pre></td></tr></table></figure>
+
+<p>往上返回多层文件夹同理，操作如下。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">cd ../../</span><br></pre></td></tr></table></figure>
+
+<p><strong>删除文件夹</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">rm -rf 文件夹</span><br></pre></td></tr></table></figure>
+
+<p>加上<code>-rf</code>是因为有时候文件夹内可能还有文件（非空文件夹），直接使用<code>rm</code>系统是不让删除的，因此加上<code>-rf</code>可以解决这个问题。</p>
+<p>根据上面的操作，基本可以实现在服务器中的文件夹的操作。</p>
+<h2 id="文件的操作"><a href="#文件的操作" class="headerlink" title="文件的操作"></a>文件的操作</h2><p>由于本博文主要服务于理论计算，因此文件的操作主要针对文本文件。（一般在Linux系统中，文本文件使用Vim操作）</p>
+<p><strong>文件的新建</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">vi 文件名</span><br></pre></td></tr></table></figure>
+
+<p>文件名一定要带后缀！！！</p>
+<p>如txt文件的形式一定是“文件名.txt”，Gaussian的文件形式为“文件名.gjf”。</p>
+<p>使用上面的命令后，就可新建一下文本文件，并进入这个文本文件，这个时候文本文件处于阅览模式，如果想编辑这个文本文件，则需要再英文输入模式下敲击键盘的<code>i</code>，这个时候可以再最下端看到编辑模式为“inset”，这个时候就可以进行文本信息的编辑。当完成文本的编辑后，请敲击<code>ESC</code>退出编辑模式，再输入<code>:wq</code>，就是保存该文本并推出文本文件。</p>
+<p><strong>文件的复制</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">cp 文件名 目标文件夹</span><br></pre></td></tr></table></figure>
+
+<p>也很简单。</p>
+<p><strong>文件的删除</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">rm -f 文件名</span><br></pre></td></tr></table></figure>
+
+<p><code>-f</code>的加入是为了强制删除该文件。</p>
+<p>根据上面的操作，基本可以满足当前的工作需求。</p>
+<h1 id="Gaussian软件的操作"><a href="#Gaussian软件的操作" class="headerlink" title="Gaussian软件的操作"></a>Gaussian软件的操作</h1><p>Gaussian是提供量子化学计算的主要软件，本博客所涉及的所有量化计算都是使用该软件完成。因此，这部分主要讲的是Linux中Gaussian的操作，即任务的提交，查看和删除。</p>
+<h2 id="任务提交"><a href="#任务提交" class="headerlink" title="任务提交"></a>任务提交</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">g16 文件名.gjf 文件名.out</span><br></pre></td></tr></table></figure>
+
+<p><code>g16</code>是指使用的Gaussian软件版本为Gaussian16，如果服务器安装的为Gaussian09则这个地方需要该为<code>g09</code>。<code>文件名.gjf</code>为Gaussian的输入文件，<code>文件名.out</code>为Gaussian的输出文件。（对于输出文件，也可以将out后缀改为log后缀）</p>
+<p>如果想使当前任务为后台运行（后台运行的好处是可以不用停在软件执行页面，操作者可以进行别的操作，即使退出账号后也是可以继续执行后台任务的，如果是非后台运行任务，退出服务器时，任务也就一起停止了），只需要在其命令后面添加“&amp;”即可，操作如下。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">g16 文件名.gjf 文件名.out &amp;</span><br></pre></td></tr></table></figure>
+
+<p>如果服务器使用的为“Slurm”作业调度系统”进行任务的管理，则需要将上述任务提交命令填入相应的脚本文件中，通过提交脚本来实现脚本文件。</p>
+<h2 id="任务查看"><a href="#任务查看" class="headerlink" title="任务查看"></a>任务查看</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">top</span><br></pre></td></tr></table></figure>
+
+<p><code>top</code>命令经常用来监控Linux的系统状况，因此也可以用于监视提交的Gaussian任务，对于成功提交的任务都会产生一个对应的PID号，该PID号对应的USER就是提交任务的账号名称（可以用于核对该任务是否为自己提交的任务），同时对应COMMAND显示的就为Gaussian调用的任务程序（其实可以通过这个任务程序判断Gaussian进到到那个模块）。</p>
+<p>当然<code>ps</code>也是可以查看的任务的，但是提供的信息没有<code>top</code>提供的全，同时，在退出一次账号后，进入服务器后使用<code>ps</code>是不能查看到后台执行的任务的。</p>
+<p>如果服务器使用的为“Slurm 作业调度系统”进行任务的管理，只需要输入<code>squeue</code>即可查看，它会提供一个唯一的JOBID，同时提供USER（提交用户）和ST（任务状态）信息。</p>
+<h2 id="任务删除"><a href="#任务删除" class="headerlink" title="任务删除"></a>任务删除</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">kill PID</span><br></pre></td></tr></table></figure>
+
+<p>如果想停止正在执行的Gaussian任务，这时就可以使用<code>kill</code>来杀死这个任务，PID可以通过<code>top</code>来查询。</p>
+<p>如果服务器使用的为“Slurm 作业调度系统”进行任务的管理，则需要使用<code>scancel</code>命令，操作如下。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">scancel JOBID</span><br></pre></td></tr></table></figure>
+
+<p>JOBID可以使用上节提到的<code>squeue</code>来查询。</p>
+<h1 id="GaussView软件的操作"><a href="#GaussView软件的操作" class="headerlink" title="GaussView软件的操作"></a>GaussView软件的操作</h1><p>GaussView是一款由Gaussian公司出版的搭配Gaussian使用的可视化软件，使用该软件可以帮助软件使用者快速的建模并建立输入文件，同时可以用于Gaussian输出文件的分析。</p>
+<p>下面将简单的介绍软件的界面和操作，更详细的信息介绍可以查看<a href="https://gaussian.com/wp-content/uploads/dl/gv6.pdf">官方文档</a>，以及直接去Bilibili搜索<a href="https://search.bilibili.com/all?keyword=gaussview%E6%95%99%E7%A8%8B&from_source=webtop_search&spm_id_from=333.788&search_source=5">相关教程</a>，讲的都比此处详细和便于理解（我认为还是视频比较形象化）。</p>
+<p><strong>软件界面的介绍：</strong></p>
+<p><img src="/posts/2dd13f90/2dd13f90/2dd13f90-01.png" alt="2dd13f90-01"></p>
+<p>通过使用以上的功能选项，基本可以搭建出大部分的分子结构。</p>
+<h1 id="Gaussian输入文件的构建"><a href="#Gaussian输入文件的构建" class="headerlink" title="Gaussian输入文件的构建"></a>Gaussian输入文件的构建</h1><p>对于Gaussian的计算，Gaussian的输入文件是必不可少的，其主要的目的告诉软件执行什么样的操作。Gaussian输入文件一般通过两种方式构建，一是通过GaussView软件建模并设置相关的计算信息，二是通过编辑文本文件的方式编辑输入文件（只要有分子结构的原子坐标，这个方法是更方便的）。一般情况下，建议上面两种方法结合使用，通过GaussView进行分子结构的建模，再通过文本编辑输入自己想让Gaussian执行的任务命令。</p>
+<p>由于网上有大量类似的内容，此处就不再详细整理。</p>
+<p>此处<strong>推荐一篇博文供学习</strong>，来自Jiang Shen的<a href="https://blog.jiangshen.org/2021/gaussian-bi-ji/">Gaussian 笔记</a>。</p>
+<p>由于我的课题组主要做的分子结构都含有金属原子，因此在此整理一些含金属原子的体系应该如何编辑输入文件。</p>
+<p>以含钌原子的配合物为例</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">%chk=Rucomplex.chk                                          ## 申明生成chk文件</span><br><span class="line">%nprocshared=12                                             ## 申明使用核数资源</span><br><span class="line">%mem=40GB                                                   ## 申明使用内存资源</span><br><span class="line"># b3lyp genecp opt freq scrf                                ## 计算内容</span><br><span class="line">                                                            ## 空一行</span><br><span class="line">Title Card Required                                         ## 标题行</span><br><span class="line">                                                            ## 空一行</span><br><span class="line">2 1                                                         ## 分子的charge和spin</span><br><span class="line"> Ru                 5.65671800    0.05299300    0.00463200  ## 分子的直角坐标</span><br><span class="line"> N                  4.21742000   -1.24664000   -0.72805000</span><br><span class="line"> N                  3.92525200    0.96974700    0.68661000</span><br><span class="line">...</span><br><span class="line"> H                  7.23621076    4.25253532   -2.32036016</span><br><span class="line"> C                  8.02568500    3.61142200   -0.02489400</span><br><span class="line"> H                  8.15566354    4.37864296   -0.75931730</span><br><span class="line">                                                            ## 空一行</span><br><span class="line">C N H 0                                                     ## 申明非金属原子使用的基组</span><br><span class="line">6-31G(d)                                                    ## 上面申明原子使用的基组</span><br><span class="line">****                                                        ## 分隔符号</span><br><span class="line">Ru 0                                                        ## 申明金属原子使用的基组</span><br><span class="line">SDD                                                         ## Ru原子使用的膺势基组</span><br><span class="line">****                                                        ## 分隔符号</span><br><span class="line">                                                            ## 空一行</span><br><span class="line">Ru 0                                                        ## 固定操作，再申明一遍</span><br><span class="line">SDD                                                         ## 固定操作，再申明一遍</span><br><span class="line">                                                            ## 空一行</span><br><span class="line">                                                            ## 空一行，文件结尾必须空两行</span><br></pre></td></tr></table></figure>
+
+<p>注意点：</p>
+<ul>
+<li>关于泛函和基组的选择，如果自己也不知道对于自己的体系使用什么样的泛函和基组，最好的方法就是参考文献中类似体系使用的泛函和基组，照抄到自己的计算体系中。</li>
+<li>在计算内容中，由于计算体系含有金属原子，需要使用<code>genecp</code>关键词，申明该体系对金属原子使用膺势基组（Los Alamos赝势或称Lanl赝势、Stuttgart&#x2F;Dresden赝势或称SDD赝势、SBKJC赝势也称CEP赝势等等），同时对原子基组的定义由原先的计算内容行，变为在分子的直角坐标后。</li>
+<li>对于含金属原子的体系，一般在移除抗衡阴离子后，通常不是中性体系的，因此这个时候的电荷需要进行相应的计算，不能像中性分子体系那样使用0电荷一概而论，同时含有金属原子的体系，基态下的自旋多重度也不在一定为1，这个需要进行相应的计算来确认。</li>
+<li>关于原子坐标的获取，对于有晶体结构的体系，可以直接使用晶体结构作为计算的初始结构（这个结构是需要优化的），也可以使用建模软件进行搭建，例如GaussView。</li>
+<li>对于稀土元素，建议使用SDD基组中的大核膺势，一般对于过渡金属使用的SDD其实代表的是小核膺势。</li>
+</ul>
+<h1 id="常见任务的关键词"><a href="#常见任务的关键词" class="headerlink" title="常见任务的关键词"></a>常见任务的关键词</h1><p>这部分由于个人水平有限，只能粗浅的写写，期望起到抛砖引玉的效果。关于一些更具体的操作和技巧，建议参考Gaussian的官方文档或者Sob老师的相关博文。</p>
+<h2 id="结构优化"><a href="#结构优化" class="headerlink" title="结构优化"></a>结构优化</h2><p>对于所有的结构，都应该首先被优化，以获得一个最稳的结构点，这样才能保证后面的计算的有效性。</p>
+<p>一般计算需要使用的计算内容为：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) opt</span><br></pre></td></tr></table></figure>
+
+<p>上面的第一项为泛函（有的地方也称为方法），第二项为基组，第三项为结构优化的关键词。</p>
+<p>对于优化完的结构，如果想检验是否为能量最小值点，只需要基于原来结构优化后的结构再提交一个频率计算的任务，即可以通过计算结果判断。</p>
+<p>一般计算使用的计算内容为：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) freq</span><br></pre></td></tr></table></figure>
+
+<p>对于频率计算必须保持与结构优化的泛函和基组一致。</p>
+<p>当然，如果想同时提交上面两个任务也是可以的，操作如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) opt freq</span><br></pre></td></tr></table></figure>
+
+<h2 id="红外光谱"><a href="#红外光谱" class="headerlink" title="红外光谱"></a>红外光谱</h2><p>这里提到的红外光谱的计算其实和上面提到的频率计算是一样的，当优化完结构后，进行如下操作即可：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) freq</span><br></pre></td></tr></table></figure>
+
+<h2 id="紫外光谱"><a href="#紫外光谱" class="headerlink" title="紫外光谱"></a>紫外光谱</h2><p>进行紫外光谱的计算，其实是对分子激发态的计算，因此，原来的密度泛函理论（DFT）计算变为了含时密度泛函理论（TD-DFT）计算。</p>
+<p><img src="/posts/2dd13f90/2dd13f90/2dd13f90-02.jpg" alt="2dd13f90-02"></p>
+<p>如上图所示，基于S0态的最优结构，不断进行电子激发，使电子跃迁到更高的单重激发态，这也是紫外吸收计算的原理。</p>
+<p>这部分操作也非常简单，基于原来结构优化后的结构，提交一个紫外吸收计算的任务即可。</p>
+<p>一般计算内容为：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) td=(singlet, root=1, nstates=3)</span><br></pre></td></tr></table></figure>
+
+<p>td代表进行TD-DFT计算，其中singlet代表进行激发态为单重态的计算（常说的紫外吸收，其实就是单重态激发），root&#x3D;1代表感兴趣的态为S1，nstates&#x3D;3代表共计算能量最低的3个激发态的信息（如激发能、跃迁电&#x2F;磁偶极矩、振子强度、组态系数等）。其中，singlet为默认关键词（可以不写），root的默认值为1（如果想设置感兴趣的态为2，则需要写root&#x3D;2），nstates的默认值为3（一般建议设置值比研究的激发态多3个态比较合适）。</p>
+<h2 id="荧光光谱"><a href="#荧光光谱" class="headerlink" title="荧光光谱"></a>荧光光谱</h2><p>荧光光谱的计算其实也可以一种紫外吸收计算，只是这里计算使用的结构不在是S0的最优结构，而是S1的最优结构。</p>
+<p><img src="/posts/2dd13f90/2dd13f90/2dd13f90-03.jpg" alt="2dd13f90-03"></p>
+<p>如上图所示，荧光发射需要激发的电子经过一系列的内转换，最后到达S1态能量的最小值点（C点），再通过辐射过程的方式返回S0态（D点）。因此，再计算中有必要寻找S1态的最小值点，然后基于这个最小值点的结构进行td计算。</p>
+<p>首先需要获得S1的能量最小值点的结构，操作如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) td opt freq</span><br></pre></td></tr></table></figure>
+
+<p>S1态优化的初始结构为S0态优化的最终结构。</p>
+<p>在获得S1态的能量最小值结构后，基于上一步获得的S1态结构就可以进行激发态计算，操作如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) td</span><br></pre></td></tr></table></figure>
+
+<p>这个时候，计算产生的S1态对应的就是荧光发射的信息。</p>
+<p>上面列举的是一些常见的计算任务，对于一些其他的计算任务，在量子化学公社应该都能查到相应的结果，以后有空我也将会进一步进行补充。</p>
+<h1 id="书籍阅读建议"><a href="#书籍阅读建议" class="headerlink" title="书籍阅读建议"></a>书籍阅读建议</h1><ul>
+<li><p>Gaussian官方出版的《Exploring Chemistry with Electronic Structure Methods》第二版</p>
+</li>
+<li><p>Gaussian软件的用户手册</p>
+</li>
+<li><p>《关于入门高斯的一个小小指南 V1.6》by Paramecium86</p>
+</li>
+</ul>
+<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>写了这么多，确实也累了，也真的没想到，我尽然还能写出一篇这么长的博文，实属不易。（虽然，可能里面大多数为流水账，望见谅）</p>
+]]></content>
+      <categories>
+        <category>Learning notes</category>
+      </categories>
+      <tags>
+        <tag>Computational chemistry</tag>
+        <tag>Gaussian software</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>基于python的高斯坐标输出脚本</title>
+    <url>/posts/1961caba/</url>
+    <content><![CDATA[<style>
+    /* 限制代码块高度 */
+    figure.highlight {
+        max-height: 500px;
+        overflow: auto;
+        overscroll-behavior-y: contain;
+    }
+    /* 下载按钮居中 */
+    .download-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin: 20px 0;
+    }
+    /* 下载按钮 */
+    a.download-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 22px;
+        margin: 10px 0;
+        background-color: #f8f8f8;
+        color: #535353;
+        border: 1px solid #3a3a3a;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: bold;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.25s ease,
+                    color 0.25s ease,
+                    transform 0.25s ease,
+                    box-shadow 0.25s ease;
+    }
+
+    /* 鼠标悬浮效果 */
+    a.download-btn:hover {
+        background-color: #ffdaca;
+        color: #fc6423;
+        border-color: #fc6423;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(133, 133, 133, 0.25);
+    }
+
+    /* 鼠标点击效果 */
+    a.download-btn:active {
+        transform: scale(0.97);
+    }
+
+    /* 下载图标 */
+    .download-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+</style>
+
+<p>该脚本解决的问题是当得到优化后的输出文件（<code>.out</code>or<code>.log</code>）后，想要快速获取分子坐标，并整理到表格中。因此，通过和AI聊天，得到了这个脚本。</p>
+<span id="more"></span>
+
+<h1 id="实现功能"><a href="#实现功能" class="headerlink" title="实现功能"></a>实现功能</h1><p>将xyz坐标文件，转化为可以直接粘贴到word中的为excel文件。</p>
+<h1 id="准备条件"><a href="#准备条件" class="headerlink" title="准备条件"></a>准备条件</h1><p>需要电脑安装<code>python</code>，并安装库<code>pandas</code>。</p>
+<p>将输出的<code>out</code>文件，通过卢天的Multiwfn软件，生成对应的<code>xyz</code>文件。</p>
+<p><em>由于Gaussian产生的输出文件包含多个结构，其中，最后一个结构是有用的，所以直接用Multiwfn导出是一个便捷的方法。当然，对于直接从out文件中提取坐标肯定也是可行，只是需要多聊一点天。</em></p>
+<p>将<code>python</code>脚本和<code>xyz</code>文件放在同一个目录中，通过文本编辑器修改脚本中的文件名即可。</p>
+<p>修改位置如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">input_file = &#x27;sample.xyz&#x27;</span><br><span class="line">output_file = &#x27;sample.xlsx&#x27;</span><br></pre></td></tr></table></figure>
+
+<p>将sample改为自己的文件名，或者修改自己文件名为sample。</p>
+<h1 id="脚本下载"><a href="#脚本下载" class="headerlink" title="脚本下载"></a>脚本下载</h1><div class="download-container">
+    <a class="download-btn" href="/downloads/Gaussian_cartesian_coordinate_output.py" download="Gaussian_cartesian_coordinate_output.py">
+        <svg viewbox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12"/>
+            <path d="M6 9l6 6 6-6"/>
+            <path d="M4 16v4h16v-4"/>
+        </svg>
+        下载 Python 脚本（Gaussian_cartesian_coordinate_output.py）
+    </a>
+</div>
+
+<h1 id="Python-源代码"><a href="#Python-源代码" class="headerlink" title="Python 源代码"></a>Python 源代码</h1><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">import re</span><br><span class="line">import pandas as pd</span><br><span class="line">from pathlib import Path</span><br><span class="line"></span><br><span class="line">def parse_atomic_coordinates(file_path, decimal_places=6):</span><br><span class="line">    &quot;&quot;&quot;</span><br><span class="line">    解析原子坐标文本文件并返回格式化数据</span><br><span class="line">    </span><br><span class="line">    参数:</span><br><span class="line">        file_path: 输入文件路径</span><br><span class="line">        decimal_places: 坐标保留的小数位数（默认6位）</span><br><span class="line">        </span><br><span class="line">    返回:</span><br><span class="line">        pandas.DataFrame: 包含原子坐标数据的DataFrame</span><br><span class="line">    &quot;&quot;&quot;</span><br><span class="line">    try:</span><br><span class="line">        with open(file_path, &#x27;r&#x27;) as file:</span><br><span class="line">            lines = file.readlines()</span><br><span class="line">            </span><br><span class="line">        # 验证文件格式</span><br><span class="line">        if not lines[0].strip().isdigit():</span><br><span class="line">            raise ValueError(&quot;文件首行应为原子数量&quot;)</span><br><span class="line">            </span><br><span class="line">        # 提取原子数据</span><br><span class="line">        atom_data = []</span><br><span class="line">        for line in lines[2:]:  # 跳过前两行</span><br><span class="line">            parts = re.split(r&#x27;\s+&#x27;, line.strip())</span><br><span class="line">            if len(parts) &gt;= 4:</span><br><span class="line">                atom = parts[0]</span><br><span class="line">                try:</span><br><span class="line">                    x = &quot;&#123;0:.&#123;1&#125;f&#125;&quot;.format(float(parts[1]), decimal_places)</span><br><span class="line">                    y = &quot;&#123;0:.&#123;1&#125;f&#125;&quot;.format(float(parts[2]), decimal_places)</span><br><span class="line">                    z = &quot;&#123;0:.&#123;1&#125;f&#125;&quot;.format(float(parts[3]), decimal_places)</span><br><span class="line">                    atom_data.append([atom, x, y, z])</span><br><span class="line">                except (ValueError, IndexError):</span><br><span class="line">                    continue</span><br><span class="line">                    </span><br><span class="line">        if not atom_data:</span><br><span class="line">            raise ValueError(&quot;未找到有效的原子坐标数据&quot;)</span><br><span class="line">            </span><br><span class="line">        return atom_data</span><br><span class="line">        </span><br><span class="line">    except Exception as e:</span><br><span class="line">        raise RuntimeError(f&quot;解析文件时出错: &#123;str(e)&#125;&quot;)</span><br><span class="line"></span><br><span class="line">def create_dataframe(atom_data):</span><br><span class="line">    &quot;&quot;&quot;创建标准格式的DataFrame&quot;&quot;&quot;</span><br><span class="line">    df = pd.DataFrame(atom_data, columns=[&#x27;Atom&#x27;, &#x27;X&#x27;, &#x27;Y&#x27;, &#x27;Z&#x27;])</span><br><span class="line">    df.insert(0, &#x27;Number&#x27;, range(1, len(df) + 1))</span><br><span class="line">    return df[[&#x27;Number&#x27;, &#x27;Atom&#x27;, &#x27;X&#x27;, &#x27;Y&#x27;, &#x27;Z&#x27;]]</span><br><span class="line"></span><br><span class="line">def save_to_excel(df, output_file):</span><br><span class="line">    &quot;&quot;&quot;</span><br><span class="line">    将DataFrame保存为Excel文件</span><br><span class="line">    </span><br><span class="line">    参数:</span><br><span class="line">        df: 要保存的DataFrame</span><br><span class="line">        output_file: 输出文件路径</span><br><span class="line">    &quot;&quot;&quot;</span><br><span class="line">    try:</span><br><span class="line">        output_path = Path(output_file)</span><br><span class="line">        output_path.parent.mkdir(parents=True, exist_ok=True)</span><br><span class="line">        </span><br><span class="line">        with pd.ExcelWriter(output_file) as writer:</span><br><span class="line">            df.to_excel(writer, sheet_name=&#x27;Sheet1&#x27;, index=False)</span><br><span class="line">            </span><br><span class="line">        print(f&quot;文件已成功保存到 &#123;output_path.resolve()&#125;&quot;)</span><br><span class="line">        </span><br><span class="line">    except PermissionError as e:</span><br><span class="line">        print(f&quot;权限错误：&#123;e&#125;&quot;)</span><br><span class="line">        print(&quot;建议操作：&quot;)</span><br><span class="line">        print(&quot;1. 关闭Excel或其他正在使用该文件的程序&quot;)</span><br><span class="line">        print(f&quot;2. 检查是否有权写入目录：&#123;output_path.parent&#125;&quot;)</span><br><span class="line">        print(&quot;3. 尝试使用其他路径&quot;)</span><br><span class="line">    except Exception as e:</span><br><span class="line">        print(f&quot;保存失败：&#123;str(e)&#125;&quot;)</span><br><span class="line"></span><br><span class="line">def get_user_input(prompt, default_value, value_type=float):</span><br><span class="line">    &quot;&quot;&quot;</span><br><span class="line">    获取用户输入，未输入时返回默认值</span><br><span class="line">    </span><br><span class="line">    参数:</span><br><span class="line">        prompt: 提示信息</span><br><span class="line">        default_value: 默认值</span><br><span class="line">        value_type: 值类型（默认为float）</span><br><span class="line">    &quot;&quot;&quot;</span><br><span class="line">    while True:</span><br><span class="line">        user_input = input(f&quot;&#123;prompt&#125;（默认=&#123;default_value&#125;，直接回车使用默认值）: &quot;).strip()</span><br><span class="line">        if not user_input:</span><br><span class="line">            return default_value</span><br><span class="line">        try:</span><br><span class="line">            return value_type(user_input)</span><br><span class="line">        except ValueError:</span><br><span class="line">            print(f&quot;请输入有效的&#123;value_type.__name__&#125;值&quot;)</span><br><span class="line"></span><br><span class="line">if __name__ == &quot;__main__&quot;:</span><br><span class="line">    # 默认参数</span><br><span class="line">    input_file = &#x27;sample.xyz&#x27;</span><br><span class="line">    output_file = &#x27;sample.xlsx&#x27;</span><br><span class="line">    default_decimal = 6</span><br><span class="line">    </span><br><span class="line">    try:</span><br><span class="line">        print(&quot;原子坐标转换工具&quot;)</span><br><span class="line">        print(&quot;=&quot;*40)</span><br><span class="line">        </span><br><span class="line">        # 获取用户输入</span><br><span class="line">        decimal_places = get_user_input(&quot;请输入坐标小数位数&quot;, default_decimal, int)</span><br><span class="line">        </span><br><span class="line">        # 处理数据</span><br><span class="line">        atom_data = parse_atomic_coordinates(input_file, decimal_places)</span><br><span class="line">        df = create_dataframe(atom_data)</span><br><span class="line">        </span><br><span class="line">        # 保存结果</span><br><span class="line">        save_to_excel(df, output_file)</span><br><span class="line">        </span><br><span class="line">    except Exception as e:</span><br><span class="line">        print(f&quot;程序运行出错: &#123;str(e)&#125;&quot;)</span><br><span class="line">        print(&quot;请检查输入文件格式是否正确&quot;)</span><br></pre></td></tr></table></figure>
+
+
+]]></content>
   </entry>
   <entry>
     <title>常见NMR氢谱溶剂峰</title>
@@ -1322,696 +1675,6 @@
       </tags>
   </entry>
   <entry>
-    <title>依旧历，总结25</title>
-    <url>/posts/6e91b400/</url>
-    <content><![CDATA[<p>依照旧历，每年起始，都会总结上一年，想想一年干了什么事，没干什么事，以及又想干什么事。一般而言，总结应该是年前的事，不过今年年前从西北内陆来到了东南沿海补实验，显得忙了一些，随把总结的事宜拖拉到现在。</p>
-<span id="more"></span>
-
-<h1 id="起始"><a href="#起始" class="headerlink" title="起始"></a>起始</h1><p>记得在元旦前夕写完24年总结后，问了王岩要不要一起跨年，刚好大家都闲着，就这样约上了跨年活动。下午下班后，我便坐着地铁去和王岩碰面，先在他家吃了年夜饭，后又和他的朋友一起去了老街跨年。</p>
-<p>兰州每逢节日，总还是热闹的，可能是西北人都喜热闹，不喜冷清吧。还记得当年万达茂放墩子炮，吸引好多人去围观，当然我也是那波凑热闹的人，最后回学校的时候，连地铁站都挤不进去，还是和一起的朋友骑共享单车到老街，才坐上的地铁。</p>
-<p>就这样2025的开端这样开始了，在兰州。</p>
-<h1 id="学业"><a href="#学业" class="headerlink" title="学业"></a>学业</h1><p>25年起始，那会儿，还在进行文章的第一次返修，看到审稿意见的时候，只想说，“这审稿人真会挑我不会回答的问题”。虽然和审稿人来回拉扯了很久，总共进行了三次返修，好在正月十五的时候顺利接收了。</p>
-<p>过去的一年里，<br>学业上，有所进步，硕士阶段做的工作终于见刊，凭借前面的已经发表的工作，以及参与的系列工作，申请到博士国奖。</p>
-<p>但仍有拖拉之处，个人工作的推进仍然缓慢，需要更加努力。</p>
-<h1 id="生活"><a href="#生活" class="headerlink" title="生活"></a>生活</h1><p>25年，继续尝试走出学校，虽然有时候还是一个人，但也开始与父母、朋友们一起出发，去见不同的风景。</p>
-<p>暑假时，带父母去九寨沟旅游，和师姐徒步虎跳峡，去文昌看火箭发射。由于想看日出云海，去爬了临夏的莲花山。</p>
-<p>除了徒步和爬山外，依旧选择通过骑行放松自己，五一的时候，一个人骑行了兰州-马坡-榆中环线（100 km）。普通周末如果不犯懒的话，就会去一个人骑车爬兰山。</p>
-<h1 id="见面"><a href="#见面" class="headerlink" title="见面"></a>见面</h1><p>过去的一年里和一些朋友继续保持着联系，时不时也会小聚一下，也见到一些很久没见到朋友，以及认识了一些新的朋友。</p>
-<p>三月份，<br>在兰州见到了赶考回家的尹盼，请她吃了我认为好吃的混沌（我觉得叫抄手更合适）。</p>
-<p>五一假期，参加周师兄答谢宴，在秦安见到了毕业的周师兄和张师兄，以及中科院的韩师姐。</p>
-<p>暑假见到了冯师姐和朱，参加了王婷的婚礼，见到了朋友王文元，因为时间不合适，就没在武都见到小石，不过常保持着联系。</p>
-<p>国庆见到了本科同学沈耿亮，在饭桌上，大家依旧健聊。耿亮应该是我大学毕业后我见到的第一个大学同学（当然张耀除外，因为，他和我既是大学同学，也是研究生室友）。</p>
-<p>在慈溪做实验的这段时间，认识了师兄课题组的学生，大家都很好，得空时，会一起约饭、玩耍（当然也很感谢他们教我做实验）。</p>
-<h1 id="欢送"><a href="#欢送" class="headerlink" title="欢送"></a>欢送</h1><p>六月，欢送毕业生——发生在学校里的季节性活动。李师兄做出了自己的顶刊工作，去了宁大发展，崔师兄留在了兰州继续开展博士后工作，师妹们都回到了自己老家，寻找属于自己的那一份工作。</p>
-<p>在欢送活动上，课题的人都有参加。张师妹因为家里有事，没能参加（至于她自己的毕业照有没有拍上，我便不知道了，反正课题组的毕业照她没有参加）。</p>
-<p>#小结</p>
-<p>25年，我感觉是很快的一年，最开始从家里过完年，然后去到兰州上班，中间经历了暑假，然后又开始新的学期，现在已经是新的一年。</p>
-<p>这种感觉上的时间快，可能是因为焦虑变得更多了，大量的时间被低效的工作方式浪费，同时又在哪里通过额外的加班来弥补那一点心的不安。最后形成一种恶性循环，不停地加班，低效的工作，导致又加班。现在来看，有一个合适的规划，是一个很重要的事，既需要当天的待办事项，也需要未来一段时间的代办事项，同时，对完成事项，及时的进行归纳整理总结。</p>
-<p>回顾去年的几个目标</p>
-<ul>
-<li>和父母联系的次数多一些</li>
-<li>和朋友保持着联系</li>
-<li>工作上取得一些进展</li>
-<li>再次挑战自己，多出去转转</li>
-<li>大家都开心快乐</li>
-</ul>
-<p>现在来看，每个目标都有完成，和父母保持了比以前多联系，也主动的想起问问家里人近况，朋友继续保持着联系，工作进展有所推进，也出门转过。</p>
-<p>下一年里，希望毕业工作量能够完全推完，不要再在27年做实验了。就业工作也能推上日程。其它，还是如24年目标那样，继续保持着，常和父母、朋友联系，适当放松。</p>
-]]></content>
-      <categories>
-        <category>Summary</category>
-      </categories>
-      <tags>
-        <tag>Record</tag>
-        <tag>Amuse oneself</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>收藏页（持续更新）</title>
-    <url>/posts/6e97f420/</url>
-    <content><![CDATA[<p>该部分内容为一些网页收藏，主要包括常用网址、网站类小工具、期刊网址。</p>
-<span id="more"></span>
-
-<style>
-    h1 {
-        text-align: center;
-    }
-    .links-content{
-        margin-top:1rem;
-    }
-    .link-navigation {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-    }
-    .card {
-            flex: 1 1 max(280px, calc(25% - 0.75rem));
-        	min-width: 0;
-            box-sizing: border-box;
-            font-size: 1rem;
-            padding: 10px 16px;
-            border-radius: 4px;
-            transition: transform 0.25s ease,
-                    background-color 0.25s ease,
-                    border-color 0.25s ease,
-                    box-shadow 0.25s ease;
-            display: flex;
-            border: 1px solid #ccc;
-        background-color:  #FAFAFA;
-    }
-    .card-header {
-        width: 45%;
-        text-align: center;
-    }
-    .card:hover {
-        transform: scale(1.03);
-        background-color: #f0faf5;
-                border-color: #2d8a62;
-        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.12),
-                    0 0 6px 0 rgba(0, 0, 0, 0.04);
-    }
-    .card a {
-        border:none;
-    }
-    .card .ava {
-        width: 3rem!important;
-        height: 3rem!important;
-        margin:0!important;
-        margin-right: 1em!important;
-        border-radius:4px;
-    }
-    .card .card-header {
-        font-style: italic;
-        overflow: hidden;
-        width: 100%;
-    }
-    .card .card-header a {
-        font-style: normal;
-        color: #555;
-        font-weight: bold;
-        text-decoration: none;
-    }
-    /* 鼠标悬浮卡片时，标题变色 */
-    .card:hover .card-header a {
-        color: #344e41;
-        text-decoration: none;
-    }
-    .card .card-header .info {
-        font-style:normal;
-        color:#a3a3a3;
-        font-size:14px;
-        min-width: 0;
-        overflow: hidden;
-        white-space: nowrap;
-    }
-    /* 鼠标悬浮卡片时，描述文字变色 */
-        .card:hover .card-header .info {
-        color: #687d72;
-        text-decoration: none;
-    }
-    /* 文字过渡动画 */
-    .card .card-header a,
-    .card .card-header .info {
-            transition: color 0.25s ease;
-    }
-</style>
-
-<p><strong>免责声明</strong>：本网页由博主<a href="https://mancekou.github.io/">满东</a>制作，展示的所有网站均为个人兴趣收集，不含任何商业推广成分，仅供交流学习。如有网站违反国家政策法规或链接已失效请联系博主（首页有E-mail或者在留言板留言），我将尽快修改。所有网站使用前请仔细查阅授权许可，部分网站的产出不可用于商业用途，如错误使用产生的相关后果均与本站无关。</p>
-<h1 id="学校相关"><a href="#学校相关" class="headerlink" title="学校相关"></a>学校相关</h1><body>
-    <div class="links-content">
-        <div class="link-navigation">
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.lzu.edu.cn/">兰州大学</a>
-               </div>
-               <div class="info">硕博学校</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://chem.lzu.edu.cn/">兰州大学化学化工学院</a>
-               </div>
-               <div class="info">硕博学院</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://sso.lzu.edu.cn/">个人工作平台</a>
-               </div>
-               <div class="info">可以跳转学校的各个网站</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://yqgx.lzu.edu.cn/lims/">大型仪器共享平台</a>
-               </div>
-               <div class="info">送样的地方</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://hpc.lzu.edu.cn/">高性能计算服务平台</a>
-               </div>
-               <div class="info">超算平台</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://wisdom.chaoxing.com/newwisdom/doordatabase/database.html?pageId=51729&wfwfid=145952&websiteId=41192&choren=1&scope=1">外文数据库</a>
-               </div>
-               <div class="info">文献查阅</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.cumt.edu.cn/">中国矿业大学</a>
-               </div>
-               <div class="info">本科学校</div>
-            </div>
-         </div>
-          <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://scet.cumt.edu.cn/">中国矿业大学化工学院</a>
-               </div>
-               <div class="info">本科学院</div>
-            </div>
-         </div>
-      </div>
-  </div>
-</body>
-
-<h1 id="工具网址"><a href="#工具网址" class="headerlink" title="工具网址"></a>工具网址</h1><body>
-    <div class="links-content">
-        <div class="link-navigation">
-            <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://mancekou.github.io/posts/55e617e7/#more">常见NMR氢谱溶剂峰</a>
-            </div>
-            <div class="info">查阅氢谱溶剂峰</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://mancekou.github.io/posts/2504b91/#more">常见NMR碳谱溶剂峰</a>
-            </div>
-            <div class="info">查阅碳谱溶剂峰</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="http://checkcif.iucr.org/">Checkcif</a>
-            </div>
-            <div class="info">获取CIF检验报告的网站</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://cassi.cas.org/search.jsp">CAS Source Index Search Tool</a>
-            </div>
-            <div class="info">获取期刊简写的网站</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://zh.webqc.org/">Web Quintessential Chemistry</a>
-            </div>
-            <div class="info">在线化学工具（常用里面的单位换算）</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://ptable.com/?lang=zh-hans#">元素周期表</a>
-            </div>
-            <div class="info">更美观的化学周期表</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://cdkm.com/">CDKM</a>
-            </div>
-            <div class="info">各种文件的格式转换</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://mycolor.space/">ColorSpave</a>
-            </div>
-            <div class="info">配色网站</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://emojipedia.org/">Emojipedia</a>
-            </div>
-            <div class="info">Emoji图标</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://fa5.dashgame.com/#/">Font Awesome</a>
-            </div>
-            <div class="info">矢量图标和社交标志</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://simpletex.cn/">Simpletex</a>
-            </div>
-            <div class="info">LaTeX的网页版公式编辑器</div>
-         </div>
-      </div>   
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://markdown.com.cn/">Markdown</a>
-            </div>
-            <div class="info">Markdown语法手册</div>
-         </div>
-      </div>    
-    </div>
-  </div>
-</body>
-
-<h1 id="学习网址"><a href="#学习网址" class="headerlink" title="学习网址"></a>学习网址</h1><body>
-    <div class="links-content">
-        <div class="link-navigation">
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://www.x-mol.com/">X-MOL学术平台</a>
-            </div>
-            <div class="info">文献检索和追踪平网站</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://www.researchgate.net/">ResearchGate</a>
-            </div>
-            <div class="info">科学文献追踪平台</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://www.google.com.hk/">Google</a>
-            </div>
-            <div class="info">Google搜索</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://scholar.dosf.top/">谷歌学术</a>
-            </div>
-            <div class="info">该链接为镜像网址</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://gfsoso.99lb.net/">谷粉学术</a>
-            </div>
-            <div class="info">谷歌学术的平替</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://sci-hub.ren/">SCI-HUB</a>
-            </div>
-            <div class="info">免费提供学术文献的网站</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://www.ablesci.com/">科研通</a>
-            </div>
-            <div class="info">学术贫民的文献求助平台</div>
-         </div>
-      </div>
-      <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="http://bbs.keinsci.com/forum.php">计算化学公社</a>
-               </div>
-               <div class="info">国内最大的计算化学论坛</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="http://sobereva.com/">思想家公社</a>
-               </div>
-               <div class="info">卢天的博客平台</div>
-            </div>
-         </div>
-    </div>
-  </div>
-</body>
-
-<h1 id="试剂药品"><a href="#试剂药品" class="headerlink" title="试剂药品"></a>试剂药品</h1><body>
-    <div class="links-content">
-        <div class="link-navigation">
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.chemicalbook.com/ProductIndex.aspx">Chemiacl Book</a>
-               </div>
-               <div class="info">化学产品搜索工具</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.energy-chemical.com/">安耐吉</a>
-               </div>
-               <div class="info">最近很坑，需要满169元包邮</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.heowns.com/">希恩思</a>
-               </div>
-               <div class="info">有的人的说纯度不高，但还算划算</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.macklin.cn/">麦克林</a>
-               </div>
-               <div class="info">如果打折优惠不大，那就太贵了</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.aladdin-e.com/">阿拉丁</a>
-               </div>
-               <div class="info">不常买这个品牌</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.beyotime.com/">碧云天</a>
-               </div>
-               <div class="info">生物相关的试剂平台</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.solarbio.com/">索莱宝</a>
-               </div>
-               <div class="info">生物相关的试剂平台</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.yeasen.com/">翌圣</a>
-               </div>
-               <div class="info">生物相关的试剂平台</div>
-            </div>
-         </div>
-    </div>
-  </div>
-</body>
-
-<h1 id="聊天平台"><a href="#聊天平台" class="headerlink" title="聊天平台"></a>聊天平台</h1><body>
-    <div class="links-content">
-        <div class="link-navigation">
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://chat.deepseek.com/">Deepseek</a>
-            </div>
-            <div class="info">DeepSeek-探索未至之境</div>
-         </div>
-      </div>
-     <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://platform.deepseek.com/">Deepseek开发平台</a>
-            </div>
-            <div class="info">DS的API调用平台</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://chatgpt.com/">ChatGPT</a>
-            </div>
-            <div class="info">Chat, Work, Create & Code with AI</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://gemini.google.com/">Gemini</a>
-            </div>
-            <div class="info">Google开发的AI</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://www.doubao.com/chat/">豆包</a>
-            </div>
-            <div class="info">AI聊天智能对话问答助手</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://consensus.app/">Consensus</a>
-            </div>
-            <div class="info">和波尔类似的平台</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://www.helpaio.com/">Help AIO</a>
-            </div>
-            <div class="info">AI中转站</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://4router.net/">4Router</a>
-            </div>
-            <div class="info">大模型聚合平台</div>
-         </div>
-      </div>
-      <div class="card">
-         <div class="card-header">
-            <div>
-               <a href="https://guatizi.com/">挂梯子</a>
-            </div>
-            <div class="info">飞机场</div>
-         </div>
-      </div>
-    </div>
-  </div>
-</body>
-
-<h1 id="快乐生活"><a href="#快乐生活" class="headerlink" title="快乐生活"></a>快乐生活</h1><body>
-    <div class="links-content">
-        <div class="link-navigation">
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://ddys.ai/">低端影视</a>
-               </div>
-               <div class="info">便捷及超清画质的在线影视剧平台</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.bilibili.com/">BiliBili</a>
-               </div>
-               <div class="info">内容创作与分享的视频网站</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.douyin.com/">抖音</a>
-               </div>
-               <div class="info">短视频平台</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.xiaohongshu.com/">小红书</a>
-               </div>
-               <div class="info">看看乐子得了</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.gequbao.com/">歌曲宝</a>
-               </div>
-               <div class="info">音乐下载平台</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://music.apple.com/">Apple Music</a>
-               </div>
-               <div class="info">Apple官方音乐平台</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://tingfm.net/">听FM</a>
-               </div>
-               <div class="info">无登录听广播</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://www.nexusmods.com/games/stardewvalley">星露谷物语MOD</a>
-               </div>
-               <div class="info">MOD平台</div>
-            </div>
-         </div>
-         <div class="card">
-            <div class="card-header">
-               <div>
-                  <a href="https://dspbp.com/">戴森球计划工具箱</a>
-               </div>
-               <div class="info">量化、蓝图、种子</div>
-            </div>
-         </div>
-      </div>
-  </div>
-</body>
-]]></content>
-      <categories>
-        <category>Collection</category>
-      </categories>
-      <tags>
-        <tag>links</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>关于Hexo博客内容迁移的备忘录</title>
-    <url>/posts/e6b74078/</url>
-    <content><![CDATA[<p>最近我那台在2016年买的惠普笔记本电脑在各种科研任务的加持下，终于卡的让我不能忍受。奈何在我钱包的不支持下，选择了格式化电脑并重装系统的道路。其中就伴随这各种文件的备份，其中，我的博客本地内容迁移就成了一件头疼的事。以前，虽然也重装过这台电脑，也重新备份过该博客的本地内容，但并没有留下相关的方法笔记，网上资料确实不少，但有些确实写的繁琐，随写本内容，为给自己留一个操作流程的备忘录，当然也希望这部分内容可以帮助有遇到同样问题的人。</p>
-<span id="more"></span>
-<h1 id="原始数据的备份"><a href="#原始数据的备份" class="headerlink" title="原始数据的备份"></a>原始数据的备份</h1><p>网上有通过github直接clone仓库的方案，但对于个人仓库大概率是有目的的进行迁移，因此通常还会保留原始的本地文件夹及内容。</p>
-<p>所以，对于原始数据的备份，这边选择直接copy旧电脑的文件夹到新的U盘或者云上。为了提高传输效率建议压缩后进行传输。</p>
-<h1 id="原始数据的迁移"><a href="#原始数据的迁移" class="headerlink" title="原始数据的迁移"></a>原始数据的迁移</h1><p>将U盘或者云上的数据拷贝到新电脑的目标文件夹，为了安装不报错建议将node_modules文件夹删除。</p>
-<p><img src="/posts/e6b74078/e6b74078/e6b74078-01.png" alt="movefile"></p>
-<blockquote>
-<p>自己测试了一下，也可以不删除这个文件夹。</p>
-</blockquote>
-<h1 id="软件及环境的准备"><a href="#软件及环境的准备" class="headerlink" title="软件及环境的准备"></a>软件及环境的准备</h1><h2 id="git软件的准备"><a href="#git软件的准备" class="headerlink" title="git软件的准备"></a>git软件的准备</h2><p>软件的下载：<a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a></p>
-<p>建议下载最新版本，在安装的过程中，除安装位置视个人情况更改，其他默认即可。</p>
-<h2 id="Node软件的准备"><a href="#Node软件的准备" class="headerlink" title="Node软件的准备"></a>Node软件的准备</h2><p>软件的下载：<a href="https://nodejs.org/en/download/prebuilt-installer">https://nodejs.org/en/download/prebuilt-installer</a></p>
-<p>建议下载最新版本，在安装的过程中，除安装位置视个人情况更改，其他默认即可。（Node版本低可能会导致报错）</p>
-<h2 id="环境的准备"><a href="#环境的准备" class="headerlink" title="环境的准备"></a>环境的准备</h2><blockquote>
-<p>对于git，网上有教程说需要进行git的系统变量配置。一般来说，根据默认安装git已经被写入系统的环境变量中，因此这一步没太有必要，如果不放心，可以自行百度如何将git添加到系统变量的PATH中。</p>
-</blockquote>
-<h2 id="gitbash设置用户"><a href="#gitbash设置用户" class="headerlink" title="gitbash设置用户"></a>gitbash设置用户</h2><p>在备份了本地内容的目标文件夹中右击鼠标，可以见到<code>Open Git Bash here</code>的选项，选中并单击即可打开gitbash。</p>
-<p>先设置用户名：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git config --global user.name &quot;your name&quot;</span><br></pre></td></tr></table></figure>
-
-<p><code>your name</code>建议根据github仓库设置。</p>
-<p>再设置邮箱：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git config --global user.name &quot;your email&quot;</span><br></pre></td></tr></table></figure>
-
-<p><code>your email</code>建议根据github仓库设置。</p>
-<h2 id="SSH的配置"><a href="#SSH的配置" class="headerlink" title="SSH的配置"></a>SSH的配置</h2><p>使用<code>~/.ssh</code>或者<code>~/.ssh ls</code>查看电脑是否有.ssh文件夹。</p>
-<ul>
-<li>如果有的话，就会显示<code>bash: /c/Users/…/.ssh: Is a directory</code></li>
-<li>如果没有的话，便会显示<code>bash: /c/Users/…/.ssh: No such file or directory</code></li>
-</ul>
-<p>这里的Users为电脑的用户名。</p>
-<p>如果没有.ssh文件夹，在gitbash中输入<code>ssh-keygen -t rsa -C &quot;your email&quot;</code>。</p>
-<p>剩下的回车即可，直至结束。</p>
-<p>当看到如下内容后，说明设置成功。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Your identification has been saved in /c/Users/…/.ssh/id_rsa</span><br><span class="line">Your public key has been saved in /c/Users/…/.ssh/id_rsa.pub</span><br></pre></td></tr></table></figure>
-
-<p>同时他也会展示他的密钥内容。</p>
-<h2 id="将密钥添加到Github"><a href="#将密钥添加到Github" class="headerlink" title="将密钥添加到Github"></a>将密钥添加到Github</h2><p>打开github并登录到自己的页面，点击右上角自己的头像，进入Settings页面。</p>
-<p><img src="/posts/e6b74078/e6b74078/e6b74078-02.png" alt="setting"></p>
-<p>在settings中选择SSH and GPG keys，并点击New SSH key，进入如下页面。</p>
-<p><img src="/posts/e6b74078/e6b74078/e6b74078-03.png" alt="ssh"></p>
-<p>Title部分可以根据自己喜好输入内容，这边以为仓库名为例。</p>
-<p>Key部分可以在<code>C:\Users\…\.ssh</code>中的id_rsa.pub文件中获取，使用记事本打卡即可查看其中的内容，全部复制后，粘贴到此处的Key中。</p>
-<p>这两部分设置完后，点击Add SSH key，同时也会email中收到SSH key添加成功的邮件。</p>
-<p>在gitbash中输入<code>ssh -T git@github.com</code>，如果显示<code>Hi “your name”! You’ve successfully authenticated, but GitHub does not provide shell access.</code>，说明成功设置密钥，并建立连接。</p>
-<h2 id="hexo的准备"><a href="#hexo的准备" class="headerlink" title="hexo的准备"></a>hexo的准备</h2><p>输入<code>npm install hexo-cli -g</code>安装hexo。</p>
-<p>执行完上面的命令后，输入<code>npm install</code>安装依赖，执行完后，会产生一个node_modules的文件夹。</p>
-<blockquote>
-<p>如果在迁移的时候没有删除node_modules，就可以不用执行npm install安装依赖。</p>
-</blockquote>
-<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>通过上面的操作，这个时候就可以使用<code>hexo clean</code>、<code>hexo g</code>和<code>hexo d</code>等来测试是否迁移并配置成功。如果一切顺利，那就祝你 Have a good day 。</p>
-<p>资料参考：<br><a href="https://blog.csdn.net/qq_36667170/article/details/118163563">[1] 换电脑后怎么迁移hexo博客？</a><br><a href="https://blog.csdn.net/qq_36667170/article/details/79094257">[2] Git教程 SSH keys配置</a></p>
-]]></content>
-      <categories>
-        <category>Learning notes</category>
-      </categories>
-      <tags>
-        <tag>Notes</tag>
-        <tag>Hexo</tag>
-        <tag>Blogs</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>常见NMR碳谱溶剂峰</title>
     <url>/posts/2504b91/</url>
     <content><![CDATA[<p>书接上回《<a href="https://mancekou.github.io/posts/55e617e7/#more">常见NMR氢谱溶剂峰</a>》的整理，现特整理一下碳谱的氘代溶剂峰及溶剂峰的表。</p>
@@ -2554,150 +2217,591 @@
       </tags>
   </entry>
   <entry>
-    <title>基于Gaussian理论计算的粗浅经验小结</title>
-    <url>/posts/2dd13f90/</url>
-    <content><![CDATA[<p>由于本科时，在任老师的指导下，了解并学习了关于理论计算在单分子配合物分子中的应用，因此小入了一点门。到了研究生阶段，也就想着尝试将理论计算结合到自己的工作中，我的研究课题是基于钌配合物的探针和光敏剂设计，因此主要做的工作是基于金属配合物发光的理论研究。但是，我们课题组有不少的同学的研究方向为基于过渡和稀土金属的分子笼或MOFs的催化性能研究和识别性能研究，有时也需要相应的理论计算支持。而关于这个方向的计算与我自己的研究方向是有所不同的，因此想着写一篇简单的博文，整理一些自己认为重要的点方便自己回顾，同时期望帮助组内的同学可以快速的上手操作并获取自己想要的数据。</p>
+    <title>收藏页（持续更新）</title>
+    <url>/posts/6e97f420/</url>
+    <content><![CDATA[<p>该部分内容为一些网页收藏，主要包括常用网址、网站类小工具、期刊网址。</p>
 <span id="more"></span>
 
-<h1 id="前期准备"><a href="#前期准备" class="headerlink" title="前期准备"></a>前期准备</h1><p>设备：服务器（不建议使用个人电脑进行提交任务）、个人电脑（用于前期的输入文件准备和数据可视化与处理）</p>
-<p>服务器系统：Linux系统（Windows的Gaussian的运行效率没有Linux的好）（听说的，具体那看到的忘了，反正建议使用Linux系统）</p>
-<p>个人电脑系统：什么系统都行（Windows、Mac或Linux），只要自己会用（反正我用的Windows）</p>
-<p>软件：Gaussian（用于执行计算任务，安装于服务器），GaussView（用于数据的可视化与处理，安装在于个人电脑），Multiwfn（用于数据的处理，安装于个人电脑和服务器都行，只要再相应的系统会用就行）</p>
-<p>个人技能：应该知道如果操作Linux系统（非桌面系统），以及如何建模、准备Gaussian输入文件和提交Gaussian任务（后面我还是会写一点的）</p>
-<h1 id="Linux系统的操作"><a href="#Linux系统的操作" class="headerlink" title="Linux系统的操作"></a>Linux系统的操作</h1><p>使用Linux应该了解的操作应该有如何进入文件夹、如何退出文件夹、如何显示当前文件夹的文件、如何copy文件、如何删除文件和如何删除文件夹等等，反正就是在Win系统中常见的操作应该学会如何使用<code>命令行</code>的方式进行操作。</p>
-<h2 id="文件夹操作"><a href="#文件夹操作" class="headerlink" title="文件夹操作"></a>文件夹操作</h2><p>为什么要进行文件的操作捏，因为在Linux系统中，进行相关的任务操作都是在当前的文件中进行，并不能在文件夹1中去操作文件夹2中的任务，为了操作文件夹2中的任务，需要通过文件夹的切换，到文件夹2中后才能进行任务操作。因此有必要了解下面写的一些简单的命令，当然Linux系统的命令是丰富的，如果需要完成一些下面没有提到的操作，可以直接在浏览器搜索<a href="https://cn.bing.com/search?pglt=171&q=Linux%E5%91%BD%E4%BB%A4%E5%A4%A7%E5%85%A8&cvid=1c4b1e04a6914bc8ab47cc0fee3704a2&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQABhAMgYIAhAAGEAyBggDEAAYQDIGCAQQABhAMgYIBRAAGEAyBggGEAAYQDIGCAcQABhAMgYICBAAGEDSAQc2MzNqMGoxqAIAsAIA&FORM=ANAB01&PC=EDGEDB">Linux命令大全</a>（应该会出现很多，捡一下觉得顺眼的学习一下就好了）。</p>
-<p><strong>创建文件夹</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">mkdir 文件夹</span><br></pre></td></tr></table></figure>
+<style>
+    h1 {
+        text-align: center;
+    }
+    .links-content{
+        margin-top:1rem;
+    }
+    .link-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+    }
+    .card {
+            flex: 1 1 max(280px, calc(25% - 0.75rem));
+        	min-width: 0;
+            box-sizing: border-box;
+            font-size: 1rem;
+            padding: 10px 16px;
+            border-radius: 4px;
+            transition: transform 0.25s ease,
+                    background-color 0.25s ease,
+                    border-color 0.25s ease,
+                    box-shadow 0.25s ease;
+            display: flex;
+            border: 1px solid #ccc;
+        background-color:  #FAFAFA;
+    }
+    .card-header {
+        width: 45%;
+        text-align: center;
+    }
+    .card:hover {
+        transform: scale(1.03);
+        background-color: #f0faf5;
+                border-color: #2d8a62;
+        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.12),
+                    0 0 6px 0 rgba(0, 0, 0, 0.04);
+    }
+    .card a {
+        border:none;
+    }
+    .card .ava {
+        width: 3rem!important;
+        height: 3rem!important;
+        margin:0!important;
+        margin-right: 1em!important;
+        border-radius:4px;
+    }
+    .card .card-header {
+        font-style: italic;
+        overflow: hidden;
+        width: 100%;
+    }
+    .card .card-header a {
+        font-style: normal;
+        color: #555;
+        font-weight: bold;
+        text-decoration: none;
+    }
+    /* 鼠标悬浮卡片时，标题变色 */
+    .card:hover .card-header a {
+        color: #344e41;
+        text-decoration: none;
+    }
+    .card .card-header .info {
+        font-style:normal;
+        color:#a3a3a3;
+        font-size:14px;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+    /* 鼠标悬浮卡片时，描述文字变色 */
+        .card:hover .card-header .info {
+        color: #687d72;
+        text-decoration: none;
+    }
+    /* 文字过渡动画 */
+    .card .card-header a,
+    .card .card-header .info {
+            transition: color 0.25s ease;
+    }
+</style>
 
-<p>就像上面写的那样，很简单的。</p>
-<p><strong>进入文件夹</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">cd 文件夹</span><br></pre></td></tr></table></figure>
+<p><strong>免责声明</strong>：本网页由博主<a href="https://mancekou.github.io/">满东</a>制作，展示的所有网站均为个人兴趣收集，不含任何商业推广成分，仅供交流学习。如有网站违反国家政策法规或链接已失效请联系博主（首页有E-mail或者在留言板留言），我将尽快修改。所有网站使用前请仔细查阅授权许可，部分网站的产出不可用于商业用途，如错误使用产生的相关后果均与本站无关。</p>
+<h1 id="学校相关"><a href="#学校相关" class="headerlink" title="学校相关"></a>学校相关</h1><body>
+    <div class="links-content">
+        <div class="link-navigation">
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.lzu.edu.cn/">兰州大学</a>
+               </div>
+               <div class="info">硕博学校</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://chem.lzu.edu.cn/">兰州大学化学化工学院</a>
+               </div>
+               <div class="info">硕博学院</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://sso.lzu.edu.cn/">个人工作平台</a>
+               </div>
+               <div class="info">可以跳转学校的各个网站</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://yqgx.lzu.edu.cn/lims/">大型仪器共享平台</a>
+               </div>
+               <div class="info">送样的地方</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://hpc.lzu.edu.cn/">高性能计算服务平台</a>
+               </div>
+               <div class="info">超算平台</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://wisdom.chaoxing.com/newwisdom/doordatabase/database.html?pageId=51729&wfwfid=145952&websiteId=41192&choren=1&scope=1">外文数据库</a>
+               </div>
+               <div class="info">文献查阅</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.cumt.edu.cn/">中国矿业大学</a>
+               </div>
+               <div class="info">本科学校</div>
+            </div>
+         </div>
+          <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://scet.cumt.edu.cn/">中国矿业大学化工学院</a>
+               </div>
+               <div class="info">本科学院</div>
+            </div>
+         </div>
+      </div>
+  </div>
+</body>
 
-<p>只需要<code>cd</code>文件夹就可以进入下一级文件夹。</p>
-<p><strong>返回上级文件夹</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">cd ../</span><br></pre></td></tr></table></figure>
+<h1 id="工具网址"><a href="#工具网址" class="headerlink" title="工具网址"></a>工具网址</h1><body>
+    <div class="links-content">
+        <div class="link-navigation">
+            <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://mancekou.github.io/posts/55e617e7/#more">常见NMR氢谱溶剂峰</a>
+            </div>
+            <div class="info">查阅氢谱溶剂峰</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://mancekou.github.io/posts/2504b91/#more">常见NMR碳谱溶剂峰</a>
+            </div>
+            <div class="info">查阅碳谱溶剂峰</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="http://checkcif.iucr.org/">Checkcif</a>
+            </div>
+            <div class="info">获取CIF检验报告的网站</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://cassi.cas.org/search.jsp">CAS Source Index Search Tool</a>
+            </div>
+            <div class="info">获取期刊简写的网站</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://zh.webqc.org/">Web Quintessential Chemistry</a>
+            </div>
+            <div class="info">在线化学工具（常用里面的单位换算）</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://ptable.com/?lang=zh-hans#">元素周期表</a>
+            </div>
+            <div class="info">更美观的化学周期表</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://cdkm.com/">CDKM</a>
+            </div>
+            <div class="info">各种文件的格式转换</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://mycolor.space/">ColorSpave</a>
+            </div>
+            <div class="info">配色网站</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://emojipedia.org/">Emojipedia</a>
+            </div>
+            <div class="info">Emoji图标</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://fa5.dashgame.com/#/">Font Awesome</a>
+            </div>
+            <div class="info">矢量图标和社交标志</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://simpletex.cn/">Simpletex</a>
+            </div>
+            <div class="info">LaTeX的网页版公式编辑器</div>
+         </div>
+      </div>   
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://markdown.com.cn/">Markdown</a>
+            </div>
+            <div class="info">Markdown语法手册</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="http://sobereva.com/g09/k_pseudo.htm">Gaussian中Pseude关键词</a>
+            </div>
+            <div class="info">SDD的大小核膺势</div>
+         </div>
+      </div>     
+    </div>
+  </div>
+</body>
 
-<p>在<code>cd</code>的时候使用两个点和一个反斜杠就可以返回到上一级文件夹。</p>
-<p>当然我们也是可以使用cd进入到多层文件夹里面，只需要如下操作就可以。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">cd 文件夹1/文件夹2</span><br></pre></td></tr></table></figure>
+<h1 id="学习网址"><a href="#学习网址" class="headerlink" title="学习网址"></a>学习网址</h1><body>
+    <div class="links-content">
+        <div class="link-navigation">
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://www.x-mol.com/">X-MOL学术平台</a>
+            </div>
+            <div class="info">文献检索和追踪平网站</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://www.researchgate.net/">ResearchGate</a>
+            </div>
+            <div class="info">科学文献追踪平台</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://www.google.com.hk/">Google</a>
+            </div>
+            <div class="info">Google搜索</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://scholar.dosf.top/">谷歌学术</a>
+            </div>
+            <div class="info">该链接为镜像网址</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://gfsoso.99lb.net/">谷粉学术</a>
+            </div>
+            <div class="info">谷歌学术的平替</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://sci-hub.ren/">SCI-HUB</a>
+            </div>
+            <div class="info">免费提供学术文献的网站</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://www.ablesci.com/">科研通</a>
+            </div>
+            <div class="info">学术贫民的文献求助平台</div>
+         </div>
+      </div>
+      <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="http://bbs.keinsci.com/forum.php">计算化学公社</a>
+               </div>
+               <div class="info">国内最大的计算化学论坛</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="http://sobereva.com/">思想家公社</a>
+               </div>
+               <div class="info">卢天的博客平台</div>
+            </div>
+         </div>
+    </div>
+  </div>
+</body>
 
-<p>往上返回多层文件夹同理，操作如下。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">cd ../../</span><br></pre></td></tr></table></figure>
+<h1 id="试剂药品"><a href="#试剂药品" class="headerlink" title="试剂药品"></a>试剂药品</h1><body>
+    <div class="links-content">
+        <div class="link-navigation">
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.chemicalbook.com/ProductIndex.aspx">Chemiacl Book</a>
+               </div>
+               <div class="info">化学产品搜索工具</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.energy-chemical.com/">安耐吉</a>
+               </div>
+               <div class="info">最近很坑，需要满169元包邮</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.heowns.com/">希恩思</a>
+               </div>
+               <div class="info">有的人的说纯度不高，但还算划算</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.macklin.cn/">麦克林</a>
+               </div>
+               <div class="info">如果打折优惠不大，那就太贵了</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.aladdin-e.com/">阿拉丁</a>
+               </div>
+               <div class="info">不常买这个品牌</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.beyotime.com/">碧云天</a>
+               </div>
+               <div class="info">生物相关的试剂平台</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.solarbio.com/">索莱宝</a>
+               </div>
+               <div class="info">生物相关的试剂平台</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.yeasen.com/">翌圣</a>
+               </div>
+               <div class="info">生物相关的试剂平台</div>
+            </div>
+         </div>
+    </div>
+  </div>
+</body>
 
-<p><strong>删除文件夹</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">rm -rf 文件夹</span><br></pre></td></tr></table></figure>
+<h1 id="聊天平台"><a href="#聊天平台" class="headerlink" title="聊天平台"></a>聊天平台</h1><body>
+    <div class="links-content">
+        <div class="link-navigation">
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://chat.deepseek.com/">Deepseek</a>
+            </div>
+            <div class="info">DeepSeek-探索未至之境</div>
+         </div>
+      </div>
+     <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://platform.deepseek.com/">Deepseek开发平台</a>
+            </div>
+            <div class="info">DS的API调用平台</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://chatgpt.com/">ChatGPT</a>
+            </div>
+            <div class="info">Chat, Work, Create & Code with AI</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://gemini.google.com/">Gemini</a>
+            </div>
+            <div class="info">Google开发的AI</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://www.doubao.com/chat/">豆包</a>
+            </div>
+            <div class="info">AI聊天智能对话问答助手</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://consensus.app/">Consensus</a>
+            </div>
+            <div class="info">和波尔类似的平台</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://www.helpaio.com/">Help AIO</a>
+            </div>
+            <div class="info">AI中转站</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://4router.net/">4Router</a>
+            </div>
+            <div class="info">大模型聚合平台</div>
+         </div>
+      </div>
+      <div class="card">
+         <div class="card-header">
+            <div>
+               <a href="https://guatizi.com/">挂梯子</a>
+            </div>
+            <div class="info">飞机场</div>
+         </div>
+      </div>
+    </div>
+  </div>
+</body>
 
-<p>加上<code>-rf</code>是因为有时候文件夹内可能还有文件（非空文件夹），直接使用<code>rm</code>系统是不让删除的，因此加上<code>-rf</code>可以解决这个问题。</p>
-<p>根据上面的操作，基本可以实现在服务器中的文件夹的操作。</p>
-<h2 id="文件的操作"><a href="#文件的操作" class="headerlink" title="文件的操作"></a>文件的操作</h2><p>由于本博文主要服务于理论计算，因此文件的操作主要针对文本文件。（一般在Linux系统中，文本文件使用Vim操作）</p>
-<p><strong>文件的新建</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">vi 文件名</span><br></pre></td></tr></table></figure>
-
-<p>文件名一定要带后缀！！！</p>
-<p>如txt文件的形式一定是“文件名.txt”，Gaussian的文件形式为“文件名.gjf”。</p>
-<p>使用上面的命令后，就可新建一下文本文件，并进入这个文本文件，这个时候文本文件处于阅览模式，如果想编辑这个文本文件，则需要再英文输入模式下敲击键盘的<code>i</code>，这个时候可以再最下端看到编辑模式为“inset”，这个时候就可以进行文本信息的编辑。当完成文本的编辑后，请敲击<code>ESC</code>退出编辑模式，再输入<code>:wq</code>，就是保存该文本并推出文本文件。</p>
-<p><strong>文件的复制</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">cp 文件名 目标文件夹</span><br></pre></td></tr></table></figure>
-
-<p>也很简单。</p>
-<p><strong>文件的删除</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">rm -f 文件名</span><br></pre></td></tr></table></figure>
-
-<p><code>-f</code>的加入是为了强制删除该文件。</p>
-<p>根据上面的操作，基本可以满足当前的工作需求。</p>
-<h1 id="Gaussian软件的操作"><a href="#Gaussian软件的操作" class="headerlink" title="Gaussian软件的操作"></a>Gaussian软件的操作</h1><p>Gaussian是提供量子化学计算的主要软件，本博客所涉及的所有量化计算都是使用该软件完成。因此，这部分主要讲的是Linux中Gaussian的操作，即任务的提交，查看和删除。</p>
-<h2 id="任务提交"><a href="#任务提交" class="headerlink" title="任务提交"></a>任务提交</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">g16 文件名.gjf 文件名.out</span><br></pre></td></tr></table></figure>
-
-<p><code>g16</code>是指使用的Gaussian软件版本为Gaussian16，如果服务器安装的为Gaussian09则这个地方需要该为<code>g09</code>。<code>文件名.gjf</code>为Gaussian的输入文件，<code>文件名.out</code>为Gaussian的输出文件。（对于输出文件，也可以将out后缀改为log后缀）</p>
-<p>如果想使当前任务为后台运行（后台运行的好处是可以不用停在软件执行页面，操作者可以进行别的操作，即使退出账号后也是可以继续执行后台任务的，如果是非后台运行任务，退出服务器时，任务也就一起停止了），只需要在其命令后面添加“&amp;”即可，操作如下。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">g16 文件名.gjf 文件名.out &amp;</span><br></pre></td></tr></table></figure>
-
-<p>如果服务器使用的为“Slurm”作业调度系统”进行任务的管理，则需要将上述任务提交命令填入相应的脚本文件中，通过提交脚本来实现脚本文件。</p>
-<h2 id="任务查看"><a href="#任务查看" class="headerlink" title="任务查看"></a>任务查看</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">top</span><br></pre></td></tr></table></figure>
-
-<p><code>top</code>命令经常用来监控Linux的系统状况，因此也可以用于监视提交的Gaussian任务，对于成功提交的任务都会产生一个对应的PID号，该PID号对应的USER就是提交任务的账号名称（可以用于核对该任务是否为自己提交的任务），同时对应COMMAND显示的就为Gaussian调用的任务程序（其实可以通过这个任务程序判断Gaussian进到到那个模块）。</p>
-<p>当然<code>ps</code>也是可以查看的任务的，但是提供的信息没有<code>top</code>提供的全，同时，在退出一次账号后，进入服务器后使用<code>ps</code>是不能查看到后台执行的任务的。</p>
-<p>如果服务器使用的为“Slurm 作业调度系统”进行任务的管理，只需要输入<code>squeue</code>即可查看，它会提供一个唯一的JOBID，同时提供USER（提交用户）和ST（任务状态）信息。</p>
-<h2 id="任务删除"><a href="#任务删除" class="headerlink" title="任务删除"></a>任务删除</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">kill PID</span><br></pre></td></tr></table></figure>
-
-<p>如果想停止正在执行的Gaussian任务，这时就可以使用<code>kill</code>来杀死这个任务，PID可以通过<code>top</code>来查询。</p>
-<p>如果服务器使用的为“Slurm 作业调度系统”进行任务的管理，则需要使用<code>scancel</code>命令，操作如下。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">scancel JOBID</span><br></pre></td></tr></table></figure>
-
-<p>JOBID可以使用上节提到的<code>squeue</code>来查询。</p>
-<h1 id="GaussView软件的操作"><a href="#GaussView软件的操作" class="headerlink" title="GaussView软件的操作"></a>GaussView软件的操作</h1><p>GaussView是一款由Gaussian公司出版的搭配Gaussian使用的可视化软件，使用该软件可以帮助软件使用者快速的建模并建立输入文件，同时可以用于Gaussian输出文件的分析。</p>
-<p>下面将简单的介绍软件的界面和操作，更详细的信息介绍可以查看<a href="https://gaussian.com/wp-content/uploads/dl/gv6.pdf">官方文档</a>，以及直接去Bilibili搜索<a href="https://search.bilibili.com/all?keyword=gaussview%E6%95%99%E7%A8%8B&from_source=webtop_search&spm_id_from=333.788&search_source=5">相关教程</a>，讲的都比此处详细和便于理解（我认为还是视频比较形象化）。</p>
-<p><strong>软件界面的介绍：</strong></p>
-<p><img src="/posts/2dd13f90/2dd13f90/2dd13f90-01.png" alt="2dd13f90-01"></p>
-<p>通过使用以上的功能选项，基本可以搭建出大部分的分子结构。</p>
-<h1 id="Gaussian输入文件的构建"><a href="#Gaussian输入文件的构建" class="headerlink" title="Gaussian输入文件的构建"></a>Gaussian输入文件的构建</h1><p>对于Gaussian的计算，Gaussian的输入文件是必不可少的，其主要的目的告诉软件执行什么样的操作。Gaussian输入文件一般通过两种方式构建，一是通过GaussView软件建模并设置相关的计算信息，二是通过编辑文本文件的方式编辑输入文件（只要有分子结构的原子坐标，这个方法是更方便的）。一般情况下，建议上面两种方法结合使用，通过GaussView进行分子结构的建模，再通过文本编辑输入自己想让Gaussian执行的任务命令。</p>
-<p>由于网上有大量类似的内容，此处就不再详细整理。</p>
-<p>此处<strong>推荐一篇博文供学习</strong>，来自Jiang Shen的<a href="https://blog.jiangshen.org/2021/gaussian-bi-ji/">Gaussian 笔记</a>。</p>
-<p>由于我的课题组主要做的分子结构都含有金属原子，因此在此整理一些含金属原子的体系应该如何编辑输入文件。</p>
-<p>以含钌原子的配合物为例</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">%chk=Rucomplex.chk                                          ## 申明生成chk文件</span><br><span class="line">%nprocshared=12                                             ## 申明使用核数资源</span><br><span class="line">%mem=40GB                                                   ## 申明使用内存资源</span><br><span class="line"># b3lyp genecp opt freq scrf                                ## 计算内容</span><br><span class="line">                                                            ## 空一行</span><br><span class="line">Title Card Required                                         ## 标题行</span><br><span class="line">                                                            ## 空一行</span><br><span class="line">2 1                                                         ## 分子的charge和spin</span><br><span class="line"> Ru                 5.65671800    0.05299300    0.00463200  ## 分子的直角坐标</span><br><span class="line"> N                  4.21742000   -1.24664000   -0.72805000</span><br><span class="line"> N                  3.92525200    0.96974700    0.68661000</span><br><span class="line">...</span><br><span class="line"> H                  7.23621076    4.25253532   -2.32036016</span><br><span class="line"> C                  8.02568500    3.61142200   -0.02489400</span><br><span class="line"> H                  8.15566354    4.37864296   -0.75931730</span><br><span class="line">                                                            ## 空一行</span><br><span class="line">C N H 0                                                     ## 申明非金属原子使用的基组</span><br><span class="line">6-31G(d)                                                    ## 上面申明原子使用的基组</span><br><span class="line">****                                                        ## 分隔符号</span><br><span class="line">Ru 0                                                        ## 申明金属原子使用的基组</span><br><span class="line">SDD                                                         ## Ru原子使用的膺势基组</span><br><span class="line">****                                                        ## 分隔符号</span><br><span class="line">                                                            ## 空一行</span><br><span class="line">Ru 0                                                        ## 固定操作，再申明一遍</span><br><span class="line">SDD                                                         ## 固定操作，再申明一遍</span><br><span class="line">                                                            ## 空一行</span><br><span class="line">                                                            ## 空一行，文件结尾必须空两行</span><br></pre></td></tr></table></figure>
-
-<p>注意点：</p>
-<ul>
-<li>关于泛函和基组的选择，如果自己也不知道对于自己的体系使用什么样的泛函和基组，最好的方法就是参考文献中类似体系使用的泛函和基组，照抄到自己的计算体系中。</li>
-<li>在计算内容中，由于计算体系含有金属原子，需要使用<code>genecp</code>关键词，申明该体系对金属原子使用膺势基组（Los Alamos赝势或称Lanl赝势、Stuttgart&#x2F;Dresden赝势或称SDD赝势、SBKJC赝势也称CEP赝势等等），同时对原子基组的定义由原先的计算内容行，变为在分子的直角坐标后。</li>
-<li>对于含金属原子的体系，一般在移除抗衡阴离子后，通常不是中性体系的，因此这个时候的电荷需要进行相应的计算，不能像中性分子体系那样使用0电荷一概而论，同时含有金属原子的体系，基态下的自旋多重度也不在一定为1，这个需要进行相应的计算来确认。</li>
-<li>关于原子坐标的获取，对于有晶体结构的体系，可以直接使用晶体结构作为计算的初始结构（这个结构是需要优化的），也可以使用建模软件进行搭建，例如GaussView。</li>
-<li>对于稀土元素，建议使用SDD基组中的大核膺势，一般对于过渡金属使用的SDD其实代表的是小核膺势。</li>
-</ul>
-<h1 id="常见任务的关键词"><a href="#常见任务的关键词" class="headerlink" title="常见任务的关键词"></a>常见任务的关键词</h1><p>这部分由于个人水平有限，只能粗浅的写写，期望起到抛砖引玉的效果。关于一些更具体的操作和技巧，建议参考Gaussian的官方文档或者Sob老师的相关博文。</p>
-<h2 id="结构优化"><a href="#结构优化" class="headerlink" title="结构优化"></a>结构优化</h2><p>对于所有的结构，都应该首先被优化，以获得一个最稳的结构点，这样才能保证后面的计算的有效性。</p>
-<p>一般计算需要使用的计算内容为：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) opt</span><br></pre></td></tr></table></figure>
-
-<p>上面的第一项为泛函（有的地方也称为方法），第二项为基组，第三项为结构优化的关键词。</p>
-<p>对于优化完的结构，如果想检验是否为能量最小值点，只需要基于原来结构优化后的结构再提交一个频率计算的任务，即可以通过计算结果判断。</p>
-<p>一般计算使用的计算内容为：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) freq</span><br></pre></td></tr></table></figure>
-
-<p>对于频率计算必须保持与结构优化的泛函和基组一致。</p>
-<p>当然，如果想同时提交上面两个任务也是可以的，操作如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) opt freq</span><br></pre></td></tr></table></figure>
-
-<h2 id="红外光谱"><a href="#红外光谱" class="headerlink" title="红外光谱"></a>红外光谱</h2><p>这里提到的红外光谱的计算其实和上面提到的频率计算是一样的，当优化完结构后，进行如下操作即可：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) freq</span><br></pre></td></tr></table></figure>
-
-<h2 id="紫外光谱"><a href="#紫外光谱" class="headerlink" title="紫外光谱"></a>紫外光谱</h2><p>进行紫外光谱的计算，其实是对分子激发态的计算，因此，原来的密度泛函理论（DFT）计算变为了含时密度泛函理论（TD-DFT）计算。</p>
-<p><img src="/posts/2dd13f90/2dd13f90/2dd13f90-02.jpg" alt="2dd13f90-02"></p>
-<p>如上图所示，基于S0态的最优结构，不断进行电子激发，使电子跃迁到更高的单重激发态，这也是紫外吸收计算的原理。</p>
-<p>这部分操作也非常简单，基于原来结构优化后的结构，提交一个紫外吸收计算的任务即可。</p>
-<p>一般计算内容为：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) td=(singlet, root=1, nstates=3)</span><br></pre></td></tr></table></figure>
-
-<p>td代表进行TD-DFT计算，其中singlet代表进行激发态为单重态的计算（常说的紫外吸收，其实就是单重态激发），root&#x3D;1代表感兴趣的态为S1，nstates&#x3D;3代表共计算能量最低的3个激发态的信息（如激发能、跃迁电&#x2F;磁偶极矩、振子强度、组态系数等）。其中，singlet为默认关键词（可以不写），root的默认值为1（如果想设置感兴趣的态为2，则需要写root&#x3D;2），nstates的默认值为3（一般建议设置值比研究的激发态多3个态比较合适）。</p>
-<h2 id="荧光光谱"><a href="#荧光光谱" class="headerlink" title="荧光光谱"></a>荧光光谱</h2><p>荧光光谱的计算其实也可以一种紫外吸收计算，只是这里计算使用的结构不在是S0的最优结构，而是S1的最优结构。</p>
-<p><img src="/posts/2dd13f90/2dd13f90/2dd13f90-03.jpg" alt="2dd13f90-03"></p>
-<p>如上图所示，荧光发射需要激发的电子经过一系列的内转换，最后到达S1态能量的最小值点（C点），再通过辐射过程的方式返回S0态（D点）。因此，再计算中有必要寻找S1态的最小值点，然后基于这个最小值点的结构进行td计算。</p>
-<p>首先需要获得S1的能量最小值点的结构，操作如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) td opt freq</span><br></pre></td></tr></table></figure>
-
-<p>S1态优化的初始结构为S0态优化的最终结构。</p>
-<p>在获得S1态的能量最小值结构后，基于上一步获得的S1态结构就可以进行激发态计算，操作如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># b3lyp 6-31g(d) td</span><br></pre></td></tr></table></figure>
-
-<p>这个时候，计算产生的S1态对应的就是荧光发射的信息。</p>
-<p>上面列举的是一些常见的计算任务，对于一些其他的计算任务，在量子化学公社应该都能查到相应的结果，以后有空我也将会进一步进行补充。</p>
-<h1 id="书籍阅读建议"><a href="#书籍阅读建议" class="headerlink" title="书籍阅读建议"></a>书籍阅读建议</h1><ul>
-<li><p>Gaussian官方出版的《Exploring Chemistry with Electronic Structure Methods》第二版</p>
-</li>
-<li><p>Gaussian软件的用户手册</p>
-</li>
-<li><p>《关于入门高斯的一个小小指南 V1.6》by Paramecium86</p>
-</li>
-</ul>
-<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>写了这么多，确实也累了，也真的没想到，我尽然还能写出一篇这么长的博文，实属不易。（虽然，可能里面大多数为流水账，望见谅）</p>
+<h1 id="快乐生活"><a href="#快乐生活" class="headerlink" title="快乐生活"></a>快乐生活</h1><body>
+    <div class="links-content">
+        <div class="link-navigation">
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://ddys.ai/">低端影视</a>
+               </div>
+               <div class="info">便捷及超清画质的在线影视剧平台</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.bilibili.com/">BiliBili</a>
+               </div>
+               <div class="info">内容创作与分享的视频网站</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.douyin.com/">抖音</a>
+               </div>
+               <div class="info">短视频平台</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.xiaohongshu.com/">小红书</a>
+               </div>
+               <div class="info">看看乐子得了</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.gequbao.com/">歌曲宝</a>
+               </div>
+               <div class="info">音乐下载平台</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://music.apple.com/">Apple Music</a>
+               </div>
+               <div class="info">Apple官方音乐平台</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://tingfm.net/">听FM</a>
+               </div>
+               <div class="info">无登录听广播</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://www.nexusmods.com/games/stardewvalley">星露谷物语MOD</a>
+               </div>
+               <div class="info">MOD平台</div>
+            </div>
+         </div>
+         <div class="card">
+            <div class="card-header">
+               <div>
+                  <a href="https://dspbp.com/">戴森球计划工具箱</a>
+               </div>
+               <div class="info">量化、蓝图、种子</div>
+            </div>
+         </div>
+      </div>
+  </div>
+</body>
 ]]></content>
       <categories>
-        <category>Learning notes</category>
+        <category>Collection</category>
       </categories>
       <tags>
-        <tag>Computational chemistry</tag>
-        <tag>Gaussian software</tag>
+        <tag>links</tag>
       </tags>
   </entry>
   <entry>
